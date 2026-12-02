@@ -5,12 +5,12 @@ import random
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from reportlab.lib import colors
+from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import inch
 from reportlab.pdfgen import canvas
 
-from .config import CORPUS_DIR, INVENTORY_DIR, SEED
+from .config import CORPUS_DIR, CORPUS_IMAGE_DIR, INVENTORY_DIR, PART_A_ROOT, SEED
 
 TOPICS = [
     ("put_wall", "Put Wall Operations"),
@@ -38,6 +38,7 @@ class DocRecord:
     pages: int
     n_tables: int
     n_images: int
+    image_path: str | None
     has_text: bool
     sensitivity: str = "public_synthetic"
 
@@ -278,6 +279,7 @@ def _write_pdf(
     idx: int,
     with_table: bool,
     with_image: bool,
+    image_path: Path | None = None,
 ) -> tuple[int, int, int]:
     page_w, page_h = letter
     c = canvas.Canvas(str(path), pagesize=letter)
@@ -294,7 +296,7 @@ def _write_pdf(
     c.setFont("Helvetica", 10)
     for f in facts:
         for line in _wrap(f, 95):
-            c.drawString(1 * inch, y, f"• {line}" if line == f or line.startswith(f[:20]) else f"  {line}")
+            c.drawString(1 * inch, y, f"- {line}" if line == f or line.startswith(f[:20]) else f"  {line}")
             if line == f or f.startswith(line):
                 pass
             y -= 14
@@ -337,37 +339,66 @@ def _write_pdf(
     if with_image:
         c.setFont("Helvetica-Bold", 12)
         c.drawString(1 * inch, page_h - 1 * inch, f"Figure: {topic.replace('_', ' ').title()} flow")
-        yb = page_h - 1.8 * inch
-        boxes = ["Input", "WES decision", "Operator action", "Confirm / Exception"]
-        x = 0.8 * inch
-        for i, label in enumerate(boxes):
-            c.setStrokeColor(colors.HexColor("#1f4e79"))
-            c.setFillColor(colors.HexColor("#d6e6f5"))
-            c.roundRect(x, yb, 1.55 * inch, 0.7 * inch, 6, fill=1, stroke=1)
-            c.setFillColor(colors.black)
-            c.setFont("Helvetica", 8)
-            c.drawCentredString(x + 0.77 * inch, yb + 0.3 * inch, label)
-            if i < len(boxes) - 1:
-                c.line(x + 1.55 * inch, yb + 0.35 * inch, x + 1.75 * inch, yb + 0.35 * inch)
-            x += 1.75 * inch
-        c.setFont("Helvetica", 10)
-        c.drawString(
-            1 * inch,
-            yb - 0.55 * inch,
-            f"Diagram callout: step {(idx % 4) + 1} must complete before downstream release.",
+        if image_path is None:
+            raise ValueError("image_path is required when with_image=True")
+        c.drawImage(
+            str(image_path),
+            0.65 * inch,
+            3.2 * inch,
+            width=7.2 * inch,
+            height=3.6 * inch,
+            preserveAspectRatio=True,
+            anchor="c",
         )
         c.setFont("Helvetica", 9)
-        c.drawString(
-            1 * inch,
-            yb - 0.85 * inch,
-            "Image modality: layout diagram searchable via OCR/caption text embedded in the PDF.",
-        )
+        c.drawString(1 * inch, 2.75 * inch, "Raster workflow diagram; labels and callouts are indexed with OCR.")
         c.showPage()
         pages = 2
         n_images = 1
 
     c.save()
     return pages, n_tables, n_images
+
+
+def _write_diagram_image(path: Path, topic: str, idx: int) -> None:
+    """Create a raster diagram whose labels must be recovered by OCR."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image = Image.new("RGB", (1600, 800), "white")
+    draw = ImageDraw.Draw(image)
+    font_path = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+    bold_path = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+    try:
+        label_font = ImageFont.truetype(str(bold_path if bold_path.exists() else font_path), 34)
+        callout_font = ImageFont.truetype(str(font_path), 31)
+    except OSError:
+        label_font = ImageFont.load_default()
+        callout_font = ImageFont.load_default()
+
+    labels = ["Input", "WES decision", "Operator action", "Confirm / Exception"]
+    x_positions = [55, 445, 835, 1225]
+    y, box_w, box_h = 180, 320, 170
+    for pos, label in zip(x_positions, labels):
+        draw.rounded_rectangle(
+            (pos, y, pos + box_w, y + box_h),
+            radius=22,
+            fill="#d6e6f5",
+            outline="#1f4e79",
+            width=5,
+        )
+        bounds = draw.textbbox((0, 0), label, font=label_font)
+        text_w = bounds[2] - bounds[0]
+        text_h = bounds[3] - bounds[1]
+        draw.text((pos + (box_w - text_w) / 2, y + (box_h - text_h) / 2), label, fill="black", font=label_font)
+    for x in (385, 775, 1165):
+        draw.line((x, y + box_h / 2, x + 50, y + box_h / 2), fill="#1f4e79", width=8)
+        draw.polygon(
+            [(x + 50, y + box_h / 2), (x + 30, y + box_h / 2 - 15), (x + 30, y + box_h / 2 + 15)],
+            fill="#1f4e79",
+        )
+    callout = f"Diagram callout: step {(idx // 4) % 4 + 1} must complete before downstream release."
+    draw.text((65, 500), callout, fill="#111111", font=callout_font)
+    draw.text((65, 610), f"Topic: {topic.replace('_', ' ')}", fill="#444444", font=callout_font)
+    image.save(path, format="PNG", optimize=True)
 
 
 def _wrap(text: str, width: int) -> list[str]:
@@ -390,10 +421,14 @@ def _wrap(text: str, width: int) -> list[str]:
 def build_corpus(n_docs: int = 110, out_dir: Path | None = None) -> list[DocRecord]:
     random.seed(SEED)
     out_dir = out_dir or CORPUS_DIR
+    image_dir = CORPUS_IMAGE_DIR if out_dir == CORPUS_DIR else out_dir.parent / "corpus_images"
     out_dir.mkdir(parents=True, exist_ok=True)
+    image_dir.mkdir(parents=True, exist_ok=True)
     INVENTORY_DIR.mkdir(parents=True, exist_ok=True)
 
     for old in out_dir.glob("*.pdf"):
+        old.unlink()
+    for old in image_dir.glob("*.png"):
         old.unlink()
 
     records: list[DocRecord] = []
@@ -401,13 +436,16 @@ def build_corpus(n_docs: int = 110, out_dir: Path | None = None) -> list[DocReco
         topic_key, topic_title = TOPICS[i % len(TOPICS)]
         doc_type = DOC_TYPES[i % len(DOC_TYPES)]
         doc_id = f"WES-{topic_key[:3].upper()}-{i:03d}"
-        title = f"{topic_title} — {doc_type.upper()} #{i:03d}"
+        title = f"{topic_title} - {doc_type.upper()} #{i:03d}"
         filename = f"{doc_id}.pdf"
         path = out_dir / filename
         with_table = i % 3 != 2
         with_image = i % 4 == 0
+        diagram_path = image_dir / f"{doc_id}_diagram.png" if with_image else None
+        if diagram_path is not None:
+            _write_diagram_image(diagram_path, topic_key, i)
         pages, n_tables, n_images = _write_pdf(
-            path, topic_key, title, doc_type, i, with_table, with_image
+            path, topic_key, title, doc_type, i, with_table, with_image, diagram_path
         )
         records.append(
             DocRecord(
@@ -419,6 +457,11 @@ def build_corpus(n_docs: int = 110, out_dir: Path | None = None) -> list[DocReco
                 pages=pages,
                 n_tables=n_tables,
                 n_images=n_images,
+                image_path=(
+                    str(diagram_path.relative_to(PART_A_ROOT))
+                    if diagram_path and diagram_path.is_relative_to(PART_A_ROOT)
+                    else str(diagram_path.resolve()) if diagram_path else None
+                ),
                 has_text=True,
             )
         )

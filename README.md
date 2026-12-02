@@ -5,7 +5,7 @@
 
 | Part | Title | Mode | Marks | Status |
 |------|-------|------|-------|--------|
-| **A** | Multimodal Document Retrieval System | Group | 12 | Implemented (synthetic WES corpus) |
+| **A** | Multimodal Document Retrieval System | Group | 12 | Implementation and smoke evaluation complete; Qwen prompt experiments need an Ollama run |
 | **B** | Versioned Prompt Registry + model migration | Individual | 8 | Scaffold |
 | | **Total** | | **20** | |
 
@@ -27,7 +27,9 @@ python scripts/run_part_a.py
 
 Details: [part_a/README.md](part_a/README.md)
 
-**Domain:** synthetic Warehouse Execution (WES) operations handbook (≥110 PDFs, text + tables + diagrams). Non-confidential.
+**Domain:** synthetic Warehouse Execution (WES) operations handbook (110 unique PDFs, text + tables + raster diagrams with OCR). Non-confidential.
+
+Part A report: [part_a/reports/PartA_Technical_Report.pdf](part_a/reports/PartA_Technical_Report.pdf). Its metrics label the default mock backend separately from the Qwen experiments, which must be run with Ollama before final submission.
 
 ## Part B
 

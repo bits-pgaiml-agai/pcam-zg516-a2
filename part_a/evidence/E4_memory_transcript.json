@@ -1,152 +1,164 @@
 {
   "turn1": {
-    "query": "What is the P95 put dwell SLA?",
+    "query": "What does light-directed put signal to the operator?",
     "allowed": true,
     "refusal_reason": null,
-    "answer": "\u007f P95 put dwell SLA is 90 seconds per induction cycle. Source: WES-PUT-000.pdf p.1.",
+    "answer": "Light-directed put uses green for target cubby and red for blocked lane. Source: WES-PUT-000.pdf p.1.",
     "citations": [
-      "WES-PUT-000.pdf p.1",
-      "WES-PUT-100.pdf p.1",
-      "WES-PUT-060.pdf p.1"
+      "WES-PUT-000.pdf p.1"
     ],
     "hits": [
       {
-        "chunk_id": "WES-PUT-000-p1-text-0",
+        "chunk_id": "WES-PUT-000-p1-text-551-0",
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.6173688626940411
+        "score": 0.33818678235499705,
+        "text": "Light-directed put uses green for target cubby and red for blocked lane."
       },
       {
-        "chunk_id": "WES-PUT-100-p1-text-0",
+        "chunk_id": "WES-PUT-000-p1-text-549-0",
+        "source": "WES-PUT-000.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.2307178358915729,
+        "text": "A put confirmation must be scanned before the next SKU is released to the wall."
+      },
+      {
+        "chunk_id": "WES-PUT-100-p2-image-666-0",
         "source": "WES-PUT-100.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.2920347803635049
+        "page": 2,
+        "modality": "image",
+        "score": 0.1483992268995212,
+        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 2 must complete before downstream release. Topic: put wall"
       },
       {
-        "chunk_id": "WES-PUT-060-p1-text-0",
+        "chunk_id": "WES-PUT-080-p2-image-643-0",
+        "source": "WES-PUT-080.pdf",
+        "page": 2,
+        "modality": "image",
+        "score": 0.1483992268995212,
+        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 1 must complete before downstream release. Topic: put wall"
+      },
+      {
+        "chunk_id": "WES-PUT-060-p2-image-623-0",
         "source": "WES-PUT-060.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.2920347803635049
+        "page": 2,
+        "modality": "image",
+        "score": 0.1483992268995212,
+        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 4 must complete before downstream release. Topic: put wall"
       },
       {
-        "chunk_id": "WES-PUT-040-p1-text-0",
+        "chunk_id": "WES-PUT-040-p2-image-602-0",
         "source": "WES-PUT-040.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.2920347803635049
+        "page": 2,
+        "modality": "image",
+        "score": 0.1483992268995212,
+        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 3 must complete before downstream release. Topic: put wall"
       },
       {
-        "chunk_id": "WES-PUT-030-p1-text-0",
-        "source": "WES-PUT-030.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.28242353239479295
+        "chunk_id": "WES-PUT-000-p2-image-559-0",
+        "source": "WES-PUT-000.pdf",
+        "page": 2,
+        "modality": "image",
+        "score": 0.1483992268995212,
+        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 1 must complete before downstream release. Topic: put wall"
       },
       {
-        "chunk_id": "WES-PUT-090-p1-text-0",
-        "source": "WES-PUT-090.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.28242353239479295
-      },
-      {
-        "chunk_id": "WES-PUT-070-p1-text-0",
-        "source": "WES-PUT-070.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.28242353239479295
-      },
-      {
-        "chunk_id": "WES-PUT-010-p1-text-0",
-        "source": "WES-PUT-010.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.28242353239479295
+        "chunk_id": "WES-PUT-020-p2-image-579-0",
+        "source": "WES-PUT-020.pdf",
+        "page": 2,
+        "modality": "image",
+        "score": 0.1483992268995212,
+        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 2 must complete before downstream release. Topic: put wall"
       }
     ],
     "prompt_variant": "jinja2",
-    "latency_sec": 0.002608499984489754,
-    "guardrail_overhead_sec": 3.9300008211284876e-05,
-    "input_tokens": 201,
-    "output_tokens": 14,
+    "latency_sec": 0.0010025559986388544,
+    "guardrail_overhead_sec": 4.2953000956913456e-05,
+    "input_tokens": 56,
+    "output_tokens": 15,
     "backend": "mock"
   },
   "turn2": {
-    "query": "What about the light colors used on the wall?",
+    "query": "What about colors?",
     "allowed": true,
     "refusal_reason": null,
-    "answer": "\u007f Put confirmation policy for wall-11 follows local SOP variant 50. Source: WES-PUT-050.pdf p.1.",
+    "answer": "Light-directed put uses green for target cubby and red for blocked lane. Source: WES-PUT-000.pdf p.1.",
     "citations": [
-      "WES-PUT-050.pdf p.1",
-      "WES-PUT-000.pdf p.1",
-      "WES-PUT-020.pdf p.1"
+      "WES-PUT-000.pdf p.1"
     ],
     "hits": [
       {
-        "chunk_id": "WES-PUT-000-p1-text-0",
+        "chunk_id": "WES-PUT-000-p1-text-551-0",
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.3994629088552699
+        "score": 0.721661023696381,
+        "text": "Light-directed put uses green for target cubby and red for blocked lane."
       },
       {
-        "chunk_id": "WES-PUT-020-p1-table-0",
-        "source": "WES-PUT-020.pdf",
+        "chunk_id": "WES-PUT-070-p1-table-632-0",
+        "source": "WES-PUT-070.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.31467906244727495
+        "score": 0.2837853161469259,
+        "text": "Lane=L2; Cubbies=14; SLA_sec=90; Status=BLOCKED"
       },
       {
-        "chunk_id": "WES-PUT-080-p1-table-0",
-        "source": "WES-PUT-080.pdf",
+        "chunk_id": "WES-PUT-000-p1-table-556-0",
+        "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.3145655564750583
+        "score": 0.28141398014259533,
+        "text": "Lane=L2; Cubbies=10; SLA_sec=90; Status=BLOCKED"
       },
       {
-        "chunk_id": "WES-PUT-050-p1-table-0",
-        "source": "WES-PUT-050.pdf",
+        "chunk_id": "WES-PUT-090-p1-table-652-0",
+        "source": "WES-PUT-090.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.3034614742493491
+        "score": 0.19975518955022803,
+        "text": "Lane=L1; Cubbies=14; SLA_sec=90; Status=ACTIVE"
       },
       {
-        "chunk_id": "WES-PUT-100-p1-text-0",
+        "chunk_id": "WES-PUT-100-p1-table-663-0",
         "source": "WES-PUT-100.pdf",
         "page": 1,
-        "modality": "text",
-        "score": 0.22458501427992136
+        "modality": "table",
+        "score": 0.19975518955022803,
+        "text": "Lane=L2; Cubbies=14; SLA_sec=90; Status=ACTIVE"
       },
       {
-        "chunk_id": "WES-PUT-040-p1-text-0",
+        "chunk_id": "WES-PUT-010-p1-table-567-0",
+        "source": "WES-PUT-010.pdf",
+        "page": 1,
+        "modality": "table",
+        "score": 0.19975518955022803,
+        "text": "Lane=L1; Cubbies=14; SLA_sec=90; Status=ACTIVE"
+      },
+      {
+        "chunk_id": "WES-PUT-010-p1-table-568-0",
+        "source": "WES-PUT-010.pdf",
+        "page": 1,
+        "modality": "table",
+        "score": 0.19975518955022803,
+        "text": "Lane=L2; Cubbies=14; SLA_sec=90; Status=ACTIVE"
+      },
+      {
+        "chunk_id": "WES-PUT-040-p1-table-599-0",
         "source": "WES-PUT-040.pdf",
         "page": 1,
-        "modality": "text",
-        "score": 0.22458501427992136
-      },
-      {
-        "chunk_id": "WES-PUT-060-p1-text-0",
-        "source": "WES-PUT-060.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.22458501427992136
-      },
-      {
-        "chunk_id": "WES-PUT-000-p1-text-0",
-        "source": "WES-PUT-000.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.2178286716223028
+        "modality": "table",
+        "score": 0.19975518955022803,
+        "text": "Lane=L2; Cubbies=14; SLA_sec=90; Status=ACTIVE"
       }
     ],
     "prompt_variant": "jinja2",
-    "latency_sec": 0.003095199994277209,
-    "guardrail_overhead_sec": 2.1899992134422064e-05,
-    "input_tokens": 570,
-    "output_tokens": 14,
+    "latency_sec": 0.0012777109986927826,
+    "guardrail_overhead_sec": 3.5883000236935914e-05,
+    "input_tokens": 31,
+    "output_tokens": 15,
     "backend": "mock"
   }
 }

@@ -1,0 +1,245 @@
+{
+  "text": {
+    "query": "What is the P95 put dwell SLA per induction cycle?",
+    "allowed": true,
+    "refusal_reason": null,
+    "answer": "P95 put dwell SLA is 90 seconds per induction cycle. Source: WES-PUT-000.pdf p.1.",
+    "citations": [
+      "WES-PUT-000.pdf p.1"
+    ],
+    "hits": [
+      {
+        "chunk_id": "WES-PUT-000-p1-text-550-0",
+        "source": "WES-PUT-000.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.7970750300570189,
+        "text": "P95 put dwell SLA is 90 seconds per induction cycle."
+      },
+      {
+        "chunk_id": "WES-PUT-080-p1-text-637-0",
+        "source": "WES-PUT-080.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.20584068286643237,
+        "text": "Local put dwell target for wall-1 is 60 seconds."
+      },
+      {
+        "chunk_id": "WES-PUT-100-p1-text-658-0",
+        "source": "WES-PUT-100.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.20584068286643237,
+        "text": "Local put dwell target for wall-1 is 60 seconds."
+      },
+      {
+        "chunk_id": "WES-PUT-040-p1-text-594-0",
+        "source": "WES-PUT-040.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.20584068286643237,
+        "text": "Local put dwell target for wall-1 is 60 seconds."
+      },
+      {
+        "chunk_id": "WES-PUT-060-p1-text-614-0",
+        "source": "WES-PUT-060.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.20584068286643237,
+        "text": "Local put dwell target for wall-1 is 60 seconds."
+      },
+      {
+        "chunk_id": "WES-PUT-020-p1-text-573-0",
+        "source": "WES-PUT-020.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.20584068286643237,
+        "text": "Local put dwell target for wall-1 is 60 seconds."
+      },
+      {
+        "chunk_id": "WES-PUT-030-p1-text-583-0",
+        "source": "WES-PUT-030.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.19888292180078465,
+        "text": "Local put dwell target for wall-11 is 60 seconds."
+      },
+      {
+        "chunk_id": "WES-PUT-090-p1-text-647-0",
+        "source": "WES-PUT-090.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.19888292180078465,
+        "text": "Local put dwell target for wall-11 is 60 seconds."
+      }
+    ],
+    "prompt_variant": "jinja2",
+    "latency_sec": 0.0019713029996637488,
+    "guardrail_overhead_sec": 0.0009552160008752253,
+    "input_tokens": 38,
+    "output_tokens": 13,
+    "backend": "mock"
+  },
+  "table": {
+    "query": "In WES-INV-004, what ABC class is listed for SKU-0004?",
+    "allowed": true,
+    "refusal_reason": null,
+    "answer": "SKU-0004 has ABC class A. Source: WES-INV-004.pdf p.1.",
+    "citations": [
+      "WES-INV-004.pdf p.1"
+    ],
+    "hits": [
+      {
+        "chunk_id": "WES-INV-004-p1-table-227-0",
+        "source": "WES-INV-004.pdf",
+        "page": 1,
+        "modality": "table",
+        "score": 2.5493743058191165,
+        "text": "SKU=SKU-0004; OnHand=54; Allocated=14; ABC=A"
+      },
+      {
+        "chunk_id": "WES-INV-004-p1-table-229-0",
+        "source": "WES-INV-004.pdf",
+        "page": 1,
+        "modality": "table",
+        "score": 2.3500666449222103,
+        "text": "SKU=SKU-0006; OnHand=16; Allocated=3; ABC=C"
+      },
+      {
+        "chunk_id": "WES-INV-004-p1-table-228-0",
+        "source": "WES-INV-004.pdf",
+        "page": 1,
+        "modality": "table",
+        "score": 2.3478102762091635,
+        "text": "SKU=SKU-0005; OnHand=34; Allocated=9; ABC=B"
+      },
+      {
+        "chunk_id": "WES-INV-004-p1-text-221-0",
+        "source": "WES-INV-004.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.2770691106837884,
+        "text": "Document 4: Cycle count ABC class A locations every 11 days."
+      },
+      {
+        "chunk_id": "WES-INV-004-p1-text-220-0",
+        "source": "WES-INV-004.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.171585495197984,
+        "text": "Inventory Accuracy - DIAGRAM_SHEET #004"
+      },
+      {
+        "chunk_id": "WES-INV-004-p1-text-223-0",
+        "source": "WES-INV-004.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.155625779679873,
+        "text": "License-plate inventory is mandatory for multi-SKU pallets."
+      },
+      {
+        "chunk_id": "WES-INV-004-p1-text-226-0",
+        "source": "WES-INV-004.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.127432184127311,
+        "text": "confirmation for document index 4."
+      },
+      {
+        "chunk_id": "WES-INV-004-p1-text-224-0",
+        "source": "WES-INV-004.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.0796869968481926,
+        "text": "Negative on-hand is blocked at WES; adjustments require supervisor role."
+      }
+    ],
+    "prompt_variant": "jinja2",
+    "latency_sec": 0.0012855230015702546,
+    "guardrail_overhead_sec": 4.4987000364926644e-05,
+    "input_tokens": 21,
+    "output_tokens": 8,
+    "backend": "mock"
+  },
+  "image": {
+    "query": "In the WES-PUT-000.pdf diagram, what step must complete before downstream release?",
+    "allowed": true,
+    "refusal_reason": null,
+    "answer": "Diagram callout: step 1 must complete before downstream release. Source: WES-PUT-000.pdf p.2.",
+    "citations": [
+      "WES-PUT-000.pdf p.2"
+    ],
+    "hits": [
+      {
+        "chunk_id": "WES-PUT-000-p2-image-559-0",
+        "source": "WES-PUT-000.pdf",
+        "page": 2,
+        "modality": "image",
+        "score": 2.84206349062401,
+        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 1 must complete before downstream release. Topic: put wall"
+      },
+      {
+        "chunk_id": "WES-PUT-000-p2-image-558-0",
+        "source": "WES-PUT-000.pdf",
+        "page": 2,
+        "modality": "image",
+        "score": 2.342714770499476,
+        "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
+      },
+      {
+        "chunk_id": "WES-PUT-000-p1-text-549-0",
+        "source": "WES-PUT-000.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.238955017562248,
+        "text": "A put confirmation must be scanned before the next SKU is released to the wall."
+      },
+      {
+        "chunk_id": "WES-PUT-000-p1-text-547-0",
+        "source": "WES-PUT-000.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.2032529225259134,
+        "text": "Put Wall Operations - SOP #000"
+      },
+      {
+        "chunk_id": "WES-PUT-000-p1-text-553-0",
+        "source": "WES-PUT-000.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.137533459866533,
+        "text": "If validation fails, open the matching exception code and hold the unit."
+      },
+      {
+        "chunk_id": "WES-PUT-000-p1-text-552-0",
+        "source": "WES-PUT-000.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.09714166202775,
+        "text": "All scans are validated by WES."
+      },
+      {
+        "chunk_id": "WES-PUT-000-p1-text-548-0",
+        "source": "WES-PUT-000.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.087771796419576,
+        "text": "Document 0: Put-wall lane capacity for wall-1 is 12 cubbies."
+      },
+      {
+        "chunk_id": "WES-PUT-000-p1-text-550-0",
+        "source": "WES-PUT-000.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.0831232235007233,
+        "text": "P95 put dwell SLA is 90 seconds per induction cycle."
+      }
+    ],
+    "prompt_variant": "jinja2",
+    "latency_sec": 0.0013624660005007172,
+    "guardrail_overhead_sec": 4.6228000428527594e-05,
+    "input_tokens": 57,
+    "output_tokens": 12,
+    "backend": "mock"
+  }
+}

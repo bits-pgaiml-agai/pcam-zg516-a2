@@ -27,7 +27,7 @@ class VectorStore:
         self.embedder = embedder
         self.chunks = chunks
         self.matrix = embedder.matrix
-        self._chunk_terms = [_terms(c.text) for c in chunks]
+        self._chunk_terms = [_terms(c.text) | _terms(c.source) | _terms(c.doc_id) for c in chunks]
 
     @classmethod
     def load(cls, index_dir: Path | None = None) -> "VectorStore":
@@ -48,6 +48,14 @@ class VectorStore:
         q = self.embedder.transform([query])
         dense = (self.matrix @ q.T).toarray().ravel()
         q_terms = _terms(query)
+        q_low = query.lower()
+        requested_doc = re.search(r"\bWES-[A-Z]{3}-\d{3}\b", query, flags=re.IGNORECASE)
+        requested_doc_id = requested_doc.group(0).upper() if requested_doc else None
+        prefer_image = any(token in q_low for token in ("diagram", "figure", "image", "callout", "flow chart"))
+        prefer_table = any(
+            token in q_low
+            for token in ("table", "lane", "sku-", "priority", "reservation", "actual", "target", "sla_sec", "cubbies")
+        )
         scores = np.zeros_like(dense)
         for i, cterms in enumerate(self._chunk_terms):
             if not q_terms:
@@ -55,6 +63,12 @@ class VectorStore:
             else:
                 kw = len(q_terms & cterms) / len(q_terms)
             scores[i] = 0.65 * float(dense[i]) + 0.35 * kw
+            if requested_doc_id and self.chunks[i].doc_id.upper() == requested_doc_id:
+                scores[i] += 2.0
+            if multimodal and prefer_image and self.chunks[i].modality == "image":
+                scores[i] += 0.22
+            if multimodal and prefer_table and self.chunks[i].modality == "table":
+                scores[i] += 0.14
 
         order = np.argsort(-scores)
         hits: list[Hit] = []

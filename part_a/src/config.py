@@ -6,6 +6,7 @@ from pathlib import Path
 PART_A_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PART_A_ROOT / "data"
 CORPUS_DIR = DATA_DIR / "corpus_synthetic"
+CORPUS_IMAGE_DIR = DATA_DIR / "corpus_images"
 INVENTORY_DIR = DATA_DIR / "corpus_inventory"
 GOLDEN_DIR = DATA_DIR / "golden_set"
 ONTOLOGY_DIR = DATA_DIR / "ontology"
@@ -29,3 +30,4 @@ SCENARIO = (
     "Answer operational questions from WES SOPs, put-wall guides, ASN flows, "
     "exception playbooks and diagram callouts — with citations — without fine-tuning."
 )
+N_GOLDEN_CONSISTENCY_RUNS = int(os.environ.get("N_GOLDEN_CONSISTENCY_RUNS", "5"))

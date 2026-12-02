@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from pypdf import PdfReader
 
-from .config import CORPUS_DIR, INVENTORY_DIR
+from .config import CORPUS_DIR, INVENTORY_DIR, PART_A_ROOT
 
 
 @dataclass
@@ -61,16 +63,21 @@ def _split_modalities(page_text: str) -> list[tuple[str, str, str]]:
             chunks.append(("image", "diagram", page_text.strip()))
         return chunks
 
-    if "reference table" in lower or " | " in page_text:
+    if "reference table" in lower:
         if "Reference table" in page_text:
             pre, _, rest = page_text.partition("Reference table")
             for line in _fact_lines(pre):
                 chunks.append(("text", "body", line))
-            table_body = ("Reference table\n" + rest).strip()
-            for row in table_body.splitlines():
-                row = row.strip()
-                if row:
-                    chunks.append(("table", "reference_table", row))
+            table_lines = [line.strip() for line in rest.splitlines() if "|" in line]
+            if table_lines:
+                headers = [cell.strip() for cell in table_lines[0].split("|")]
+                for row in table_lines[1:]:
+                    values = [cell.strip() for cell in row.split("|")]
+                    if len(values) == len(headers):
+                        normalized = "; ".join(f"{header}={value}" for header, value in zip(headers, values))
+                    else:
+                        normalized = row
+                    chunks.append(("table", "reference_table", normalized))
         else:
             chunks.append(("table", "reference_table", page_text.strip()))
         return chunks
@@ -89,6 +96,9 @@ def ingest_corpus(corpus_dir: Path | None = None) -> list[Element]:
     meta_by_file = {d["filename"]: d for d in inv.get("documents", [])}
 
     elements: list[Element] = []
+    ocr_available = shutil.which("tesseract") is not None
+    n_ocr_images = 0
+    n_ocr_failed = 0
     for pdf_path in sorted(corpus_dir.glob("*.pdf")):
         meta = meta_by_file.get(pdf_path.name, {})
         doc_id = meta.get("doc_id", pdf_path.stem)
@@ -112,6 +122,42 @@ def ingest_corpus(corpus_dir: Path | None = None) -> list[Element]:
                     )
                 )
 
+        image_ref = meta.get("image_path")
+        if image_ref:
+            image_path = Path(image_ref)
+            if not image_path.is_absolute():
+                image_path = PART_A_ROOT / image_path
+            if ocr_available and image_path.is_file():
+                try:
+                    proc = subprocess.run(
+                        ["tesseract", str(image_path), "stdout", "--psm", "6"],
+                        check=False,
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                    )
+                    ocr_text = proc.stdout.strip()
+                    if proc.returncode == 0 and ocr_text:
+                        elements.append(
+                            Element(
+                                doc_id=doc_id,
+                                source=pdf_path.name,
+                                page=2,
+                                modality="image",
+                                document_type=meta.get("document_type", "diagram_sheet"),
+                                topic=meta.get("topic", "system_overview"),
+                                section="diagram_ocr",
+                                text=ocr_text,
+                            )
+                        )
+                        n_ocr_images += 1
+                    else:
+                        n_ocr_failed += 1
+                except (OSError, subprocess.TimeoutExpired):
+                    n_ocr_failed += 1
+            else:
+                n_ocr_failed += 1
+
     out = INVENTORY_DIR / "elements.jsonl"
     with out.open("w", encoding="utf-8") as f:
         for el in elements:
@@ -123,6 +169,9 @@ def ingest_corpus(corpus_dir: Path | None = None) -> list[Element]:
         "n_table": sum(1 for e in elements if e.modality == "table"),
         "n_image": sum(1 for e in elements if e.modality == "image"),
         "n_docs": len({e.doc_id for e in elements}),
+        "ocr_engine": "tesseract" if ocr_available else None,
+        "n_ocr_images": n_ocr_images,
+        "n_ocr_failed": n_ocr_failed,
     }
     (INVENTORY_DIR / "ingestion_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
     return elements

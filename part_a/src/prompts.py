@@ -23,9 +23,9 @@ FEW_SHOTS = [
 ]
 
 
-def render_zero_shot(query: str, evidence: str, ontology: dict) -> str:
+def render_zero_shot(query: str, evidence: str, ontology: dict, policy: str | None = None) -> str:
     return (
-        f"{SYSTEM_POLICY}\n"
+        f"{policy or SYSTEM_POLICY}\n"
         f"Topic filter hint: {ontology.get('topic', 'any')}\n"
         f"Evidence:\n{evidence}\n"
         f"Question: {query}\n"
@@ -33,19 +33,19 @@ def render_zero_shot(query: str, evidence: str, ontology: dict) -> str:
     )
 
 
-def render_f_string(query: str, evidence: str, ontology: dict) -> str:
+def render_f_string(query: str, evidence: str, ontology: dict, policy: str | None = None) -> str:
     topic = ontology.get("topic", "any")
     modality = ontology.get("modality", "mixed")
     return (
-        f"{SYSTEM_POLICY} Focus topic={topic} modality={modality}.\n"
+        f"{policy or SYSTEM_POLICY} Focus topic={topic} modality={modality}.\n"
         f"EVIDENCE:\n{evidence}\nQUESTION:\n{query}\nANSWER:"
     )
 
 
-def render_three_shot(query: str, evidence: str, ontology: dict) -> str:
+def render_three_shot(query: str, evidence: str, ontology: dict, policy: str | None = None) -> str:
     demos = "\n".join([f"Q: {ex['q']}\nA: {ex['a']}" for ex in FEW_SHOTS])
     return (
-        f"{SYSTEM_POLICY}\nExamples:\n{demos}\n"
+        f"{policy or SYSTEM_POLICY}\nExamples:\n{demos}\n"
         f"Evidence:\n{evidence}\nQuestion: {query}\nAnswer:"
     )
 
@@ -65,9 +65,15 @@ Return a grounded answer with [source p.page] citations. Refuse if unsupported.
 )
 
 
-def render_jinja2(query: str, evidence: str, ontology: dict, conversation: str = "") -> str:
+def render_jinja2(
+    query: str,
+    evidence: str,
+    ontology: dict,
+    conversation: str = "",
+    policy: str | None = None,
+) -> str:
     return JINJA_TMPL.render(
-        policy=SYSTEM_POLICY,
+        policy=policy or SYSTEM_POLICY,
         document_type=ontology.get("document_type", "any"),
         topic=ontology.get("topic", "any"),
         modality=ontology.get("modality", "mixed"),
@@ -77,9 +83,9 @@ def render_jinja2(query: str, evidence: str, ontology: dict, conversation: str =
     )
 
 
-def render_react(query: str, evidence: str, ontology: dict) -> str:
+def render_react(query: str, evidence: str, ontology: dict, policy: str | None = None) -> str:
     return (
-        f"{SYSTEM_POLICY}\n"
+        f"{policy or SYSTEM_POLICY}\n"
         "Use ReAct steps.\n"
         f"Thought: identify relevant evidence for topic={ontology.get('topic', 'any')}.\n"
         f"Action: read_evidence\n"

@@ -44,7 +44,7 @@ def chunk_elements(elements: list[Element], size: int = CHUNK_SIZE, overlap: int
         for j, piece in enumerate(pieces):
             chunks.append(
                 Chunk(
-                    chunk_id=f"{el.doc_id}-p{el.page}-{el.modality}-{j}",
+                    chunk_id=f"{el.doc_id}-p{el.page}-{el.modality}-{i}-{j}",
                     doc_id=el.doc_id,
                     source=el.source,
                     page=el.page,

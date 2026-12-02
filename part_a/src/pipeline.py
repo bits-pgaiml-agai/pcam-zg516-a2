@@ -48,11 +48,13 @@ class RetrievalPipeline:
         topic: str | None = None,
         use_memory: bool = True,
         dos_check: bool = True,
+        guardrails_enabled: bool = True,
+        system_policy: str | None = None,
     ) -> QueryResult:
         t0 = time.perf_counter()
         guard_overhead = 0.0
 
-        if dos_check:
+        if guardrails_enabled and dos_check:
             g_in = check_input(query)
             guard_overhead += g_in.elapsed_sec
             if not g_in.allowed:
@@ -86,18 +88,31 @@ class RetrievalPipeline:
                 evidence,
                 ontology,
                 conversation=self.memory.as_context() if use_memory else "",
+                policy=system_policy,
             )
         else:
-            prompt = renderer(rewritten, evidence, ontology)
+            prompt = renderer(rewritten, evidence, ontology, policy=system_policy)
 
-        gen: GenerationResult = generate(prompt, hits)
-        g_out = check_output(gen.answer, gen.citations)
-        guard_overhead += g_out.elapsed_sec
+        gen: GenerationResult = generate(prompt, hits, question=rewritten)
+        evidence_by_citation: dict[str, str] = {}
+        for hit in hits:
+            citation = f"{hit.chunk.source} p.{hit.chunk.page}"
+            evidence_by_citation[citation] = (
+                evidence_by_citation.get(citation, "") + " " + hit.chunk.text
+            ).strip()
+        g_out = check_output(
+            gen.answer,
+            gen.citations,
+            valid_citations=[f"{h.chunk.source} p.{h.chunk.page}" for h in hits],
+            evidence_by_citation=evidence_by_citation,
+        ) if guardrails_enabled else None
+        if g_out:
+            guard_overhead += g_out.elapsed_sec
         answer = gen.answer
         citations = gen.citations
         reason = None
         allowed = True
-        if not g_out.allowed:
+        if g_out and not g_out.allowed:
             allowed = False
             reason = g_out.reason
             answer = f"Insufficient grounded evidence (output guardrail: {g_out.reason})."
@@ -120,6 +135,7 @@ class RetrievalPipeline:
                     "page": h.chunk.page,
                     "modality": h.chunk.modality,
                     "score": h.score,
+                    "text": h.chunk.text,
                 }
                 for h in hits
             ],

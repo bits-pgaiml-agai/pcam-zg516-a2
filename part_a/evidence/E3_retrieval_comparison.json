@@ -1,8 +1,22 @@
 {
-  "text_only_recall_at_5_all": 0.8,
-  "multimodal_recall_at_5_all": 0.95,
-  "text_only_recall_at_5_table_image": 0.8,
-  "multimodal_recall_at_5_table_image": 0.6,
-  "n_all": 20,
-  "n_table_image": 5
+  "n_all": 36,
+  "text_only_recall_at_5_all": 0.3333333333333333,
+  "multimodal_recall_at_5_all": 1.0,
+  "by_modality": {
+    "text": {
+      "n": 12,
+      "text_only_recall_at_5": 1.0,
+      "multimodal_recall_at_5": 1.0
+    },
+    "table": {
+      "n": 12,
+      "text_only_recall_at_5": 0.0,
+      "multimodal_recall_at_5": 1.0
+    },
+    "image": {
+      "n": 12,
+      "text_only_recall_at_5": 0.0,
+      "multimodal_recall_at_5": 1.0
+    }
+  }
 }

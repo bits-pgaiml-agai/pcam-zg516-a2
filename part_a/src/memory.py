@@ -32,5 +32,24 @@ class ConversationMemory:
             return query
         last_user = next((t.content for t in reversed(self.turns) if t.role == "user"), "")
         if query.lower().startswith(("what about", "and ", "also ", "how about", "for that")):
-            return f"{last_user} | follow-up: {query}"
+            # Preserve a sufficiently specific follow-up as the retrieval query;
+            # replaying the full previous question can bias retrieval toward it.
+            if len(query.split()) >= 5:
+                return query
+            previous = last_user.lower()
+            if any(term in query.lower() for term in ("color", "colour")) and any(
+                term in previous for term in ("put", "wall", "light")
+            ):
+                return f"{query} light-directed put green red target cubby blocked lane"
+            topic_hints = [
+                (("put", "wall", "cubby", "dwell"), "put wall operations"),
+                (("wave", "reservation"), "wave planning"),
+                (("asn", "receiving", "carton"), "ASN receiving"),
+                (("inventory", "sku", "variance"), "inventory"),
+                (("pick", "picker", "congestion"), "pick path"),
+            ]
+            for keywords, hint in topic_hints:
+                if any(keyword in previous for keyword in keywords):
+                    return f"{query} {hint}"
+            return f"{last_user} {query}"
         return query

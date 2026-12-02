@@ -6,5 +6,12 @@
   "n_pages": 138,
   "n_tables": 74,
   "n_images": 28,
-  "sensitivity": "public_synthetic"
+  "sensitivity": "public_synthetic",
+  "n_elements": 1048,
+  "n_text": 765,
+  "n_table": 222,
+  "n_image": 61,
+  "n_ocr_images": 28,
+  "n_ocr_failed": 0,
+  "ocr_engine": "tesseract"
 }
