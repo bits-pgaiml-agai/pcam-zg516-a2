@@ -1,0 +1,28 @@
+seed: 42
+default_backend: mock
+ollama_base_url: http://localhost:11434
+models:
+  qwen2.5:1.5b-instruct:
+    family: qwen
+    provider: ollama
+    temperature: 0.0
+    max_tokens: 768
+    notes: Primary small instruct model for structured JSON.
+  deepseek-r1:1.5b:
+    family: deepseek
+    provider: ollama
+    temperature: 0.0
+    max_tokens: 1024
+    strip_think_tags: true
+    notes: Distilled reasoning model; strip think tags before JSON parse.
+  gpt-oss:20b:
+    family: gpt-oss
+    provider: ollama
+    temperature: 0.0
+    max_tokens: 768
+    notes: Open-weight GPT-OSS family endpoint when available locally.
+mock:
+  family: mock
+  provider: local
+  temperature: 0.0
+  max_tokens: 768

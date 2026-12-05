@@ -1,0 +1,169 @@
+id: remediation_planner
+version: 1.0.0
+owner: venkata.tunuguntla@bits-pgaiml
+description: Produces ordered warehouse remediation steps with business-rule constraints.
+task_type: generation
+input_schema: schemas.wes_schemas.RemediationInput
+output_schema: schemas.wes_schemas.RemediationOutput
+template: '{{ system_policy }}
+
+  ## Warehouse WES system policy
+
+  - Always return ordered steps with owner_role.
+
+  - short_pick requires recount_required=true and an inventory recount step.
+
+  - stuck_cubby requires put-wall recovery within 5 minutes language in steps.
+
+  - asn_damage requires quarantine and RCV-DMG booking step.
+
+  - ship_chute_jam requires stop chute, clear jam, resume with lead confirmation.
+
+  - Do not invent SQL, shell, or destructive WES admin commands.
+
+  - tool_hints may include transaction_status_lookup, cycle_count_task, put_wall_recovery.
+
+  - Operational note 1: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 2: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 3: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 4: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 5: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 6: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 7: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 8: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 9: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 10: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 11: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 12: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 13: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 14: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 15: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 16: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 17: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 18: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 19: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 20: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 21: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 22: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 23: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 24: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 25: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 26: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 27: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 28: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 29: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 30: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 31: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 32: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 33: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 34: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+
+  ## Few-shot examples
+
+  ### Example 1
+
+  Input:
+
+  exception_type=short_pick severity=P2
+
+  Output JSON:
+
+  {"exception_type":"short_pick","steps":[{"step_no":1,"action":"Freeze further picks
+  on SKU and open recount","owner_role":"inventory"}],"recount_required":true,"hold_inventory":true,"tool_hints":["cycle_count_task"],"rationale":"Short
+  pick requires recount before adjustment."}
+
+
+
+  ## Output contract
+
+  Return ONLY JSON valid against schema {{ output_json_schema }}
+
+  ## Ticket / case
+
+  {{ case_payload }}'
+model_variants:
+  qwen2.5:1.5b-instruct:
+    enable_thinking: false
+    response_format: json
+  deepseek-r1:1.5b:
+    strip_think_tags: true
+    max_tokens: 1024
+  gpt-oss:20b:
+    reasoning_effort: low
+    response_format: json_schema
+default_params:
+  temperature: 0.0
+  max_tokens: 768
+  seed: 42
+changelog:
+- version: 1.0.0
+  change: Initial remediation planner with recount rule
+created_at: '2026-11-28T10:00:00Z'

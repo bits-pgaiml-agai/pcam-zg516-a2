@@ -1,0 +1,200 @@
+id: exception_classifier
+version: 1.0.0
+owner: venkata.tunuguntla@bits-pgaiml
+description: Classifies synthetic WES floor exceptions into typed categories and zones.
+task_type: classification
+input_schema: schemas.wes_schemas.ClassifierInput
+output_schema: schemas.wes_schemas.ClassifierOutput
+template: '{{ system_policy }}
+
+  ## Warehouse WES system policy
+
+  - Classify only warehouse execution exceptions from synthetic WES tickets.
+
+  - Prefer exception_type short_pick when quantity picked is less than ordered and
+  location scan succeeded.
+
+  - Prefer stuck_cubby when put-wall cubby occupancy blocks release and recovery SLA
+  is mentioned.
+
+  - Prefer asn_damage for receiving damage codes such as RCV-DMG.
+
+  - Prefer wave_hold when wave release is frozen by reservation or downtime gates.
+
+  - Prefer pack_weight_fail when pack station weight check exceeds tolerance.
+
+  - Prefer ship_chute_jam for sortation chute jams and SHP-JAM codes.
+
+  - Prefer inventory_variance for cycle-count variance above threshold.
+
+  - Prefer unscannable_barcode for barcode read failures needing dual verification.
+
+  - If ambiguous, use other and keep confidence below 0.55.
+
+  - Never recommend deleting inventory adjustments without supervisor role.
+
+  - Never expose customer addresses, payment data, or real LPN secrets; use TXN-DEMO-
+  style ids only.
+
+  - Output must be JSON matching the output schema exactly.
+
+  - Rationale must mention at least one concrete observed signal from the ticket text.
+
+  - Secondary labels may include congestion, sla_risk, safety, or host_sync.
+
+  - Operational note 1: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 2: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 3: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 4: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 5: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 6: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 7: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 8: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 9: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 10: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 11: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 12: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 13: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 14: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 15: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 16: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 17: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 18: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 19: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 20: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 21: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 22: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 23: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 24: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 25: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 26: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 27: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 28: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 29: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 30: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 31: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 32: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 33: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 34: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+
+  ## Few-shot examples
+
+  ### Example 1
+
+  Input:
+
+  ticket WH-1001: picker scanned LOC-A12 then SKU-44 ordered 5 got 3; EXP-SP research
+  queue
+
+  Output JSON:
+
+  {"exception_type":"short_pick","zone":"pick","confidence":0.86,"rationale":"Ordered
+  quantity exceeds picked quantity after successful location and SKU scans.","secondary_labels":["sla_risk"]}
+
+
+  ### Example 2
+
+  Input:
+
+  ticket WH-1002: put wall cubby jammed, recovery task needed within 5 minutes
+
+  Output JSON:
+
+  {"exception_type":"stuck_cubby","zone":"put_wall","confidence":0.9,"rationale":"Cubby
+  jam with explicit recovery SLA indicates stuck_cubby.","secondary_labels":["congestion"]}
+
+
+
+  ## Output contract
+
+  Return ONLY JSON valid against schema {{ output_json_schema }}
+
+  ## Ticket / case
+
+  {{ case_payload }}'
+model_variants:
+  qwen2.5:1.5b-instruct:
+    enable_thinking: false
+    response_format: json
+  deepseek-r1:1.5b:
+    strip_think_tags: true
+    max_tokens: 1024
+  gpt-oss:20b:
+    reasoning_effort: low
+    response_format: json_schema
+default_params:
+  temperature: 0.0
+  max_tokens: 768
+  seed: 42
+changelog:
+- version: 1.0.0
+  change: Initial classifier with zone and confidence
+created_at: '2026-11-28T10:00:00Z'

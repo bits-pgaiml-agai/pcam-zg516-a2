@@ -6,7 +6,7 @@
 | Part | Title | Mode | Marks | Status |
 |------|-------|------|-------|--------|
 | **A** | Multimodal Document Retrieval System | Group | 12 | Implementation and smoke evaluation complete; Qwen prompt experiments need an Ollama run |
-| **B** | Versioned Prompt Registry + model migration | Individual | 8 | Scaffold |
+| **B** | Versioned Prompt Registry + model migration | Individual | 8 | 3 member packages under `part_b/members/` |
 | | **Total** | | **20** | |
 
 Deadline: **30 November 2026**
@@ -33,7 +33,20 @@ Part A report: [part_a/reports/PartA_Technical_Report.pdf](part_a/reports/PartA_
 
 ## Part B
 
-Individual prompt-registry work. Datasets may differ from Part A (instructor, 20 Nov). See [part_b/README.md](part_b/README.md).
+Individual prompt registries live under [`part_b/members/`](part_b/members/):
+
+| Member | Path | Domain |
+|--------|------|--------|
+| Venkata | `part_b/members/venkata_tunuguntla` | WES warehouse exceptions |
+| Anil | `part_b/members/anil_kumar_reddy` | DB ops incident triage |
+| Nisha | `part_b/members/nisha_palanisamy` | OMS order exceptions |
+
+```bash
+cd part_b/members/<member_folder>
+pip install -r requirements.txt
+python token_count.py
+python eval/evaluate.py --model mock --prompt-version latest
+```
 
 ## Team
 

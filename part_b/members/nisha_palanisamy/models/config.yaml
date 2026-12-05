@@ -1,0 +1,25 @@
+seed: 42
+default_backend: mock
+ollama_base_url: http://localhost:11434
+models:
+  qwen2.5:1.5b-instruct:
+    family: qwen
+    provider: ollama
+    temperature: 0.0
+    max_tokens: 768
+  deepseek-r1:1.5b:
+    family: deepseek
+    provider: ollama
+    temperature: 0.0
+    max_tokens: 1024
+    strip_think_tags: true
+  gpt-oss:20b:
+    family: gpt-oss
+    provider: ollama
+    temperature: 0.0
+    max_tokens: 768
+mock:
+  family: mock
+  provider: local
+  temperature: 0.0
+  max_tokens: 768

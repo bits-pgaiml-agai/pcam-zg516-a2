@@ -1,0 +1,40 @@
+{
+  "tokenizer": "approx_whitespace_and_char4_proxy",
+  "per_prompt_version": [
+    {
+      "id": "impact_severity_assessor",
+      "version": "1.0.0",
+      "tokens_approx": 1312,
+      "path": "impact_severity_assessor_v1_0_0.yaml"
+    },
+    {
+      "id": "incident_rca_summariser",
+      "version": "1.0.0",
+      "tokens_approx": 1282,
+      "path": "incident_rca_summariser_v1_0_0.yaml"
+    },
+    {
+      "id": "incident_triage",
+      "version": "1.0.0",
+      "tokens_approx": 1443,
+      "path": "incident_triage_v1_0_0.yaml"
+    },
+    {
+      "id": "incident_triage",
+      "version": "1.2.0",
+      "tokens_approx": 1502,
+      "path": "incident_triage_v1_2_0.yaml"
+    },
+    {
+      "id": "remediation_recommender",
+      "version": "1.0.0",
+      "tokens_approx": 1318,
+      "path": "remediation_recommender_v1_0_0.yaml"
+    }
+  ],
+  "total_tokens_all_versions": 6857,
+  "latest_only_total": 5414,
+  "min_tokens_any_version": 1282,
+  "meets_4000_total": true,
+  "meets_500_each": true
+}

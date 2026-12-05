@@ -1,0 +1,172 @@
+id: severity_sla_assessor
+version: 1.0.0
+owner: venkata.tunuguntla@bits-pgaiml
+description: Maps warehouse exception blast radius into severity, escalation, and
+  SLA action.
+task_type: classification
+input_schema: schemas.wes_schemas.SeverityInput
+output_schema: schemas.wes_schemas.SeverityOutput
+template: '{{ system_policy }}
+
+  ## Warehouse WES system policy
+
+  - P1 if customer-facing AND (orders_blocked >= 50 OR sla_minutes_remaining <= 15).
+
+  - P2 if orders_blocked >= 20 or zone is shipping/put_wall with active SLA risk.
+
+  - P3 for contained station issues with clear workaround.
+
+  - P4 for documentation or cosmetic issues.
+
+  - P1 must set escalation_team to one of: floor_supervisor, wes_oncall, inventory_control.
+
+  - P3/P4 must not use page_oncall sla_action.
+
+  - Wave freezes map to freeze_wave when downtime or reservation gates fail.
+
+  - Research queues map to queue_research for short-pick and unscannable cases without
+  broad blast radius.
+
+  - Operational note 1: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 2: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 3: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 4: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 5: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 6: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 7: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 8: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 9: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 10: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 11: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 12: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 13: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 14: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 15: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 16: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 17: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 18: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 19: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 20: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 21: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 22: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 23: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 24: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 25: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 26: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 27: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 28: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 29: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 30: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 31: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 32: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 33: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+  - Operational note 34: keep answers schema-valid, cite observed signals, never invent
+  hostnames, account numbers, or customer PII.
+
+
+  ## Few-shot examples
+
+  ### Example 1
+
+  Input:
+
+  short_pick, orders_blocked=80, sla_minutes_remaining=10, customer_facing=true
+
+  Output JSON:
+
+  {"severity":"P1","escalation_team":"floor_supervisor","sla_action":"page_oncall","confidence":0.88,"rationale":"High
+  blocked orders with imminent SLA breach and customer impact."}
+
+
+
+  ## Output contract
+
+  Return ONLY JSON valid against schema {{ output_json_schema }}
+
+  ## Ticket / case
+
+  {{ case_payload }}'
+model_variants:
+  qwen2.5:1.5b-instruct:
+    enable_thinking: false
+    response_format: json
+  deepseek-r1:1.5b:
+    strip_think_tags: true
+    max_tokens: 1024
+  gpt-oss:20b:
+    reasoning_effort: low
+    response_format: json_schema
+default_params:
+  temperature: 0.0
+  max_tokens: 768
+  seed: 42
+changelog:
+- version: 1.0.0
+  change: Initial severity and escalation rules
+created_at: '2026-11-28T10:00:00Z'

@@ -1,0 +1,30 @@
+{
+  "n": 21,
+  "schema_validity": {
+    "first_pass": 1.0,
+    "after_repair": 1.0
+  },
+  "mean_field_accuracy": 1.0,
+  "latency_p50": 5.0900038331747055e-05,
+  "latency_p95": 9.350001346319914e-05,
+  "avg_input_tokens": 880.8095238095239,
+  "avg_output_tokens": 21.238095238095237,
+  "by_prompt": {
+    "impact_severity_assessor": {
+      "n": 3,
+      "mean_field_accuracy": 1.0
+    },
+    "incident_rca_summariser": {
+      "n": 1,
+      "mean_field_accuracy": 1.0
+    },
+    "incident_triage": {
+      "n": 14,
+      "mean_field_accuracy": 1.0
+    },
+    "remediation_recommender": {
+      "n": 3,
+      "mean_field_accuracy": 1.0
+    }
+  }
+}

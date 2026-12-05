@@ -1,0 +1,40 @@
+{
+  "tokenizer": "approx_whitespace_and_char4_proxy",
+  "per_prompt_version": [
+    {
+      "id": "exception_classifier",
+      "version": "1.0.0",
+      "tokens_approx": 1602,
+      "path": "exception_classifier_v1_0_0.yaml"
+    },
+    {
+      "id": "exception_classifier",
+      "version": "1.1.0",
+      "tokens_approx": 1676,
+      "path": "exception_classifier_v1_1_0.yaml"
+    },
+    {
+      "id": "remediation_planner",
+      "version": "1.0.0",
+      "tokens_approx": 1369,
+      "path": "remediation_planner_v1_0_0.yaml"
+    },
+    {
+      "id": "severity_sla_assessor",
+      "version": "1.0.0",
+      "tokens_approx": 1376,
+      "path": "severity_sla_assessor_v1_0_0.yaml"
+    },
+    {
+      "id": "shift_handoff_summariser",
+      "version": "1.0.0",
+      "tokens_approx": 1314,
+      "path": "shift_handoff_summariser_v1_0_0.yaml"
+    }
+  ],
+  "total_tokens_all_versions": 7337,
+  "latest_only_total": 5735,
+  "min_tokens_any_version": 1314,
+  "meets_4000_total": true,
+  "meets_500_each": true
+}

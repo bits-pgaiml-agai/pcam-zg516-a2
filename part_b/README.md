@@ -1,40 +1,31 @@
-# Part B — Versioned Prompt Registry (individual)
+# Part B — Versioned Prompt Registry (Group 15)
 
-Scaffold for the Part B deliverable checklist (Assignment-2 §4.7).
-
-## Layout
+Part B is **individual**. Each member submits a self-contained package under `members/`:
 
 ```
 part_b/
 ├── README.md
-├── registry/
-│   ├── prompts/*.yaml
-│   └── registry.py
-├── schemas/*.py
-├── data/
-│   ├── golden_set.jsonl
-│   └── DATA_STATEMENT.md
-├── eval/
-│   ├── evaluate.py
-│   ├── metrics.py
-│   └── results/
-├── models/config.yaml
-├── token_count.py
-└── report.pdf
+├── members/
+│   ├── venkata_tunuguntla/   # Warehouse WES exception triage
+│   ├── anil_kumar_reddy/     # Database operations incident triage
+│   └── nisha_palanisamy/     # OMS / customer order exception triage
+├── scripts/
+└── _shared_templates/
 ```
 
-## Reproduce evaluation (once implemented)
+| Member | Folder | Domain |
+|--------|--------|--------|
+| Venkata Srinivasa Rao Tunuguntla | [`members/venkata_tunuguntla/`](members/venkata_tunuguntla/) | Warehouse execution — exception triage & remediation |
+| Anil Kumar Reddy K | [`members/anil_kumar_reddy/`](members/anil_kumar_reddy/) | Database operations — incident triage & recommendations |
+| Nisha Palanisamy | [`members/nisha_palanisamy/`](members/nisha_palanisamy/) | OMS / customer order exception triage & customer updates |
+
+Each package follows assignment §4.7 (`registry/`, `schemas/`, `data/`, `eval/`, `models/`, `token_count.py`).
 
 ```bash
-python eval/evaluate.py --model <name> --prompt-version <semver>
+cd part_b/members/<member_folder>
+pip install -r requirements.txt
+python token_count.py
+python eval/evaluate.py --model mock --prompt-version latest
 ```
 
-## Checklist
-
-- [ ] ≥4 prompts, ≥4,000 tokens total, no prompt under 500 tokens
-- [ ] ≥1 prompt with ≥2 versions (evaluated)
-- [ ] Pydantic I/O for every prompt + ≥1 business-rule validator
-- [ ] Golden set ≥20 cases, ≥4 edge/adversarial
-- [ ] ≥3 models: Qwen, DeepSeek, gpt-oss-20b (one each)
-- [ ] Migration plan OR per-prompt model selection
-- [ ] Data handling statement + AI-assistant use declaration
+For open-weight runs (Qwen / DeepSeek / gpt-oss), set `LLM_BACKEND=ollama` and pass `--model`.
