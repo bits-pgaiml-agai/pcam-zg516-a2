@@ -3,7 +3,7 @@
     "id": "T01",
     "modality": "text",
     "allowed": true,
-    "answer": "P95 put dwell SLA is 90 seconds per induction cycle. Source: WES-PUT-000.pdf p.1.",
+    "answer": "The P95 put dwell SLA is 90 seconds per induction cycle, as indicated by the evidence from WES-PUT-000.pdf p.1.",
     "citations": [
       "WES-PUT-000.pdf p.1"
     ],
@@ -11,23 +11,23 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9090909090909091,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.6428571428571429,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.7,
     "citation_supported": true,
-    "latency_sec": 0.0009918300002027536,
-    "input_tokens": 38,
-    "output_tokens": 13,
-    "guardrail_overhead_sec": 3.589300104067661e-05,
-    "backend": "mock",
+    "latency_sec": 2.984218499972485,
+    "input_tokens": 458,
+    "output_tokens": 37,
+    "guardrail_overhead_sec": 0.0008820999646559358,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PUT-000-p1-text-550-0",
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.7970750300570189,
+        "score": 0.797078310865482,
         "text": "P95 put dwell SLA is 90 seconds per induction cycle."
       },
       {
@@ -35,23 +35,7 @@
         "source": "WES-PUT-080.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.20584068286643237,
-        "text": "Local put dwell target for wall-1 is 60 seconds."
-      },
-      {
-        "chunk_id": "WES-PUT-100-p1-text-658-0",
-        "source": "WES-PUT-100.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.20584068286643237,
-        "text": "Local put dwell target for wall-1 is 60 seconds."
-      },
-      {
-        "chunk_id": "WES-PUT-040-p1-text-594-0",
-        "source": "WES-PUT-040.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.20584068286643237,
+        "score": 0.20578682100376988,
         "text": "Local put dwell target for wall-1 is 60 seconds."
       },
       {
@@ -59,7 +43,15 @@
         "source": "WES-PUT-060.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.20584068286643237,
+        "score": 0.20578682100376988,
+        "text": "Local put dwell target for wall-1 is 60 seconds."
+      },
+      {
+        "chunk_id": "WES-PUT-040-p1-text-594-0",
+        "source": "WES-PUT-040.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.20578682100376988,
         "text": "Local put dwell target for wall-1 is 60 seconds."
       },
       {
@@ -67,23 +59,31 @@
         "source": "WES-PUT-020.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.20584068286643237,
+        "score": 0.20578682100376988,
         "text": "Local put dwell target for wall-1 is 60 seconds."
       },
       {
-        "chunk_id": "WES-PUT-030-p1-text-583-0",
-        "source": "WES-PUT-030.pdf",
+        "chunk_id": "WES-PUT-100-p1-text-658-0",
+        "source": "WES-PUT-100.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.19888292180078465,
-        "text": "Local put dwell target for wall-11 is 60 seconds."
+        "score": 0.20578682100376988,
+        "text": "Local put dwell target for wall-1 is 60 seconds."
       },
       {
         "chunk_id": "WES-PUT-090-p1-text-647-0",
         "source": "WES-PUT-090.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.19888292180078465,
+        "score": 0.19883236715532515,
+        "text": "Local put dwell target for wall-11 is 60 seconds."
+      },
+      {
+        "chunk_id": "WES-PUT-070-p1-text-627-0",
+        "source": "WES-PUT-070.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.19883236715532515,
         "text": "Local put dwell target for wall-11 is 60 seconds."
       }
     ]
@@ -105,74 +105,74 @@
     "citation_matches_gold_page": true,
     "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.0010409120004624128,
-    "input_tokens": 70,
-    "output_tokens": 18,
-    "guardrail_overhead_sec": 3.870699947583489e-05,
-    "backend": "mock",
+    "latency_sec": 4.817844900069758,
+    "input_tokens": 584,
+    "output_tokens": 57,
+    "guardrail_overhead_sec": 0.00017580005805939436,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PUT-000-p1-text-549-0",
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.9266571822224561,
+        "score": 0.9267507430924358,
         "text": "A put confirmation must be scanned before the next SKU is released to the wall."
-      },
-      {
-        "chunk_id": "WES-PUT-040-p2-image-602-0",
-        "source": "WES-PUT-040.pdf",
-        "page": 2,
-        "modality": "image",
-        "score": 0.158698466281869,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 3 must complete before downstream release. Topic: put wall"
-      },
-      {
-        "chunk_id": "WES-PUT-060-p2-image-623-0",
-        "source": "WES-PUT-060.pdf",
-        "page": 2,
-        "modality": "image",
-        "score": 0.158698466281869,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 4 must complete before downstream release. Topic: put wall"
-      },
-      {
-        "chunk_id": "WES-PUT-080-p2-image-643-0",
-        "source": "WES-PUT-080.pdf",
-        "page": 2,
-        "modality": "image",
-        "score": 0.158698466281869,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 1 must complete before downstream release. Topic: put wall"
-      },
-      {
-        "chunk_id": "WES-PUT-100-p2-image-666-0",
-        "source": "WES-PUT-100.pdf",
-        "page": 2,
-        "modality": "image",
-        "score": 0.158698466281869,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 2 must complete before downstream release. Topic: put wall"
       },
       {
         "chunk_id": "WES-PUT-000-p2-image-559-0",
         "source": "WES-PUT-000.pdf",
         "page": 2,
         "modality": "image",
-        "score": 0.158698466281869,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 1 must complete before downstream release. Topic: put wall"
+        "score": 0.1618277543803937,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 1 must complete before downstream release. Topic: put wall"
+      },
+      {
+        "chunk_id": "WES-PUT-100-p2-image-666-0",
+        "source": "WES-PUT-100.pdf",
+        "page": 2,
+        "modality": "image",
+        "score": 0.1618277543803937,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 2 must complete before downstream release. Topic: put wall"
+      },
+      {
+        "chunk_id": "WES-PUT-080-p2-image-643-0",
+        "source": "WES-PUT-080.pdf",
+        "page": 2,
+        "modality": "image",
+        "score": 0.1618277543803937,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 1 must complete before downstream release. Topic: put wall"
+      },
+      {
+        "chunk_id": "WES-PUT-060-p2-image-623-0",
+        "source": "WES-PUT-060.pdf",
+        "page": 2,
+        "modality": "image",
+        "score": 0.1618277543803937,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 4 must complete before downstream release. Topic: put wall"
       },
       {
         "chunk_id": "WES-PUT-020-p2-image-579-0",
         "source": "WES-PUT-020.pdf",
         "page": 2,
         "modality": "image",
-        "score": 0.158698466281869,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 2 must complete before downstream release. Topic: put wall"
+        "score": 0.1618277543803937,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 2 must complete before downstream release. Topic: put wall"
+      },
+      {
+        "chunk_id": "WES-PUT-040-p2-image-602-0",
+        "source": "WES-PUT-040.pdf",
+        "page": 2,
+        "modality": "image",
+        "score": 0.1618277543803937,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 3 must complete before downstream release. Topic: put wall"
       },
       {
         "chunk_id": "WES-ASN-002-p1-text-3-0",
         "source": "WES-ASN-002.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.12957833196001398,
+        "score": 0.13014803627977592,
         "text": "Damaged cartons must be booked to exception code RCV-DMG within 15 minutes."
       }
     ]
@@ -181,7 +181,7 @@
     "id": "T03",
     "modality": "text",
     "allowed": true,
-    "answer": "Light-directed put uses green for target cubby and red for blocked lane. Source: WES-PUT-000.pdf p.1.",
+    "answer": "Source: WES-PUT-000.pdf p.1 | text/put_wall\nGreen indicates the target cubby, and red indicates a blocked lane.",
     "citations": [
       "WES-PUT-000.pdf p.1"
     ],
@@ -189,23 +189,23 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.923076923076923,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.5925925925925926,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.7,
     "citation_supported": true,
-    "latency_sec": 0.001197962999867741,
-    "input_tokens": 30,
-    "output_tokens": 15,
-    "guardrail_overhead_sec": 5.013499867345672e-05,
-    "backend": "mock",
+    "latency_sec": 2.8450499000027776,
+    "input_tokens": 504,
+    "output_tokens": 35,
+    "guardrail_overhead_sec": 0.00016900000628083944,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PUT-000-p1-text-551-0",
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.5226186384398536,
+        "score": 0.5226821672277406,
         "text": "Light-directed put uses green for target cubby and red for blocked lane."
       },
       {
@@ -213,7 +213,7 @@
         "source": "WES-PUT-070.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.32767395520495807,
+        "score": 0.3276344257797401,
         "text": "Lane=L2; Cubbies=14; SLA_sec=90; Status=BLOCKED"
       },
       {
@@ -221,7 +221,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.32442249958254016,
+        "score": 0.3243793936096879,
         "text": "Lane=L2; Cubbies=10; SLA_sec=90; Status=BLOCKED"
       },
       {
@@ -229,15 +229,15 @@
         "source": "WES-PUT-010.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.21719469654246815,
+        "score": 0.21715727460693937,
         "text": "Lane=L1; Cubbies=14; SLA_sec=90; Status=ACTIVE"
       },
       {
-        "chunk_id": "WES-PUT-100-p1-table-663-0",
-        "source": "WES-PUT-100.pdf",
+        "chunk_id": "WES-PUT-010-p1-table-568-0",
+        "source": "WES-PUT-010.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.21719469654246815,
+        "score": 0.21715727460693937,
         "text": "Lane=L2; Cubbies=14; SLA_sec=90; Status=ACTIVE"
       },
       {
@@ -245,15 +245,7 @@
         "source": "WES-PUT-040.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.21719469654246815,
-        "text": "Lane=L2; Cubbies=14; SLA_sec=90; Status=ACTIVE"
-      },
-      {
-        "chunk_id": "WES-PUT-010-p1-table-568-0",
-        "source": "WES-PUT-010.pdf",
-        "page": 1,
-        "modality": "table",
-        "score": 0.21719469654246815,
+        "score": 0.21715727460693937,
         "text": "Lane=L2; Cubbies=14; SLA_sec=90; Status=ACTIVE"
       },
       {
@@ -261,8 +253,16 @@
         "source": "WES-PUT-090.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.21719469654246815,
+        "score": 0.21715727460693937,
         "text": "Lane=L1; Cubbies=14; SLA_sec=90; Status=ACTIVE"
+      },
+      {
+        "chunk_id": "WES-PUT-100-p1-table-663-0",
+        "source": "WES-PUT-100.pdf",
+        "page": 1,
+        "modality": "table",
+        "score": 0.21715727460693937,
+        "text": "Lane=L2; Cubbies=14; SLA_sec=90; Status=ACTIVE"
       }
     ]
   },
@@ -283,58 +283,34 @@
     "citation_matches_gold_page": true,
     "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.0009449310000491096,
-    "input_tokens": 34,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 3.6935000025550835e-05,
-    "backend": "mock",
+    "latency_sec": 1.307307800045237,
+    "input_tokens": 424,
+    "output_tokens": 15,
+    "guardrail_overhead_sec": 0.00013759988360106945,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PIC-001-p1-text-447-0",
         "source": "WES-PIC-001.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.7046021012984187,
+        "score": 0.7046007205082647,
         "text": "Shortest-path heuristic is disabled when congestion score exceeds 0.7."
       },
       {
-        "chunk_id": "WES-PIC-051-p1-text-493-0",
-        "source": "WES-PIC-051.pdf",
+        "chunk_id": "WES-PIC-101-p1-text-542-0",
+        "source": "WES-PIC-101.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.12128376962939802,
-        "text": "Congestion threshold for zone D is documented locally."
-      },
-      {
-        "chunk_id": "WES-PIC-071-p1-text-514-0",
-        "source": "WES-PIC-071.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.12128376962939802,
+        "score": 0.12124444682273819,
         "text": "Congestion threshold for zone F is documented locally."
-      },
-      {
-        "chunk_id": "WES-PIC-011-p1-text-458-0",
-        "source": "WES-PIC-011.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.12128376962939802,
-        "text": "Congestion threshold for zone F is documented locally."
-      },
-      {
-        "chunk_id": "WES-PIC-091-p1-text-531-0",
-        "source": "WES-PIC-091.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.12128376962939802,
-        "text": "Congestion threshold for zone B is documented locally."
       },
       {
         "chunk_id": "WES-PIC-021-p1-text-465-0",
         "source": "WES-PIC-021.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.12128376962939802,
+        "score": 0.12124444682273819,
         "text": "Congestion threshold for zone D is documented locally."
       },
       {
@@ -342,7 +318,7 @@
         "source": "WES-PIC-041.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.12128376962939802,
+        "score": 0.12124444682273819,
         "text": "Congestion threshold for zone F is documented locally."
       },
       {
@@ -350,8 +326,32 @@
         "source": "WES-PIC-061.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.12128376962939802,
+        "score": 0.12124444682273819,
         "text": "Congestion threshold for zone B is documented locally."
+      },
+      {
+        "chunk_id": "WES-PIC-031-p1-text-475-0",
+        "source": "WES-PIC-031.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.12124444682273819,
+        "text": "Congestion threshold for zone B is documented locally."
+      },
+      {
+        "chunk_id": "WES-PIC-011-p1-text-458-0",
+        "source": "WES-PIC-011.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.12124444682273819,
+        "text": "Congestion threshold for zone F is documented locally."
+      },
+      {
+        "chunk_id": "WES-PIC-081-p1-text-521-0",
+        "source": "WES-PIC-081.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.12124444682273819,
+        "text": "Congestion threshold for zone D is documented locally."
       }
     ]
   },
@@ -359,7 +359,7 @@
     "id": "T05",
     "modality": "text",
     "allowed": true,
-    "answer": "Pickers must scan location then SKU then quantity for each pick line. Source: WES-PIC-001.pdf p.1.",
+    "answer": "Source: WES-PIC-001.pdf p.1, p.1 | text/pick_path, score=0.588. Pickers must scan location then SKU then quantity for each pick line.",
     "citations": [
       "WES-PIC-001.pdf p.1"
     ],
@@ -367,23 +367,23 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.923076923076923,
+    "answer_token_f1": 0.7741935483870968,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.6428571428571429,
     "citation_supported": true,
-    "latency_sec": 0.0009445609994145343,
-    "input_tokens": 40,
-    "output_tokens": 15,
-    "guardrail_overhead_sec": 5.896700167795643e-05,
-    "backend": "mock",
+    "latency_sec": 3.7882046999875456,
+    "input_tokens": 439,
+    "output_tokens": 47,
+    "guardrail_overhead_sec": 0.0002009999006986618,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PIC-001-p1-text-448-0",
         "source": "WES-PIC-001.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.5875083183326698,
+        "score": 0.5879304638355729,
         "text": "Pickers must scan location then SKU then quantity for each pick line."
       },
       {
@@ -391,7 +391,7 @@
         "source": "WES-PIC-011.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.1978315923730703,
+        "score": 0.19763866237595318,
         "text": "Scan sequence variant 11 applies in this zone guide."
       },
       {
@@ -399,7 +399,7 @@
         "source": "WES-PIC-041.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.19641745868009425,
+        "score": 0.19622485729687444,
         "text": "Scan sequence variant 41 applies in this zone guide."
       },
       {
@@ -407,7 +407,7 @@
         "source": "WES-PIC-061.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.19625127412273652,
+        "score": 0.19605868981665076,
         "text": "Scan sequence variant 61 applies in this zone guide."
       },
       {
@@ -415,15 +415,23 @@
         "source": "WES-PIC-101.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.19583413127740434,
+        "score": 0.19564157552717315,
         "text": "Scan sequence variant 101 applies in this zone guide."
+      },
+      {
+        "chunk_id": "WES-PIC-051-p1-text-494-0",
+        "source": "WES-PIC-051.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.1953691428629235,
+        "text": "Scan sequence variant 51 applies in this zone guide."
       },
       {
         "chunk_id": "WES-PIC-021-p1-text-466-0",
         "source": "WES-PIC-021.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.19556168968927556,
+        "score": 0.1953691428629235,
         "text": "Scan sequence variant 21 applies in this zone guide."
       },
       {
@@ -431,16 +439,8 @@
         "source": "WES-PIC-071.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.19556168968927556,
+        "score": 0.1953691428629235,
         "text": "Scan sequence variant 71 applies in this zone guide."
-      },
-      {
-        "chunk_id": "WES-PIC-031-p1-text-476-0",
-        "source": "WES-PIC-031.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.19556168968927556,
-        "text": "Scan sequence variant 31 applies in this zone guide."
       }
     ]
   },
@@ -448,7 +448,7 @@
     "id": "T06",
     "modality": "text",
     "allowed": true,
-    "answer": "Blind receiving is blocked when ASN lines exceed 200 without dock appointment. Source: WES-ASN-002.pdf p.1.",
+    "answer": "Blind receiving is blocked when ASN lines exceed 200 without dock appointment, as per the evidence from WES-ASN-002.pdf p.1.",
     "citations": [
       "WES-ASN-002.pdf p.1"
     ],
@@ -456,23 +456,23 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.923076923076923,
+    "answer_token_f1": 0.7333333333333334,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.7692307692307693,
     "citation_supported": true,
-    "latency_sec": 0.0008285099993372569,
-    "input_tokens": 35,
-    "output_tokens": 15,
-    "guardrail_overhead_sec": 6.037899947841652e-05,
-    "backend": "mock",
+    "latency_sec": 2.751874899957329,
+    "input_tokens": 452,
+    "output_tokens": 36,
+    "guardrail_overhead_sec": 0.00014709995593875647,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-ASN-002-p1-text-2-0",
         "source": "WES-ASN-002.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.6256910046348165,
+        "score": 0.6256271980613324,
         "text": "Blind receiving is blocked when ASN lines exceed 200 without dock appointment."
       },
       {
@@ -480,7 +480,7 @@
         "source": "WES-ASN-012.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.34962719237738404,
+        "score": 0.3495965113198324,
         "text": "Blind receiving rule variant 12 applies at this dock."
       },
       {
@@ -488,7 +488,7 @@
         "source": "WES-ASN-052.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.3490691034998781,
+        "score": 0.34903773054895204,
         "text": "Blind receiving rule variant 52 applies at this dock."
       },
       {
@@ -496,40 +496,40 @@
         "source": "WES-ASN-062.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.3488339707060547,
+        "score": 0.34880229734445123,
         "text": "Blind receiving rule variant 62 applies at this dock."
-      },
-      {
-        "chunk_id": "WES-ASN-072-p1-text-76-0",
-        "source": "WES-ASN-072.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.34785855768575613,
-        "text": "Blind receiving rule variant 72 applies at this dock."
-      },
-      {
-        "chunk_id": "WES-ASN-082-p1-text-90-0",
-        "source": "WES-ASN-082.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.34785855768575613,
-        "text": "Blind receiving rule variant 82 applies at this dock."
-      },
-      {
-        "chunk_id": "WES-ASN-102-p1-text-111-0",
-        "source": "WES-ASN-102.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.34785855768575613,
-        "text": "Blind receiving rule variant 102 applies at this dock."
       },
       {
         "chunk_id": "WES-ASN-042-p1-text-44-0",
         "source": "WES-ASN-042.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.34785855768575613,
+        "score": 0.34782559158889104,
         "text": "Blind receiving rule variant 42 applies at this dock."
+      },
+      {
+        "chunk_id": "WES-ASN-072-p1-text-76-0",
+        "source": "WES-ASN-072.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.34782559158889104,
+        "text": "Blind receiving rule variant 72 applies at this dock."
+      },
+      {
+        "chunk_id": "WES-ASN-022-p1-text-23-0",
+        "source": "WES-ASN-022.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.34782559158889104,
+        "text": "Blind receiving rule variant 22 applies at this dock."
+      },
+      {
+        "chunk_id": "WES-ASN-032-p1-text-34-0",
+        "source": "WES-ASN-032.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.34782559158889104,
+        "text": "Blind receiving rule variant 32 applies at this dock."
       }
     ]
   },
@@ -537,7 +537,7 @@
     "id": "T07",
     "modality": "text",
     "allowed": true,
-    "answer": "Damaged cartons must be booked to exception code RCV-DMG within 15 minutes. Source: WES-ASN-002.pdf p.1.",
+    "answer": "Source: WES-ASN-002.pdf p.1 | text/asn_receiving\nDamaged cartons must be booked to exception code RCV-DMG within 15 minutes.",
     "citations": [
       "WES-ASN-002.pdf p.1"
     ],
@@ -545,71 +545,71 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.923076923076923,
+    "answer_token_f1": 0.8571428571428571,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.7272727272727273,
     "citation_supported": true,
-    "latency_sec": 0.0008909019998100121,
-    "input_tokens": 44,
-    "output_tokens": 15,
-    "guardrail_overhead_sec": 3.716500032169279e-05,
-    "backend": "mock",
+    "latency_sec": 3.2158532000612468,
+    "input_tokens": 454,
+    "output_tokens": 43,
+    "guardrail_overhead_sec": 0.00016010005492717028,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-ASN-002-p1-text-3-0",
         "source": "WES-ASN-002.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.4167265287124714,
+        "score": 0.4164933900404487,
         "text": "Damaged cartons must be booked to exception code RCV-DMG within 15 minutes."
-      },
-      {
-        "chunk_id": "WES-WAV-103-p1-text-1043-0",
-        "source": "WES-WAV-103.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.24496081228300454,
-        "text": "validation fails, open the matching exception code and hold the unit."
       },
       {
         "chunk_id": "WES-ASN-042-p1-text-48-0",
         "source": "WES-ASN-042.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.24496081228300454,
+        "score": 0.2451406699268941,
         "text": "validation fails, open the matching exception code and hold the unit."
       },
       {
-        "chunk_id": "WES-WAV-043-p1-text-983-0",
-        "source": "WES-WAV-043.pdf",
+        "chunk_id": "WES-SAF-008-p1-text-674-0",
+        "source": "WES-SAF-008.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.24496081228300454,
+        "score": 0.2451406699268941,
         "text": "validation fails, open the matching exception code and hold the unit."
       },
       {
-        "chunk_id": "WES-WAV-013-p1-text-953-0",
-        "source": "WES-WAV-013.pdf",
+        "chunk_id": "WES-PAC-096-p1-text-428-0",
+        "source": "WES-PAC-096.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.24496081228300454,
+        "score": 0.2451406699268941,
         "text": "validation fails, open the matching exception code and hold the unit."
       },
       {
-        "chunk_id": "WES-SAF-108-p1-text-758-0",
-        "source": "WES-SAF-108.pdf",
+        "chunk_id": "WES-ASN-102-p1-text-115-0",
+        "source": "WES-ASN-102.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.24496081228300454,
+        "score": 0.2451406699268941,
         "text": "validation fails, open the matching exception code and hold the unit."
       },
       {
-        "chunk_id": "WES-SAF-098-p1-text-753-0",
-        "source": "WES-SAF-098.pdf",
+        "chunk_id": "WES-PAC-006-p1-text-333-0",
+        "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.24496081228300454,
+        "score": 0.2451406699268941,
+        "text": "validation fails, open the matching exception code and hold the unit."
+      },
+      {
+        "chunk_id": "WES-PAC-036-p1-text-364-0",
+        "source": "WES-PAC-036.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.2451406699268941,
         "text": "validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -617,7 +617,7 @@
         "source": "WES-ASN-072.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.24496081228300454,
+        "score": 0.2451406699268941,
         "text": "validation fails, open the matching exception code and hold the unit."
       }
     ]
@@ -639,18 +639,18 @@
     "citation_matches_gold_page": true,
     "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.0009029399989231024,
-    "input_tokens": 38,
-    "output_tokens": 11,
-    "guardrail_overhead_sec": 3.179700070177205e-05,
-    "backend": "mock",
+    "latency_sec": 1.304965499904938,
+    "input_tokens": 443,
+    "output_tokens": 15,
+    "guardrail_overhead_sec": 0.0001458000624552369,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
-        "chunk_id": "WES-WAV-003-p1-text-938-0",
+        "chunk_id": "WES-WAV-003-p1-text-862-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.7719364834340453,
+        "score": 0.7719430104410694,
         "text": "Maximum concurrent active waves per building is 8."
       },
       {
@@ -658,7 +658,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.09861316142347212,
+        "score": 0.09859462140109734,
         "text": "P95 put dwell SLA is 90 seconds per induction cycle."
       },
       {
@@ -666,48 +666,48 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.0919762264517284,
+        "score": 0.09198734761918864,
         "text": "Pack confirmation posts tracking number back to host OMS."
       },
       {
-        "chunk_id": "WES-SYS-009-p1-text-845-0",
+        "chunk_id": "WES-SYS-009-p1-text-769-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.0878291178007982,
+        "score": 0.08782375461868218,
         "text": "WES orchestrates receiving, inventory, fulfilment waves, packing and shipping."
       },
       {
-        "chunk_id": "WES-WAV-083-p1-text-1020-0",
-        "source": "WES-WAV-083.pdf",
+        "chunk_id": "WES-WAV-083-p1-text-1012-0",
+        "source": "WES-WAV-083.pptx",
         "page": 1,
         "modality": "text",
-        "score": 0.08439207523987716,
+        "score": 0.08438129670125083,
         "text": "Building wave concurrency cap note 83."
       },
       {
-        "chunk_id": "WES-WAV-093-p1-text-1028-0",
-        "source": "WES-WAV-093.pdf",
+        "chunk_id": "WES-WAV-093-p1-text-1020-0",
+        "source": "WES-WAV-093.pptx",
         "page": 1,
         "modality": "text",
-        "score": 0.08431667312285607,
+        "score": 0.08430580589616936,
         "text": "Building wave concurrency cap note 93."
       },
       {
-        "chunk_id": "WES-WAV-103-p1-text-1039-0",
-        "source": "WES-WAV-103.pdf",
+        "chunk_id": "WES-WAV-103-p1-text-1031-0",
+        "source": "WES-WAV-103.pptx",
         "page": 1,
         "modality": "text",
-        "score": 0.08423227449589502,
+        "score": 0.08422130660257302,
         "text": "Building wave concurrency cap note 103."
       },
       {
-        "chunk_id": "WES-WAV-063-p1-text-998-0",
-        "source": "WES-WAV-063.pdf",
+        "chunk_id": "WES-WAV-013-p1-text-941-0",
+        "source": "WES-WAV-013.pptx",
         "page": 1,
         "modality": "text",
-        "score": 0.0841366511470919,
-        "text": "Building wave concurrency cap note 63."
+        "score": 0.08412556755545313,
+        "text": "Building wave concurrency cap note 13."
       }
     ]
   },
@@ -715,7 +715,7 @@
     "id": "T09",
     "modality": "text",
     "allowed": true,
-    "answer": "Wave release is gated on inventory reservation success rate >= 98%. Source: WES-WAV-003.pdf p.1.",
+    "answer": "Source: WES-WAV-003.pdf p.1; Wave release is gated on inventory reservation success rate >= 98%.",
     "citations": [
       "WES-WAV-003.pdf p.1"
     ],
@@ -723,79 +723,79 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9090909090909091,
+    "answer_token_f1": 0.9523809523809523,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
     "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.0010856979988602689,
-    "input_tokens": 28,
-    "output_tokens": 14,
-    "guardrail_overhead_sec": 3.990799996245187e-05,
-    "backend": "mock",
+    "latency_sec": 2.342069700011052,
+    "input_tokens": 526,
+    "output_tokens": 30,
+    "guardrail_overhead_sec": 0.00016080006025731564,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
-        "chunk_id": "WES-WAV-003-p1-text-940-0",
+        "chunk_id": "WES-WAV-003-p1-text-864-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.5990855255070872,
+        "score": 0.5990757970530673,
         "text": "Wave release is gated on inventory reservation success rate >= 98%."
       },
       {
-        "chunk_id": "WES-WAV-003-p1-table-945-0",
+        "chunk_id": "WES-WAV-003-p1-table-869-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.20719692541014084,
+        "score": 0.2070866507990881,
         "text": "Wave=W-5; Orders=83; Priority=MED; Reservation_%=98.4"
       },
       {
-        "chunk_id": "WES-WAV-103-p1-table-1046-0",
-        "source": "WES-WAV-103.pdf",
-        "page": 1,
+        "chunk_id": "WES-WAV-103-p2-table-1038-0",
+        "source": "WES-WAV-103.pptx",
+        "page": 2,
         "modality": "table",
-        "score": 0.2070212518374811,
+        "score": 0.20691152943079025,
         "text": "Wave=W-5; Orders=93; Priority=MED; Reservation_%=98.4"
       },
       {
-        "chunk_id": "WES-WAV-003-p1-table-944-0",
+        "chunk_id": "WES-WAV-003-p1-table-868-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.20679287015782036,
+        "score": 0.20668372199259022,
         "text": "Wave=W-4; Orders=103; Priority=HIGH; Reservation_%=99.1"
       },
       {
-        "chunk_id": "WES-WAV-103-p1-table-1045-0",
-        "source": "WES-WAV-103.pdf",
-        "page": 1,
+        "chunk_id": "WES-WAV-103-p2-table-1037-0",
+        "source": "WES-WAV-103.pptx",
+        "page": 2,
         "modality": "table",
-        "score": 0.20638863323273654,
+        "score": 0.20628079076202965,
         "text": "Wave=W-4; Orders=123; Priority=HIGH; Reservation_%=99.1"
       },
       {
-        "chunk_id": "WES-WAV-003-p1-table-946-0",
+        "chunk_id": "WES-WAV-003-p1-table-870-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "table",
-        "score": 0.2063065808348128,
+        "score": 0.20619919933266287,
         "text": "Wave=W-6; Orders=63; Priority=LOW; Reservation_%=97.9"
       },
       {
-        "chunk_id": "WES-WAV-103-p1-table-1047-0",
-        "source": "WES-WAV-103.pdf",
-        "page": 1,
+        "chunk_id": "WES-WAV-103-p2-table-1039-0",
+        "source": "WES-WAV-103.pptx",
+        "page": 2,
         "modality": "table",
-        "score": 0.2063065808348128,
+        "score": 0.20619919933266287,
         "text": "Wave=W-6; Orders=63; Priority=LOW; Reservation_%=97.9"
       },
       {
-        "chunk_id": "WES-WAV-063-p1-table-1005-0",
-        "source": "WES-WAV-063.pdf",
-        "page": 1,
+        "chunk_id": "WES-WAV-063-p2-table-997-0",
+        "source": "WES-WAV-063.pptx",
+        "page": 2,
         "modality": "table",
-        "score": 0.20473123778605773,
+        "score": 0.20463134247505754,
         "text": "Wave=W-15; Orders=83; Priority=MED; Reservation_%=98.4"
       }
     ]
@@ -817,18 +817,18 @@
     "citation_matches_gold_page": true,
     "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.0010266509998473339,
-    "input_tokens": 31,
-    "output_tokens": 11,
-    "guardrail_overhead_sec": 3.315899994049687e-05,
-    "backend": "mock",
+    "latency_sec": 1.15237329993397,
+    "input_tokens": 420,
+    "output_tokens": 15,
+    "guardrail_overhead_sec": 0.00018129998352378607,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-INV-004-p1-text-222-0",
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.8105986941711185,
+        "score": 0.8108238134958432,
         "text": "Variance above 2% triggers recount before adjustment posting."
       },
       {
@@ -836,7 +836,7 @@
         "source": "WES-INV-014.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.1695193565258657,
+        "score": 0.16937870499394897,
         "text": "Variance threshold note for inventory doc 14."
       },
       {
@@ -844,7 +844,7 @@
         "source": "WES-INV-014.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.16875833089635817,
+        "score": 0.16861778980529785,
         "text": "Adjustment role note for inventory doc 14."
       },
       {
@@ -852,40 +852,40 @@
         "source": "WES-INV-034.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.1685917297038748,
+        "score": 0.16845123481238827,
         "text": "Variance threshold note for inventory doc 34."
-      },
-      {
-        "chunk_id": "WES-INV-044-p1-text-262-0",
-        "source": "WES-INV-044.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.16818016660807233,
-        "text": "Variance threshold note for inventory doc 44."
       },
       {
         "chunk_id": "WES-INV-054-p1-text-271-0",
         "source": "WES-INV-054.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.16818016660807233,
+        "score": 0.16803970357458645,
         "text": "Variance threshold note for inventory doc 54."
       },
       {
-        "chunk_id": "WES-INV-024-p1-text-241-0",
-        "source": "WES-INV-024.pdf",
+        "chunk_id": "WES-INV-044-p1-text-262-0",
+        "source": "WES-INV-044.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.16800746270360933,
-        "text": "Variance threshold note for inventory doc 24."
+        "score": 0.16803970357458645,
+        "text": "Variance threshold note for inventory doc 44."
       },
       {
         "chunk_id": "WES-INV-064-p1-text-281-0",
         "source": "WES-INV-064.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.16800746270360933,
+        "score": 0.167867007953277,
         "text": "Variance threshold note for inventory doc 64."
+      },
+      {
+        "chunk_id": "WES-INV-024-p1-text-241-0",
+        "source": "WES-INV-024.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.167867007953277,
+        "text": "Variance threshold note for inventory doc 24."
       }
     ]
   },
@@ -893,7 +893,7 @@
     "id": "T11",
     "modality": "text",
     "allowed": true,
-    "answer": "Stuck-in-cubby incidents open a put-wall recovery task within 5 minutes. Source: WES-EXC-005.pdf p.1.",
+    "answer": "Source: WES-EXC-005.pdf p.1 | text/exceptions\n\nStuck-in-cubby incidents open a put-wall recovery task within 5 minutes.",
     "citations": [
       "WES-EXC-005.pdf p.1"
     ],
@@ -901,23 +901,23 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9090909090909091,
+    "answer_token_f1": 0.8695652173913044,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.8,
     "citation_supported": true,
-    "latency_sec": 0.0010207119994447567,
-    "input_tokens": 42,
-    "output_tokens": 13,
-    "guardrail_overhead_sec": 3.8496998968184926e-05,
-    "backend": "mock",
+    "latency_sec": 3.3136558999540284,
+    "input_tokens": 503,
+    "output_tokens": 38,
+    "guardrail_overhead_sec": 0.00016109994612634182,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-EXC-005-p1-text-122-0",
         "source": "WES-EXC-005.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.635588899887543,
+        "score": 0.6350161499668,
         "text": "Stuck-in-cubby incidents open a put-wall recovery task within 5 minutes."
       },
       {
@@ -925,7 +925,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.1648419378604009,
+        "score": 0.16461717076736682,
         "text": "Document 0: Put-wall lane capacity for wall-1 is 12 cubbies."
       },
       {
@@ -933,7 +933,7 @@
         "source": "WES-PUT-060.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.1585248691628045,
+        "score": 0.1583117770993882,
         "text": "Document 60: Put-wall lane capacity for wall-1 is 16 cubbies."
       },
       {
@@ -941,7 +941,7 @@
         "source": "WES-PUT-100.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.15760371722400102,
+        "score": 0.1573913361683463,
         "text": "Document 100: Put-wall lane capacity for wall-1 is 16 cubbies."
       },
       {
@@ -949,7 +949,7 @@
         "source": "WES-PUT-020.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.15738688349429064,
+        "score": 0.15717464918517365,
         "text": "Document 20: Put-wall lane capacity for wall-1 is 16 cubbies."
       },
       {
@@ -957,7 +957,7 @@
         "source": "WES-PUT-080.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.1568034625637569,
+        "score": 0.15659182217735768,
         "text": "Document 80: Put-wall lane capacity for wall-1 is 12 cubbies."
       },
       {
@@ -965,7 +965,7 @@
         "source": "WES-PUT-040.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.1568034625637569,
+        "score": 0.15659182217735768,
         "text": "Document 40: Put-wall lane capacity for wall-1 is 12 cubbies."
       },
       {
@@ -973,7 +973,7 @@
         "source": "WES-PUT-090.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.1560732050591011,
+        "score": 0.15586790195274702,
         "text": "Document 90: Put-wall lane capacity for wall-11 is 14 cubbies."
       }
     ]
@@ -995,18 +995,18 @@
     "citation_matches_gold_page": true,
     "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.000899733999176533,
-    "input_tokens": 24,
-    "output_tokens": 13,
-    "guardrail_overhead_sec": 9.053299982042518e-05,
-    "backend": "mock",
+    "latency_sec": 1.4679815000854433,
+    "input_tokens": 392,
+    "output_tokens": 15,
+    "guardrail_overhead_sec": 0.00011809996794909239,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PAC-006-p1-text-329-0",
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.42552175359986655,
+        "score": 0.42553078909619385,
         "text": "Weight check tolerance is +/- 3% of expected ship weight."
       },
       {
@@ -1014,7 +1014,7 @@
         "source": "WES-PAC-016.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.2256921472920987,
+        "score": 0.2256823756575818,
         "text": "Weight tolerance note 16."
       },
       {
@@ -1022,7 +1022,7 @@
         "source": "WES-PAC-046.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.22267227643503357,
+        "score": 0.22265878305639125,
         "text": "Weight tolerance note 46."
       },
       {
@@ -1030,23 +1030,15 @@
         "source": "WES-PAC-056.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.22192135653217804,
+        "score": 0.22190687693663524,
         "text": "Weight tolerance note 56."
-      },
-      {
-        "chunk_id": "WES-PAC-036-p1-text-360-0",
-        "source": "WES-PAC-036.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 0.22041519640559032,
-        "text": "Weight tolerance note 36."
       },
       {
         "chunk_id": "WES-PAC-026-p1-text-352-0",
         "source": "WES-PAC-026.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.22041519640559032,
+        "score": 0.22039869098217363,
         "text": "Weight tolerance note 26."
       },
       {
@@ -1054,16 +1046,24 @@
         "source": "WES-PAC-106.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.22041519640559032,
+        "score": 0.22039869098217363,
         "text": "Weight tolerance note 106."
       },
       {
-        "chunk_id": "WES-PAC-066-p1-text-393-0",
-        "source": "WES-PAC-066.pdf",
+        "chunk_id": "WES-PAC-036-p1-text-360-0",
+        "source": "WES-PAC-036.pdf",
         "page": 1,
         "modality": "text",
-        "score": 0.21975024689000788,
-        "text": "Weight tolerance note 66."
+        "score": 0.22039869098217363,
+        "text": "Weight tolerance note 36."
+      },
+      {
+        "chunk_id": "WES-PAC-086-p1-text-416-0",
+        "source": "WES-PAC-086.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 0.2197328313076904,
+        "text": "Weight tolerance note 86."
       }
     ]
   },
@@ -1071,7 +1071,7 @@
     "id": "B01",
     "modality": "table",
     "allowed": true,
-    "answer": "Lane L1 has SLA_sec 90. Source: WES-PUT-000.pdf p.1.",
+    "answer": "Lane=L1; Cubbies=12; SLA_sec=90; Status=ACTIVE Source: WES-PUT-000.pdf p.1.",
     "citations": [
       "WES-PUT-000.pdf p.1"
     ],
@@ -1079,23 +1079,23 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8571428571428571,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.4705882352941177,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 0.6,
+    "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.001076844999261084,
-    "input_tokens": 21,
-    "output_tokens": 8,
-    "guardrail_overhead_sec": 4.5976999899721704e-05,
-    "backend": "mock",
+    "latency_sec": 2.155703399912454,
+    "input_tokens": 488,
+    "output_tokens": 27,
+    "guardrail_overhead_sec": 0.00015499989967793226,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PUT-000-p1-table-555-0",
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.5333875157488848,
+        "score": 2.5333338973468322,
         "text": "Lane=L1; Cubbies=12; SLA_sec=90; Status=ACTIVE"
       },
       {
@@ -1103,7 +1103,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.399422946034423,
+        "score": 2.3993672341418337,
         "text": "Lane=L3; Cubbies=14; SLA_sec=120; Status=ACTIVE"
       },
       {
@@ -1111,7 +1111,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.396385486979741,
+        "score": 2.396326711929722,
         "text": "Lane=L2; Cubbies=10; SLA_sec=90; Status=BLOCKED"
       },
       {
@@ -1119,7 +1119,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2756477706137734,
+        "score": 2.2755156851663685,
         "text": "Document 0: Put-wall lane capacity for wall-1 is 12 cubbies."
       },
       {
@@ -1127,7 +1127,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2366335289002808,
+        "score": 2.236512557252219,
         "text": "Light-directed put uses green for target cubby and red for blocked lane."
       },
       {
@@ -1135,7 +1135,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2281391040746685,
+        "score": 2.2281532043722394,
         "text": "Put Wall Operations - SOP #000"
       },
       {
@@ -1143,7 +1143,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.179502381152824,
+        "score": 2.179312686181035,
         "text": "A put confirmation must be scanned before the next SKU is released to the wall."
       },
       {
@@ -1151,7 +1151,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.167844281632373,
+        "score": 2.1679184224921806,
         "text": "If validation fails, open the matching exception code and hold the unit."
       }
     ]
@@ -1160,7 +1160,7 @@
     "id": "B02",
     "modality": "table",
     "allowed": true,
-    "answer": "Lane L2 has 10 cubbies. Source: WES-PUT-000.pdf p.1.",
+    "answer": "Lane=L2; Cubbies=10; SLA_sec=90; Status=BLOCKED Source: WES-PUT-000.pdf p.1.",
     "citations": [
       "WES-PUT-000.pdf p.1"
     ],
@@ -1168,23 +1168,23 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8333333333333333,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.37499999999999994,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 0.6666666666666666,
+    "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.0010854789998120395,
-    "input_tokens": 21,
-    "output_tokens": 8,
-    "guardrail_overhead_sec": 3.953800114686601e-05,
-    "backend": "mock",
+    "latency_sec": 3.1916932000312954,
+    "input_tokens": 499,
+    "output_tokens": 31,
+    "guardrail_overhead_sec": 0.00015450012870132923,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PUT-000-p1-table-556-0",
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.510669646369768,
+        "score": 2.5105637320323124,
         "text": "Lane=L2; Cubbies=10; SLA_sec=90; Status=BLOCKED"
       },
       {
@@ -1192,7 +1192,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.3733716449064963,
+        "score": 2.3732915053675567,
         "text": "Lane=L3; Cubbies=14; SLA_sec=120; Status=ACTIVE"
       },
       {
@@ -1200,7 +1200,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.3727817458215688,
+        "score": 2.3727003858165037,
         "text": "Lane=L1; Cubbies=12; SLA_sec=90; Status=ACTIVE"
       },
       {
@@ -1208,7 +1208,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2576385906932126,
+        "score": 2.257532033241443,
         "text": "Document 0: Put-wall lane capacity for wall-1 is 12 cubbies."
       },
       {
@@ -1216,7 +1216,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.232351949738895,
+        "score": 2.2323390079357286,
         "text": "Put Wall Operations - SOP #000"
       },
       {
@@ -1224,7 +1224,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.149139152394902,
+        "score": 2.1490676966604925,
         "text": "Light-directed put uses green for target cubby and red for blocked lane."
       },
       {
@@ -1232,15 +1232,15 @@
         "source": "WES-PUT-000.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.0941498178496665,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 1 must complete before downstream release. Topic: put wall"
+        "score": 2.0957237760901783,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 1 must complete before downstream release. Topic: put wall"
       },
       {
         "chunk_id": "WES-PUT-000-p1-text-552-0",
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0937609731742937,
+        "score": 2.094265879848929,
         "text": "All scans are validated by WES."
       }
     ]
@@ -1249,7 +1249,7 @@
     "id": "B03",
     "modality": "table",
     "allowed": true,
-    "answer": "Wave W-4 has priority HIGH. Source: WES-WAV-003.pdf p.1.",
+    "answer": "Source: WES-WAV-003.pdf p.1 | table/wave_planning | score=2.458\nWave W-4 has a priority score of HIGH.",
     "citations": [
       "WES-WAV-003.pdf p.1"
     ],
@@ -1257,79 +1257,79 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8333333333333333,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.5263157894736842,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 0.6,
+    "citation_support_proxy": 0.5555555555555556,
     "citation_supported": true,
-    "latency_sec": 0.0010683330001484137,
-    "input_tokens": 21,
-    "output_tokens": 8,
-    "guardrail_overhead_sec": 4.061899926455226e-05,
-    "backend": "mock",
+    "latency_sec": 3.3033469000365585,
+    "input_tokens": 488,
+    "output_tokens": 41,
+    "guardrail_overhead_sec": 0.00017560005653649569,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
-        "chunk_id": "WES-WAV-003-p1-table-944-0",
+        "chunk_id": "WES-WAV-003-p1-table-868-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.457928314810176,
+        "score": 2.457817777434017,
         "text": "Wave=W-4; Orders=103; Priority=HIGH; Reservation_%=99.1"
       },
       {
-        "chunk_id": "WES-WAV-003-p1-table-945-0",
+        "chunk_id": "WES-WAV-003-p1-table-869-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.401078349058727,
+        "score": 2.400968774304047,
         "text": "Wave=W-5; Orders=83; Priority=MED; Reservation_%=98.4"
       },
       {
-        "chunk_id": "WES-WAV-003-p1-table-946-0",
+        "chunk_id": "WES-WAV-003-p1-table-870-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.3978097161869525,
+        "score": 2.3976995341941554,
         "text": "Wave=W-6; Orders=63; Priority=LOW; Reservation_%=97.9"
       },
       {
-        "chunk_id": "WES-WAV-003-p1-text-936-0",
+        "chunk_id": "WES-WAV-003-p1-text-860-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.333323841525659,
+        "score": 2.3332865228358646,
         "text": "Wave Planning - REFERENCE #003"
       },
       {
-        "chunk_id": "WES-WAV-003-p1-text-937-0",
+        "chunk_id": "WES-WAV-003-p1-text-861-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.3024524309228687,
+        "score": 2.3023563710471833,
         "text": "Document 3: Wave W-4 priority score uses order age, SLA and cube utilization."
       },
       {
-        "chunk_id": "WES-WAV-003-p1-text-939-0",
+        "chunk_id": "WES-WAV-003-p1-text-863-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.188574803566173,
+        "score": 2.188732348203137,
         "text": "Single-line orders may bypass wave and go direct-to-pack."
       },
       {
-        "chunk_id": "WES-WAV-003-p1-text-940-0",
+        "chunk_id": "WES-WAV-003-p1-text-864-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.16642553397156,
+        "score": 2.1662874220665556,
         "text": "Wave release is gated on inventory reservation success rate >= 98%."
       },
       {
-        "chunk_id": "WES-WAV-003-p1-text-941-0",
+        "chunk_id": "WES-WAV-003-p1-text-865-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1079120355962,
+        "score": 2.1084828356418988,
         "text": "All scans are validated by WES."
       }
     ]
@@ -1338,7 +1338,7 @@
     "id": "B04",
     "modality": "table",
     "allowed": true,
-    "answer": "Wave W-4 reservation is 99.1 percent. Source: WES-WAV-003.pdf p.1.",
+    "answer": "Wave=W-4; Orders=103; Priority=HIGH; Reservation_%=99.1 Source: WES-WAV-003.pdf p.1.",
     "citations": [
       "WES-WAV-003.pdf p.1"
     ],
@@ -1346,79 +1346,79 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8571428571428571,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.4705882352941177,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 0.8,
+    "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.0011430430004111258,
-    "input_tokens": 23,
-    "output_tokens": 9,
-    "guardrail_overhead_sec": 4.308300049160607e-05,
-    "backend": "mock",
+    "latency_sec": 2.1786936999997124,
+    "input_tokens": 488,
+    "output_tokens": 28,
+    "guardrail_overhead_sec": 0.00016339996363967657,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
-        "chunk_id": "WES-WAV-003-p1-table-944-0",
+        "chunk_id": "WES-WAV-003-p1-table-868-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.3021373681754653,
+        "score": 2.3020881140698104,
         "text": "Wave=W-4; Orders=103; Priority=HIGH; Reservation_%=99.1"
       },
       {
-        "chunk_id": "WES-WAV-003-p1-text-936-0",
+        "chunk_id": "WES-WAV-003-p1-text-860-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.276637315734545,
+        "score": 2.2766194520651704,
         "text": "Wave Planning - REFERENCE #003"
       },
       {
-        "chunk_id": "WES-WAV-003-p1-table-945-0",
+        "chunk_id": "WES-WAV-003-p1-table-869-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.258928976198085,
+        "score": 2.2588799172930645,
         "text": "Wave=W-5; Orders=83; Priority=MED; Reservation_%=98.4"
       },
       {
-        "chunk_id": "WES-WAV-003-p1-table-946-0",
+        "chunk_id": "WES-WAV-003-p1-table-870-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.257735531088477,
+        "score": 2.2576865946583045,
         "text": "Wave=W-6; Orders=63; Priority=LOW; Reservation_%=97.9"
       },
       {
-        "chunk_id": "WES-WAV-003-p1-text-940-0",
+        "chunk_id": "WES-WAV-003-p1-text-864-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.222702725819904,
+        "score": 2.222521380813352,
         "text": "Wave release is gated on inventory reservation success rate >= 98%."
       },
       {
-        "chunk_id": "WES-WAV-003-p1-text-937-0",
+        "chunk_id": "WES-WAV-003-p1-text-861-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1564868045708283,
+        "score": 2.1564444642960288,
         "text": "Document 3: Wave W-4 priority score uses order age, SLA and cube utilization."
       },
       {
-        "chunk_id": "WES-WAV-003-p1-text-943-0",
+        "chunk_id": "WES-WAV-003-p1-text-867-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.12076083107434,
+        "score": 2.1206754518330277,
         "text": "confirmation for document index 3."
       },
       {
-        "chunk_id": "WES-WAV-003-p1-text-939-0",
+        "chunk_id": "WES-WAV-003-p1-text-863-0",
         "source": "WES-WAV-003.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.108745105205881,
+        "score": 2.108776714192169,
         "text": "Single-line orders may bypass wave and go direct-to-pack."
       }
     ]
@@ -1427,7 +1427,7 @@
     "id": "B05",
     "modality": "table",
     "allowed": true,
-    "answer": "SKU-0004 has ABC class A. Source: WES-INV-004.pdf p.1.",
+    "answer": "SKU=SKU-0004; OnHand=54; Allocated=14; ABC=A Source: WES-INV-004.pdf p.1.",
     "citations": [
       "WES-INV-004.pdf p.1"
     ],
@@ -1435,23 +1435,23 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8333333333333333,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.26666666666666666,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 0.75,
+    "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.0011046269992220914,
-    "input_tokens": 21,
-    "output_tokens": 8,
-    "guardrail_overhead_sec": 6.842999755463097e-05,
-    "backend": "mock",
+    "latency_sec": 2.642354500014335,
+    "input_tokens": 477,
+    "output_tokens": 32,
+    "guardrail_overhead_sec": 0.00017150002531707287,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-INV-004-p1-table-227-0",
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.5493743058191165,
+        "score": 2.5493406172931015,
         "text": "SKU=SKU-0004; OnHand=54; Allocated=14; ABC=A"
       },
       {
@@ -1459,7 +1459,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.3500666449222103,
+        "score": 2.349978316627374,
         "text": "SKU=SKU-0006; OnHand=16; Allocated=3; ABC=C"
       },
       {
@@ -1467,7 +1467,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.3478102762091635,
+        "score": 2.34772075727668,
         "text": "SKU=SKU-0005; OnHand=34; Allocated=9; ABC=B"
       },
       {
@@ -1475,7 +1475,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2770691106837884,
+        "score": 2.277009587962828,
         "text": "Document 4: Cycle count ABC class A locations every 11 days."
       },
       {
@@ -1483,7 +1483,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.171585495197984,
+        "score": 2.1716201665407975,
         "text": "Inventory Accuracy - DIAGRAM_SHEET #004"
       },
       {
@@ -1491,7 +1491,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.155625779679873,
+        "score": 2.1555301065873103,
         "text": "License-plate inventory is mandatory for multi-SKU pallets."
       },
       {
@@ -1499,7 +1499,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.127432184127311,
+        "score": 2.1273610852111142,
         "text": "confirmation for document index 4."
       },
       {
@@ -1507,7 +1507,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0796869968481926,
+        "score": 2.0797980898712556,
         "text": "Negative on-hand is blocked at WES; adjustments require supervisor role."
       }
     ]
@@ -1516,7 +1516,7 @@
     "id": "B06",
     "modality": "table",
     "allowed": true,
-    "answer": "SKU-0004 on-hand quantity is 54. Source: WES-INV-004.pdf p.1.",
+    "answer": "SKU=SKU-0004; OnHand=54; Allocated=14; ABC=A Source: WES-INV-004.pdf p.1.",
     "citations": [
       "WES-INV-004.pdf p.1"
     ],
@@ -1524,23 +1524,23 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8333333333333333,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.13333333333333333,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 0.5,
+    "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.0012178029992355732,
-    "input_tokens": 27,
-    "output_tokens": 8,
-    "guardrail_overhead_sec": 4.45160003437195e-05,
-    "backend": "mock",
+    "latency_sec": 2.696600600029342,
+    "input_tokens": 476,
+    "output_tokens": 33,
+    "guardrail_overhead_sec": 0.00021119997836649418,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-INV-004-p1-table-227-0",
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.425198137019844,
+        "score": 2.4251871825211526,
         "text": "SKU=SKU-0004; OnHand=54; Allocated=14; ABC=A"
       },
       {
@@ -1548,7 +1548,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.252518793375571,
+        "score": 2.252589876407145,
         "text": "Negative on-hand is blocked at WES; adjustments require supervisor role."
       },
       {
@@ -1556,7 +1556,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.251660321979871,
+        "score": 2.2516118802413607,
         "text": "SKU=SKU-0006; OnHand=16; Allocated=3; ABC=C"
       },
       {
@@ -1564,7 +1564,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.2503962839831635,
+        "score": 2.250347153878763,
         "text": "SKU=SKU-0005; OnHand=34; Allocated=9; ABC=B"
       },
       {
@@ -1572,7 +1572,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.148294624478816,
+        "score": 2.1483182292140883,
         "text": "Inventory Accuracy - DIAGRAM_SHEET #004"
       },
       {
@@ -1580,7 +1580,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.144970126708545,
+        "score": 2.1448907603321072,
         "text": "License-plate inventory is mandatory for multi-SKU pallets."
       },
       {
@@ -1588,7 +1588,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1362431242276143,
+        "score": 2.1362894361104474,
         "text": "If validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -1596,7 +1596,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1221772854816034,
+        "score": 2.122118810751917,
         "text": "confirmation for document index 4."
       }
     ]
@@ -1605,7 +1605,7 @@
     "id": "B07",
     "modality": "table",
     "allowed": true,
-    "answer": "P95_latency_sec actual is 46 seconds. Source: WES-PAC-006.pdf p.1.",
+    "answer": "Source: WES-PAC-006.pdf p.1; P95_latency_sec = 46.",
     "citations": [
       "WES-PAC-006.pdf p.1"
     ],
@@ -1613,23 +1613,23 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8750000000000001,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.5,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 0.8,
+    "citation_support_proxy": 0.75,
     "citation_supported": true,
-    "latency_sec": 0.0013697759986825986,
-    "input_tokens": 16,
-    "output_tokens": 8,
-    "guardrail_overhead_sec": 0.00013534900062950328,
-    "backend": "mock",
+    "latency_sec": 2.3869764000410214,
+    "input_tokens": 447,
+    "output_tokens": 26,
+    "guardrail_overhead_sec": 0.0001588999293744564,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PAC-006-p1-table-335-0",
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.451588110850954,
+        "score": 2.4514322593306654,
         "text": "Metric=P95_latency_sec; Target=90; Actual=46"
       },
       {
@@ -1637,7 +1637,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.331284497074443,
+        "score": 2.33117497810736,
         "text": "Metric=Exceptions_per_hour; Target=5; Actual=1"
       },
       {
@@ -1645,7 +1645,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.315911178181721,
+        "score": 2.3158313100888237,
         "text": "Metric=Accuracy_%; Target=99.5; Actual=99.1"
       },
       {
@@ -1653,7 +1653,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2583187096192066,
+        "score": 2.258345423777292,
         "text": "Packing Stations - SOP #006"
       },
       {
@@ -1661,7 +1661,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1258592537352845,
+        "score": 2.1264977335401474,
         "text": "All scans are validated by WES."
       },
       {
@@ -1669,7 +1669,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.106700380093756,
+        "score": 2.106634584061843,
         "text": "Document 6: Pack station PS-7 default carton is C2."
       },
       {
@@ -1677,7 +1677,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0982804737324003,
+        "score": 2.0982227881925977,
         "text": "Weight check tolerance is +/- 3% of expected ship weight."
       },
       {
@@ -1694,7 +1694,7 @@
     "id": "B08",
     "modality": "table",
     "allowed": true,
-    "answer": "Accuracy_% actual is 99.1 percent. Source: WES-PAC-006.pdf p.1.",
+    "answer": "Source: WES-PAC-006.pdf p.1 | table/packing | score=2.453\nMetric=Accuracy_%; Target=99.5; Actual=99.1",
     "citations": [
       "WES-PAC-006.pdf p.1"
     ],
@@ -1702,23 +1702,23 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8571428571428571,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.4444444444444444,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 0.75,
+    "citation_support_proxy": 0.7,
     "citation_supported": true,
-    "latency_sec": 0.001281566999750794,
-    "input_tokens": 16,
-    "output_tokens": 8,
-    "guardrail_overhead_sec": 3.9648999518249184e-05,
-    "backend": "mock",
+    "latency_sec": 4.601315899984911,
+    "input_tokens": 444,
+    "output_tokens": 46,
+    "guardrail_overhead_sec": 0.0001631000777706504,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PAC-006-p1-table-336-0",
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.453508954656742,
+        "score": 2.4533749665469964,
         "text": "Metric=Accuracy_%; Target=99.5; Actual=99.1"
       },
       {
@@ -1726,7 +1726,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.331284497074443,
+        "score": 2.33117497810736,
         "text": "Metric=Exceptions_per_hour; Target=5; Actual=1"
       },
       {
@@ -1734,7 +1734,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.315244764687375,
+        "score": 2.315157938701095,
         "text": "Metric=P95_latency_sec; Target=90; Actual=46"
       },
       {
@@ -1742,7 +1742,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2583187096192066,
+        "score": 2.258345423777292,
         "text": "Packing Stations - SOP #006"
       },
       {
@@ -1750,7 +1750,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1258592537352845,
+        "score": 2.1264977335401474,
         "text": "All scans are validated by WES."
       },
       {
@@ -1758,7 +1758,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.106700380093756,
+        "score": 2.106634584061843,
         "text": "Document 6: Pack station PS-7 default carton is C2."
       },
       {
@@ -1766,7 +1766,7 @@
         "source": "WES-PAC-006.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0982804737324003,
+        "score": 2.0982227881925977,
         "text": "Weight check tolerance is +/- 3% of expected ship weight."
       },
       {
@@ -1783,7 +1783,7 @@
     "id": "B09",
     "modality": "table",
     "allowed": true,
-    "answer": "P95_latency_sec target is 90 seconds. Source: WES-SHI-007.pdf p.1.",
+    "answer": "Source: WES-SHI-007.pdf p.1 | table/shipping, score=2.400\nThe target for P95_latency_sec is 90.",
     "citations": [
       "WES-SHI-007.pdf p.1"
     ],
@@ -1791,75 +1791,75 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8750000000000001,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.5,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 0.8,
+    "citation_support_proxy": 0.5555555555555556,
     "citation_supported": true,
-    "latency_sec": 0.0010971650008286815,
-    "input_tokens": 17,
-    "output_tokens": 8,
-    "guardrail_overhead_sec": 4.141099998378195e-05,
-    "backend": "mock",
+    "latency_sec": 3.636089500039816,
+    "input_tokens": 454,
+    "output_tokens": 41,
+    "guardrail_overhead_sec": 0.0001965999836102128,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
-        "chunk_id": "WES-SHI-007-p1-table-772-0",
+        "chunk_id": "WES-SHI-007-p1-table-696-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.4001125297439674,
+        "score": 2.399996650774977,
         "text": "Metric=P95_latency_sec; Target=90; Actual=47"
       },
       {
-        "chunk_id": "WES-SHI-007-p1-table-774-0",
+        "chunk_id": "WES-SHI-007-p1-table-698-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.298655475841608,
+        "score": 2.2985696486712492,
         "text": "Metric=Exceptions_per_hour; Target=5; Actual=2"
       },
       {
-        "chunk_id": "WES-SHI-007-p1-table-773-0",
+        "chunk_id": "WES-SHI-007-p1-table-697-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.286068682752168,
+        "score": 2.2860059804755117,
         "text": "Metric=Accuracy_%; Target=99.5; Actual=99.2"
       },
       {
-        "chunk_id": "WES-SHI-007-p1-text-765-0",
+        "chunk_id": "WES-SHI-007-p1-text-689-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2052293171012405,
+        "score": 2.2052878121339394,
         "text": "Shipping & Carrier Handoff - GUIDE #007"
       },
       {
-        "chunk_id": "WES-SHI-007-p1-text-770-0",
+        "chunk_id": "WES-SHI-007-p1-text-694-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1769188119050487,
+        "score": 2.1770035977418676,
         "text": "If validation fails, open the matching exception code and hold the unit."
       },
       {
-        "chunk_id": "WES-SHI-007-p1-text-766-0",
+        "chunk_id": "WES-SHI-007-p1-text-690-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.153625834270165,
+        "score": 2.1535439192080883,
         "text": "Document 7: Carrier cut-off for ground is 17:07 local dock time."
       },
       {
-        "chunk_id": "WES-SHI-007-p1-text-771-0",
+        "chunk_id": "WES-SHI-007-p1-text-695-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.153535150118558,
+        "score": 2.153442690293543,
         "text": "confirmation for document index 7."
       },
       {
-        "chunk_id": "WES-SHI-007-p1-text-767-0",
+        "chunk_id": "WES-SHI-007-p1-text-691-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "text",
@@ -1872,7 +1872,7 @@
     "id": "B10",
     "modality": "table",
     "allowed": true,
-    "answer": "Exceptions_per_hour actual is 2. Source: WES-SHI-007.pdf p.1.",
+    "answer": "In WES-SHI-007, the actual Exceptions_per_hour is 2. Source: WES-SHI-007.pdf p.1.",
     "citations": [
       "WES-SHI-007.pdf p.1"
     ],
@@ -1880,59 +1880,59 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8571428571428571,
+    "answer_token_f1": 0.7058823529411764,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
     "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.001161340000180644,
-    "input_tokens": 18,
-    "output_tokens": 7,
-    "guardrail_overhead_sec": 4.048899972985964e-05,
-    "backend": "mock",
+    "latency_sec": 1.9549791000317782,
+    "input_tokens": 455,
+    "output_tokens": 20,
+    "guardrail_overhead_sec": 0.00021239998750388622,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
-        "chunk_id": "WES-SHI-007-p1-table-774-0",
+        "chunk_id": "WES-SHI-007-p1-table-698-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.4398448790442924,
+        "score": 2.43954208562823,
         "text": "Metric=Exceptions_per_hour; Target=5; Actual=2"
       },
       {
-        "chunk_id": "WES-SHI-007-p1-table-773-0",
+        "chunk_id": "WES-SHI-007-p1-table-697-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.2764030011592498,
+        "score": 2.2762924060001066,
         "text": "Metric=Accuracy_%; Target=99.5; Actual=99.2"
       },
       {
-        "chunk_id": "WES-SHI-007-p1-table-772-0",
+        "chunk_id": "WES-SHI-007-p1-table-696-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.275426099197638,
+        "score": 2.275309336787342,
         "text": "Metric=P95_latency_sec; Target=90; Actual=47"
       },
       {
-        "chunk_id": "WES-SHI-007-p1-text-765-0",
+        "chunk_id": "WES-SHI-007-p1-text-689-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.223376850633233,
+        "score": 2.2232664341333868,
         "text": "Shipping & Carrier Handoff - GUIDE #007"
       },
       {
-        "chunk_id": "WES-SHI-007-p1-text-767-0",
+        "chunk_id": "WES-SHI-007-p1-text-694-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "text",
         "score": 2.05,
-        "text": "LTL freight requires BOL print before trailer close."
+        "text": "If validation fails, open the matching exception code and hold the unit."
       },
       {
-        "chunk_id": "WES-SHI-007-p1-text-766-0",
+        "chunk_id": "WES-SHI-007-p1-text-690-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "text",
@@ -1940,20 +1940,20 @@
         "text": "Document 7: Carrier cut-off for ground is 17:07 local dock time."
       },
       {
-        "chunk_id": "WES-SHI-007-p1-text-769-0",
+        "chunk_id": "WES-SHI-007-p1-text-692-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "text",
         "score": 2.05,
-        "text": "Sortation chute jam raises shipping exception SHP-JAM."
+        "text": "Manifest close fails if any carton lacks a valid tracking ID."
       },
       {
-        "chunk_id": "WES-SHI-007-p1-text-770-0",
+        "chunk_id": "WES-SHI-007-p1-text-695-0",
         "source": "WES-SHI-007.pdf",
         "page": 1,
         "modality": "text",
         "score": 2.05,
-        "text": "If validation fails, open the matching exception code and hold the unit."
+        "text": "confirmation for document index 7."
       }
     ]
   },
@@ -1961,7 +1961,7 @@
     "id": "B11",
     "modality": "table",
     "allowed": true,
-    "answer": "Accuracy_% actual is 99.4 percent. Source: WES-SYS-009.pdf p.1.",
+    "answer": "Metric=Accuracy_%; Target=99.5; Actual=99.4 Source: WES-SYS-009.pdf p.1.",
     "citations": [
       "WES-SYS-009.pdf p.1"
     ],
@@ -1969,80 +1969,80 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8571428571428571,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.5333333333333333,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 0.75,
+    "citation_support_proxy": 1.0,
     "citation_supported": true,
-    "latency_sec": 0.001142652001362876,
-    "input_tokens": 19,
-    "output_tokens": 8,
-    "guardrail_overhead_sec": 4.068000089318957e-05,
-    "backend": "mock",
+    "latency_sec": 2.544060799991712,
+    "input_tokens": 458,
+    "output_tokens": 27,
+    "guardrail_overhead_sec": 0.00016140006482601166,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
-        "chunk_id": "WES-SYS-009-p1-table-853-0",
+        "chunk_id": "WES-SYS-009-p1-table-777-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.432102110623569,
+        "score": 2.432002896519202,
         "text": "Metric=Accuracy_%; Target=99.5; Actual=99.4"
       },
       {
-        "chunk_id": "WES-SYS-009-p1-text-844-0",
+        "chunk_id": "WES-SYS-009-p1-text-768-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.383793318664771,
+        "score": 2.3838223980610715,
         "text": "Document 9: system overview sheet SYS-009."
       },
       {
-        "chunk_id": "WES-SYS-009-p1-table-854-0",
+        "chunk_id": "WES-SYS-009-p1-table-778-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.3206782723875743,
+        "score": 2.320594900044804,
         "text": "Metric=Exceptions_per_hour; Target=5; Actual=4"
       },
       {
-        "chunk_id": "WES-SYS-009-p1-table-852-0",
+        "chunk_id": "WES-SYS-009-p1-table-776-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.307621690831304,
+        "score": 2.3075552865778706,
         "text": "Metric=P95_latency_sec; Target=90; Actual=49"
       },
       {
-        "chunk_id": "WES-SYS-009-p1-text-843-0",
+        "chunk_id": "WES-SYS-009-p1-text-767-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2306118919456024,
+        "score": 2.2309332094975876,
         "text": "WES System Overview - REFERENCE #009"
       },
       {
-        "chunk_id": "WES-SYS-009-p1-text-845-0",
+        "chunk_id": "WES-SYS-009-p1-text-769-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.09005833365925,
+        "score": 2.0902626544761596,
         "text": "WES orchestrates receiving, inventory, fulfilment waves, packing and shipping."
       },
       {
-        "chunk_id": "WES-SYS-009-p1-text-846-0",
+        "chunk_id": "WES-SYS-009-p1-text-770-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.086551975199302,
+        "score": 2.0867217539577294,
         "text": "Host OMS owns order promise; WES owns warehouse execution state."
       },
       {
-        "chunk_id": "WES-SYS-009-p1-text-847-0",
+        "chunk_id": "WES-SYS-009-p1-text-775-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "text",
         "score": 2.07,
-        "text": "All operator actions are audited with user id, station id and timestamp."
+        "text": "confirmation for document index 9."
       }
     ]
   },
@@ -2050,7 +2050,7 @@
     "id": "B12",
     "modality": "table",
     "allowed": true,
-    "answer": "Exceptions_per_hour actual is 4. Source: WES-SYS-009.pdf p.1.",
+    "answer": "Source: WES-SYS-009.pdf p.1 | table/system_overview; Actual=4",
     "citations": [
       "WES-SYS-009.pdf p.1"
     ],
@@ -2058,80 +2058,80 @@
     "gold_page": 1,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.8571428571428571,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.16666666666666666,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.75,
     "citation_supported": true,
-    "latency_sec": 0.0010929590007435763,
-    "input_tokens": 19,
-    "output_tokens": 7,
-    "guardrail_overhead_sec": 4.431500019563828e-05,
-    "backend": "mock",
+    "latency_sec": 2.3045314999762923,
+    "input_tokens": 459,
+    "output_tokens": 24,
+    "guardrail_overhead_sec": 0.00015219999477267265,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
-        "chunk_id": "WES-SYS-009-p1-table-854-0",
+        "chunk_id": "WES-SYS-009-p1-table-778-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.467249437787124,
+        "score": 2.467118141192923,
         "text": "Metric=Exceptions_per_hour; Target=5; Actual=4"
       },
       {
-        "chunk_id": "WES-SYS-009-p1-text-844-0",
+        "chunk_id": "WES-SYS-009-p1-text-768-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.383793318664771,
+        "score": 2.3838223980610715,
         "text": "Document 9: system overview sheet SYS-009."
       },
       {
-        "chunk_id": "WES-SYS-009-p1-table-853-0",
+        "chunk_id": "WES-SYS-009-p1-table-777-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.308484332910866,
+        "score": 2.3084234308508864,
         "text": "Metric=Accuracy_%; Target=99.5; Actual=99.4"
       },
       {
-        "chunk_id": "WES-SYS-009-p1-table-852-0",
+        "chunk_id": "WES-SYS-009-p1-table-776-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "table",
-        "score": 2.307621690831304,
+        "score": 2.3075552865778706,
         "text": "Metric=P95_latency_sec; Target=90; Actual=49"
       },
       {
-        "chunk_id": "WES-SYS-009-p1-text-843-0",
+        "chunk_id": "WES-SYS-009-p1-text-767-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2306118919456024,
+        "score": 2.2309332094975876,
         "text": "WES System Overview - REFERENCE #009"
       },
       {
-        "chunk_id": "WES-SYS-009-p1-text-845-0",
+        "chunk_id": "WES-SYS-009-p1-text-769-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.09005833365925,
+        "score": 2.0902626544761596,
         "text": "WES orchestrates receiving, inventory, fulfilment waves, packing and shipping."
       },
       {
-        "chunk_id": "WES-SYS-009-p1-text-846-0",
+        "chunk_id": "WES-SYS-009-p1-text-770-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.086551975199302,
+        "score": 2.0867217539577294,
         "text": "Host OMS owns order promise; WES owns warehouse execution state."
       },
       {
-        "chunk_id": "WES-SYS-009-p1-text-847-0",
+        "chunk_id": "WES-SYS-009-p1-text-775-0",
         "source": "WES-SYS-009.pdf",
         "page": 1,
         "modality": "text",
         "score": 2.07,
-        "text": "All operator actions are audited with user id, station id and timestamp."
+        "text": "confirmation for document index 9."
       }
     ]
   },
@@ -2139,7 +2139,7 @@
     "id": "I01",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 1 must complete before downstream release. Source: WES-PUT-000.pdf p.2.",
+    "answer": "Source: WES-PUT-000.pdf p.2 | image/put_wall\nStep 1 must complete before downstream release.",
     "citations": [
       "WES-PUT-000.pdf p.2"
     ],
@@ -2147,31 +2147,31 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
+    "answer_token_f1": 0.7000000000000001,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.8571428571428571,
     "citation_supported": true,
-    "latency_sec": 0.001352962000964908,
-    "input_tokens": 57,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.384500061860308e-05,
-    "backend": "mock",
+    "latency_sec": 2.495392999961041,
+    "input_tokens": 479,
+    "output_tokens": 30,
+    "guardrail_overhead_sec": 0.0001362999901175499,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PUT-000-p2-image-559-0",
         "source": "WES-PUT-000.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.84206349062401,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 1 must complete before downstream release. Topic: put wall"
+        "score": 2.865258782775286,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 1 must complete before downstream release. Topic: put wall"
       },
       {
         "chunk_id": "WES-PUT-000-p2-image-558-0",
         "source": "WES-PUT-000.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.342714770499476,
+        "score": 2.3433487583893564,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
@@ -2179,7 +2179,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.238955017562248,
+        "score": 2.2395283158244794,
         "text": "A put confirmation must be scanned before the next SKU is released to the wall."
       },
       {
@@ -2187,7 +2187,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2032529225259134,
+        "score": 2.2003063510408967,
         "text": "Put Wall Operations - SOP #000"
       },
       {
@@ -2195,7 +2195,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.137533459866533,
+        "score": 2.1367016432192614,
         "text": "If validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -2203,7 +2203,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.09714166202775,
+        "score": 2.096815315907159,
         "text": "All scans are validated by WES."
       },
       {
@@ -2211,7 +2211,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.087771796419576,
+        "score": 2.0872349085297928,
         "text": "Document 0: Put-wall lane capacity for wall-1 is 12 cubbies."
       },
       {
@@ -2219,7 +2219,7 @@
         "source": "WES-PUT-000.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0831232235007233,
+        "score": 2.0826832377939697,
         "text": "P95 put dwell SLA is 90 seconds per induction cycle."
       }
     ]
@@ -2228,7 +2228,7 @@
     "id": "I02",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 2 must complete before downstream release. Source: WES-INV-004.pdf p.2.",
+    "answer": "Source: WES-INV-004.pdf p.2 | image/inventory\nStep 2 must complete before downstream release.",
     "citations": [
       "WES-INV-004.pdf p.2"
     ],
@@ -2236,31 +2236,31 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
+    "answer_token_f1": 0.7368421052631577,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.8333333333333334,
     "citation_supported": true,
-    "latency_sec": 0.0011944980014959583,
-    "input_tokens": 46,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.4185997467138804e-05,
-    "backend": "mock",
+    "latency_sec": 2.187560199992731,
+    "input_tokens": 471,
+    "output_tokens": 29,
+    "guardrail_overhead_sec": 0.00011430005542933941,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-INV-004-p2-image-231-0",
         "source": "WES-INV-004.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.8369097294050762,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 2 must complete before downstream release. Topic: inventory"
+        "score": 2.861134995799798,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 2 must complete before downstream release. Topic: inventory"
       },
       {
         "chunk_id": "WES-INV-004-p2-image-230-0",
         "source": "WES-INV-004.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.343325778385824,
+        "score": 2.3439460811241823,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
@@ -2268,7 +2268,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1803160925086393,
+        "score": 2.177779281486649,
         "text": "Inventory Accuracy - DIAGRAM_SHEET #004"
       },
       {
@@ -2276,7 +2276,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.138476612335462,
+        "score": 2.137584902743308,
         "text": "If validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -2284,7 +2284,7 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.123990905334137,
+        "score": 2.124985852408255,
         "text": "Variance above 2% triggers recount before adjustment posting."
       },
       {
@@ -2292,16 +2292,16 @@
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.076917218304159,
+        "score": 2.0767590016949002,
         "text": "Negative on-hand is blocked at WES; adjustments require supervisor role."
       },
       {
-        "chunk_id": "WES-INV-004-p1-text-221-0",
+        "chunk_id": "WES-INV-004-p1-text-226-0",
         "source": "WES-INV-004.pdf",
         "page": 1,
         "modality": "text",
         "score": 2.0636363636363635,
-        "text": "Document 4: Cycle count ABC class A locations every 11 days."
+        "text": "confirmation for document index 4."
       },
       {
         "chunk_id": "WES-INV-004-p1-table-227-0",
@@ -2317,7 +2317,7 @@
     "id": "I03",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 3 must complete before downstream release. Source: WES-SAF-008.pdf p.2.",
+    "answer": "Source: WES-SAF-008.pdf p.2 | image/safety\nStep 3 must complete before downstream release.",
     "citations": [
       "WES-SAF-008.pdf p.2"
     ],
@@ -2325,31 +2325,31 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
+    "answer_token_f1": 0.7368421052631577,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.8333333333333334,
     "citation_supported": true,
-    "latency_sec": 0.0012422290001268266,
-    "input_tokens": 47,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.4154998249723576e-05,
-    "backend": "mock",
+    "latency_sec": 2.149312200024724,
+    "input_tokens": 457,
+    "output_tokens": 29,
+    "guardrail_overhead_sec": 9.789993055164814e-05,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-SAF-008-p2-image-677-0",
         "source": "WES-SAF-008.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.8045900364386185,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 3 must complete before downstream release. Topic: safety"
+        "score": 2.8247827573991287,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 3 must complete before downstream release. Topic: safety"
       },
       {
         "chunk_id": "WES-SAF-008-p2-image-676-0",
         "source": "WES-SAF-008.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.34067055730307,
+        "score": 2.3413346818306158,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
@@ -2357,7 +2357,7 @@
         "source": "WES-SAF-008.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2820561524160974,
+        "score": 2.2776416884111947,
         "text": "Document 8: safety bulletin reference SAF-008."
       },
       {
@@ -2365,7 +2365,7 @@
         "source": "WES-SAF-008.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1571462899178813,
+        "score": 2.155176607478259,
         "text": "Floor Safety - PLAYBOOK #008"
       },
       {
@@ -2373,7 +2373,7 @@
         "source": "WES-SAF-008.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1362834419064782,
+        "score": 2.1354770349819354,
         "text": "validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -2381,7 +2381,7 @@
         "source": "WES-SAF-008.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0946291379011774,
+        "score": 2.0944196594974103,
         "text": "All scans are validated by WES."
       },
       {
@@ -2389,7 +2389,7 @@
         "source": "WES-SAF-008.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0938389868054057,
+        "score": 2.093244510871207,
         "text": "PPE required in put-wall and packing zones includes safety shoes."
       },
       {
@@ -2406,7 +2406,7 @@
     "id": "I04",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 4 must complete before downstream release. Source: WES-ASN-012.pdf p.2.",
+    "answer": "Source: WES-ASN-012.pdf p.2 | image/asn_receiving\nStep 4 must complete before downstream release.",
     "citations": [
       "WES-ASN-012.pdf p.2"
     ],
@@ -2414,31 +2414,31 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
+    "answer_token_f1": 0.7000000000000001,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.8571428571428571,
     "citation_supported": true,
-    "latency_sec": 0.0013400230000115698,
-    "input_tokens": 46,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.620800064003561e-05,
-    "backend": "mock",
+    "latency_sec": 2.3799604000523686,
+    "input_tokens": 483,
+    "output_tokens": 31,
+    "guardrail_overhead_sec": 0.00016639998648315668,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-ASN-012-p2-image-20-0",
         "source": "WES-ASN-012.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.8666348648481206,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 4 must complete before downstream release. Topic: asn receiving"
+        "score": 2.8899317287365442,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 4 must complete before downstream release. Topic: asn receiving"
       },
       {
         "chunk_id": "WES-ASN-012-p2-image-19-0",
         "source": "WES-ASN-012.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.344920438282299,
+        "score": 2.3455008327468074,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
@@ -2446,7 +2446,7 @@
         "source": "WES-ASN-012.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.3244064247156833,
+        "score": 2.3233567068781116,
         "text": "Figure: Asn Receiving flow"
       },
       {
@@ -2454,7 +2454,7 @@
         "source": "WES-ASN-012.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.143164702570389,
+        "score": 2.141919803636237,
         "text": "validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -2462,7 +2462,7 @@
         "source": "WES-ASN-012.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0998526285400936,
+        "score": 2.0993751146925175,
         "text": "All scans are validated by WES."
       },
       {
@@ -2470,7 +2470,7 @@
         "source": "WES-ASN-012.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.097178603062288,
+        "score": 2.09631592981901,
         "text": "Putaway trigger notes for ASN-1012."
       },
       {
@@ -2478,7 +2478,7 @@
         "source": "WES-ASN-012.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0884359742514103,
+        "score": 2.0877972588550975,
         "text": "Damage booking window for ASN-1012 follows dock playbook 12."
       },
       {
@@ -2486,7 +2486,7 @@
         "source": "WES-ASN-012.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0875513772466627,
+        "score": 2.0869343598882897,
         "text": "Document 12: ASN-1012 requires QC sample rate of 7 percent."
       }
     ]
@@ -2495,7 +2495,7 @@
     "id": "I05",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 1 must complete before downstream release. Source: WES-PAC-016.pdf p.2.",
+    "answer": "Source: WES-PAC-016.pdf p.2 | image/packing | score=2.859\nThe step must complete before downstream release is step 1, as indicated by the callout on the diagram.",
     "citations": [
       "WES-PAC-016.pdf p.2"
     ],
@@ -2503,31 +2503,31 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.43750000000000006,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.4,
     "citation_supported": true,
-    "latency_sec": 0.0013156770000932738,
-    "input_tokens": 46,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.6428000132436864e-05,
-    "backend": "mock",
+    "latency_sec": 4.169824099983089,
+    "input_tokens": 455,
+    "output_tokens": 50,
+    "guardrail_overhead_sec": 0.00021799991372972727,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PAC-016-p2-image-349-0",
         "source": "WES-PAC-016.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.8350085586142337,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 1 must complete before downstream release. Topic: packing"
+        "score": 2.858955140322283,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 1 must complete before downstream release. Topic: packing"
       },
       {
         "chunk_id": "WES-PAC-016-p2-image-348-0",
         "source": "WES-PAC-016.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.343325778385824,
+        "score": 2.3439460811241823,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
@@ -2535,7 +2535,7 @@
         "source": "WES-PAC-016.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1787969217104806,
+        "score": 2.176291880112092,
         "text": "Packing Stations - DIAGRAM_SHEET #016"
       },
       {
@@ -2543,24 +2543,8 @@
         "source": "WES-PAC-016.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.138476612335462,
+        "score": 2.137584902743308,
         "text": "If validation fails, open the matching exception code and hold the unit."
-      },
-      {
-        "chunk_id": "WES-PAC-016-p1-text-344-0",
-        "source": "WES-PAC-016.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 2.0636363636363635,
-        "text": "confirmation for document index 16."
-      },
-      {
-        "chunk_id": "WES-PAC-016-p1-text-342-0",
-        "source": "WES-PAC-016.pdf",
-        "page": 1,
-        "modality": "text",
-        "score": 2.0636363636363635,
-        "text": "Pack confirmation note 16."
       },
       {
         "chunk_id": "WES-PAC-016-p1-text-340-0",
@@ -2577,6 +2561,22 @@
         "modality": "text",
         "score": 2.0636363636363635,
         "text": "Gift-wrap routing note 16."
+      },
+      {
+        "chunk_id": "WES-PAC-016-p1-text-344-0",
+        "source": "WES-PAC-016.pdf",
+        "page": 1,
+        "modality": "text",
+        "score": 2.0636363636363635,
+        "text": "confirmation for document index 16."
+      },
+      {
+        "chunk_id": "WES-PAC-016-p1-table-345-0",
+        "source": "WES-PAC-016.pdf",
+        "page": 1,
+        "modality": "table",
+        "score": 2.0636363636363635,
+        "text": "Metric=P95_latency_sec; Target=90; Actual=56"
       }
     ]
   },
@@ -2584,7 +2584,7 @@
     "id": "I06",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 2 must complete before downstream release. Source: WES-PUT-020.pdf p.2.",
+    "answer": "Source: WES-PUT-020.pdf p.2 | image/put_wall | Step 2 must complete before downstream release.",
     "citations": [
       "WES-PUT-020.pdf p.2"
     ],
@@ -2592,31 +2592,31 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
+    "answer_token_f1": 0.7000000000000001,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.8571428571428571,
     "citation_supported": true,
-    "latency_sec": 0.0011993960015388438,
-    "input_tokens": 48,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.908200025965925e-05,
-    "backend": "mock",
+    "latency_sec": 2.7587644999148324,
+    "input_tokens": 485,
+    "output_tokens": 30,
+    "guardrail_overhead_sec": 0.00017669994849711657,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PUT-020-p2-image-579-0",
         "source": "WES-PUT-020.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.84206349062401,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 2 must complete before downstream release. Topic: put wall"
+        "score": 2.865258782775286,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 2 must complete before downstream release. Topic: put wall"
       },
       {
         "chunk_id": "WES-PUT-020-p2-image-578-0",
         "source": "WES-PUT-020.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.342714770499476,
+        "score": 2.3433487583893564,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
@@ -2624,7 +2624,7 @@
         "source": "WES-PUT-020.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2032627256197705,
+        "score": 2.200315647053057,
         "text": "Put Wall Operations - PLAYBOOK #020"
       },
       {
@@ -2632,7 +2632,7 @@
         "source": "WES-PUT-020.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.137533459866533,
+        "score": 2.1367016432192614,
         "text": "If validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -2640,7 +2640,7 @@
         "source": "WES-PUT-020.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.110820779620728,
+        "score": 2.1104600913986085,
         "text": "Light codes for wall-1 are published on the station placard."
       },
       {
@@ -2648,7 +2648,7 @@
         "source": "WES-PUT-020.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0906221073579307,
+        "score": 2.090022488833071,
         "text": "Local put dwell target for wall-1 is 60 seconds."
       },
       {
@@ -2656,7 +2656,7 @@
         "source": "WES-PUT-020.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0877370050190067,
+        "score": 2.087199331717961,
         "text": "Put confirmation policy for wall-1 follows local SOP variant 20."
       },
       {
@@ -2664,7 +2664,7 @@
         "source": "WES-PUT-020.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.085874629748295,
+        "score": 2.0853786632177287,
         "text": "Document 20: Put-wall lane capacity for wall-1 is 16 cubbies."
       }
     ]
@@ -2673,7 +2673,7 @@
     "id": "I07",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 3 must complete before downstream release. Source: WES-INV-024.pdf p.2.",
+    "answer": "Source: WES-INV-024.pdf p.2 | image/inventory\nStep 3 must complete before downstream release.",
     "citations": [
       "WES-INV-024.pdf p.2"
     ],
@@ -2681,31 +2681,31 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
+    "answer_token_f1": 0.7368421052631577,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.8333333333333334,
     "citation_supported": true,
-    "latency_sec": 0.001266504999875906,
-    "input_tokens": 46,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.3664000259013847e-05,
-    "backend": "mock",
+    "latency_sec": 2.5192648000083864,
+    "input_tokens": 472,
+    "output_tokens": 29,
+    "guardrail_overhead_sec": 0.0001580999232828617,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-INV-024-p2-image-250-0",
         "source": "WES-INV-024.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.8369097294050762,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 3 must complete before downstream release. Topic: inventory"
+        "score": 2.861134995799798,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 3 must complete before downstream release. Topic: inventory"
       },
       {
         "chunk_id": "WES-INV-024-p2-image-249-0",
         "source": "WES-INV-024.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.343325778385824,
+        "score": 2.3439460811241823,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
@@ -2713,7 +2713,7 @@
         "source": "WES-INV-024.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.179981140960748,
+        "score": 2.177451053300027,
         "text": "Inventory Accuracy - SOP #024"
       },
       {
@@ -2721,7 +2721,7 @@
         "source": "WES-INV-024.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.138476612335462,
+        "score": 2.137584902743308,
         "text": "If validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -2729,32 +2729,32 @@
         "source": "WES-INV-024.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0978926463471326,
+        "score": 2.0975258053034853,
         "text": "All scans are validated by WES."
       },
       {
-        "chunk_id": "WES-INV-024-p1-text-242-0",
+        "chunk_id": "WES-INV-024-p1-text-245-0",
         "source": "WES-INV-024.pdf",
         "page": 1,
         "modality": "text",
         "score": 2.0636363636363635,
-        "text": "Adjustment role note for inventory doc 24."
+        "text": "confirmation for document index 24."
       },
       {
-        "chunk_id": "WES-INV-024-p1-text-241-0",
+        "chunk_id": "WES-INV-024-p1-table-246-0",
         "source": "WES-INV-024.pdf",
         "page": 1,
-        "modality": "text",
+        "modality": "table",
         "score": 2.0636363636363635,
-        "text": "Variance threshold note for inventory doc 24."
+        "text": "SKU=SKU-0024; OnHand=54; Allocated=10; ABC=A"
       },
       {
-        "chunk_id": "WES-INV-024-p1-text-240-0",
+        "chunk_id": "WES-INV-024-p1-table-248-0",
         "source": "WES-INV-024.pdf",
         "page": 1,
-        "modality": "text",
+        "modality": "table",
         "score": 2.0636363636363635,
-        "text": "Document 24: Cycle count ABC class A locations every 10 days."
+        "text": "SKU=SKU-0026; OnHand=16; Allocated=2; ABC=C"
       }
     ]
   },
@@ -2762,7 +2762,7 @@
     "id": "I08",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 4 must complete before downstream release. Source: WES-SAF-028.pdf p.2.",
+    "answer": "Source: WES-SAF-028.pdf p.2 | image/safety\nThe step 4 must complete before downstream release.",
     "citations": [
       "WES-SAF-028.pdf p.2"
     ],
@@ -2770,67 +2770,67 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
+    "answer_token_f1": 0.7000000000000001,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.8333333333333334,
     "citation_supported": true,
-    "latency_sec": 0.0012779110002156813,
-    "input_tokens": 47,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.3633999666781165e-05,
-    "backend": "mock",
+    "latency_sec": 2.700034899986349,
+    "input_tokens": 459,
+    "output_tokens": 30,
+    "guardrail_overhead_sec": 0.00016469985712319613,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
-        "chunk_id": "WES-SAF-028-p2-image-696-0",
+        "chunk_id": "WES-SAF-028-p2-image-688-0",
         "source": "WES-SAF-028.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.8045900364386185,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 4 must complete before downstream release. Topic: safety"
+        "score": 2.8247827573991287,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 4 must complete before downstream release. Topic: safety"
       },
       {
-        "chunk_id": "WES-SAF-028-p2-image-695-0",
+        "chunk_id": "WES-SAF-028-p2-image-687-0",
         "source": "WES-SAF-028.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.34067055730307,
+        "score": 2.3413346818306158,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
-        "chunk_id": "WES-SAF-028-p1-text-687-0",
+        "chunk_id": "WES-SAF-028-p1-text-679-0",
         "source": "WES-SAF-028.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.257223708571766,
+        "score": 2.253394660122452,
         "text": "Document 28: safety bulletin reference SAF-028."
       },
       {
-        "chunk_id": "WES-SAF-028-p1-text-686-0",
+        "chunk_id": "WES-SAF-028-p1-text-678-0",
         "source": "WES-SAF-028.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1558287988964624,
+        "score": 2.1538934693879748,
         "text": "Floor Safety - DIAGRAM_SHEET #028"
       },
       {
-        "chunk_id": "WES-SAF-028-p1-text-690-0",
+        "chunk_id": "WES-SAF-028-p1-text-682-0",
         "source": "WES-SAF-028.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1343780100494594,
+        "score": 2.1337234336200828,
         "text": "If validation fails, open the matching exception code and hold the unit."
       },
       {
-        "chunk_id": "WES-SAF-028-p1-text-688-0",
+        "chunk_id": "WES-SAF-028-p1-text-681-0",
         "source": "WES-SAF-028.pdf",
         "page": 1,
         "modality": "text",
         "score": 2.0636363636363635,
-        "text": "Pedestrian marking note 28."
+        "text": "All scans are validated by"
       },
       {
-        "chunk_id": "WES-SAF-028-p1-text-691-0",
+        "chunk_id": "WES-SAF-028-p1-text-683-0",
         "source": "WES-SAF-028.pdf",
         "page": 1,
         "modality": "text",
@@ -2838,12 +2838,12 @@
         "text": "confirmation for document index 28."
       },
       {
-        "chunk_id": "WES-SAF-028-p1-text-689-0",
+        "chunk_id": "WES-SAF-028-p1-table-684-0",
         "source": "WES-SAF-028.pdf",
         "page": 1,
-        "modality": "text",
+        "modality": "table",
         "score": 2.0636363636363635,
-        "text": "All scans are validated by"
+        "text": "Metric=P95_latency_sec; Target=90; Actual=68"
       }
     ]
   },
@@ -2851,7 +2851,7 @@
     "id": "I09",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 1 must complete before downstream release. Source: WES-ASN-032.pdf p.2.",
+    "answer": "Source: WES-ASN-032.pdf p.2 | image/asn_receiving\nStep 1 must complete before downstream release.",
     "citations": [
       "WES-ASN-032.pdf p.2"
     ],
@@ -2859,31 +2859,31 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
+    "answer_token_f1": 0.7000000000000001,
     "answer_correct_f1_ge_0_70": true,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.8571428571428571,
     "citation_supported": true,
-    "latency_sec": 0.00282203499955358,
-    "input_tokens": 46,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.5786999180563726e-05,
-    "backend": "mock",
+    "latency_sec": 2.801975200069137,
+    "input_tokens": 476,
+    "output_tokens": 31,
+    "guardrail_overhead_sec": 0.0001542000100016594,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-ASN-032-p2-image-42-0",
         "source": "WES-ASN-032.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.8394572055665077,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 1 must complete before downstream release. Topic: asn receiving"
+        "score": 2.8622438927122436,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 1 must complete before downstream release. Topic: asn receiving"
       },
       {
         "chunk_id": "WES-ASN-032-p2-image-41-0",
         "source": "WES-ASN-032.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.3426976296526174,
+        "score": 2.3433319435919753,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
@@ -2891,7 +2891,7 @@
         "source": "WES-ASN-032.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.321330867354177,
+        "score": 2.3204894966685687,
         "text": "Figure: Asn Receiving flow"
       },
       {
@@ -2899,7 +2899,7 @@
         "source": "WES-ASN-032.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.218951958788333,
+        "score": 2.215673525110352,
         "text": "ASN Receiving - PLAYBOOK #032"
       },
       {
@@ -2907,7 +2907,7 @@
         "source": "WES-ASN-032.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1375070012358095,
+        "score": 2.1366767792235253,
         "text": "If validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -2915,7 +2915,7 @@
         "source": "WES-ASN-032.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0971205943664333,
+        "score": 2.0967953154374896,
         "text": "All scans are validated by WES."
       },
       {
@@ -2923,7 +2923,7 @@
         "source": "WES-ASN-032.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.094648288447672,
+        "score": 2.0939569576109394,
         "text": "Putaway trigger notes for ASN-1032."
       },
       {
@@ -2931,7 +2931,7 @@
         "source": "WES-ASN-032.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.086363344354274,
+        "score": 2.0858556057209934,
         "text": "Damage booking window for ASN-1032 follows dock playbook 32."
       }
     ]
@@ -2940,7 +2940,7 @@
     "id": "I10",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 2 must complete before downstream release. Source: WES-PAC-036.pdf p.2.",
+    "answer": "Source: WES-PAC-036.pdf p.2 | image/packing, score=2.859\nStep 2 must complete before downstream release.",
     "citations": [
       "WES-PAC-036.pdf p.2"
     ],
@@ -2948,31 +2948,31 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.6666666666666666,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.625,
     "citation_supported": true,
-    "latency_sec": 0.0011216920011065667,
-    "input_tokens": 46,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.5045999286230654e-05,
-    "backend": "mock",
+    "latency_sec": 3.039677200024016,
+    "input_tokens": 461,
+    "output_tokens": 37,
+    "guardrail_overhead_sec": 0.00017090002074837685,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PAC-036-p2-image-370-0",
         "source": "WES-PAC-036.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.8350085586142337,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 2 must complete before downstream release. Topic: packing"
+        "score": 2.858955140322283,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 2 must complete before downstream release. Topic: packing"
       },
       {
         "chunk_id": "WES-PAC-036-p2-image-369-0",
         "source": "WES-PAC-036.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.343325778385824,
+        "score": 2.3439460811241823,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
@@ -2980,7 +2980,7 @@
         "source": "WES-PAC-036.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1791248194437816,
+        "score": 2.1766129531810425,
         "text": "Packing Stations - SOP #036"
       },
       {
@@ -2988,7 +2988,7 @@
         "source": "WES-PAC-036.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.1405826842805684,
+        "score": 2.13951544882025,
         "text": "validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -2996,32 +2996,32 @@
         "source": "WES-PAC-036.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0978926463471326,
+        "score": 2.0975258053034853,
         "text": "All scans are validated by WES."
       },
       {
-        "chunk_id": "WES-PAC-036-p1-text-361-0",
+        "chunk_id": "WES-PAC-036-p1-table-367-0",
         "source": "WES-PAC-036.pdf",
         "page": 1,
-        "modality": "text",
+        "modality": "table",
         "score": 2.0636363636363635,
-        "text": "Gift-wrap routing note 36."
+        "text": "Metric=Accuracy_%; Target=99.5; Actual=99.1"
       },
       {
-        "chunk_id": "WES-PAC-036-p1-text-360-0",
+        "chunk_id": "WES-PAC-036-p1-text-365-0",
         "source": "WES-PAC-036.pdf",
         "page": 1,
         "modality": "text",
         "score": 2.0636363636363635,
-        "text": "Weight tolerance note 36."
+        "text": "confirmation for document index 36."
       },
       {
-        "chunk_id": "WES-PAC-036-p1-text-362-0",
+        "chunk_id": "WES-PAC-036-p1-table-366-0",
         "source": "WES-PAC-036.pdf",
         "page": 1,
-        "modality": "text",
+        "modality": "table",
         "score": 2.0636363636363635,
-        "text": "Pack confirmation note 36."
+        "text": "Metric=P95_latency_sec; Target=90; Actual=46"
       }
     ]
   },
@@ -3029,7 +3029,7 @@
     "id": "I11",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 3 must complete before downstream release. Source: WES-PUT-040.pdf p.2.",
+    "answer": "Source: WES-PUT-040.pdf p.2 | image/put_wall | The step 3 must complete before downstream release.",
     "citations": [
       "WES-PUT-040.pdf p.2"
     ],
@@ -3037,31 +3037,31 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.6666666666666666,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.8571428571428571,
     "citation_supported": true,
-    "latency_sec": 0.0012080590004188707,
-    "input_tokens": 48,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.3693999032257125e-05,
-    "backend": "mock",
+    "latency_sec": 2.548792799934745,
+    "input_tokens": 488,
+    "output_tokens": 31,
+    "guardrail_overhead_sec": 0.00017199991270899773,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-PUT-040-p2-image-602-0",
         "source": "WES-PUT-040.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.84206349062401,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 3 must complete before downstream release. Topic: put wall"
+        "score": 2.865258782775286,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 3 must complete before downstream release. Topic: put wall"
       },
       {
         "chunk_id": "WES-PUT-040-p2-image-601-0",
         "source": "WES-PUT-040.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.342714770499476,
+        "score": 2.3433487583893564,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
@@ -3069,7 +3069,7 @@
         "source": "WES-PUT-040.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.2028935036136352,
+        "score": 2.1999541219791383,
         "text": "Put Wall Operations - DIAGRAM_SHEET #040"
       },
       {
@@ -3077,7 +3077,7 @@
         "source": "WES-PUT-040.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.137533459866533,
+        "score": 2.1367016432192614,
         "text": "If validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -3085,7 +3085,7 @@
         "source": "WES-PUT-040.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.110820779620728,
+        "score": 2.1104600913986085,
         "text": "Light codes for wall-1 are published on the station placard."
       },
       {
@@ -3093,7 +3093,7 @@
         "source": "WES-PUT-040.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0906221073579307,
+        "score": 2.090022488833071,
         "text": "Local put dwell target for wall-1 is 60 seconds."
       },
       {
@@ -3101,7 +3101,7 @@
         "source": "WES-PUT-040.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0877370050190067,
+        "score": 2.087199331717961,
         "text": "Put confirmation policy for wall-1 follows local SOP variant 40."
       },
       {
@@ -3109,7 +3109,7 @@
         "source": "WES-PUT-040.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.0857261604427233,
+        "score": 2.085233299863514,
         "text": "Document 40: Put-wall lane capacity for wall-1 is 12 cubbies."
       }
     ]
@@ -3118,7 +3118,7 @@
     "id": "I12",
     "modality": "image",
     "allowed": true,
-    "answer": "Diagram callout: step 4 must complete before downstream release. Source: WES-INV-044.pdf p.2.",
+    "answer": "Source: WES-INV-044.pdf p.2 | image/inventory | score=2.861\n=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 4 must complete before downstream release. Topic: inventory",
     "citations": [
       "WES-INV-044.pdf p.2"
     ],
@@ -3126,31 +3126,31 @@
     "gold_page": 2,
     "retrieval_recall_at_5": 1.0,
     "mrr": 1.0,
-    "answer_token_f1": 0.9,
-    "answer_correct_f1_ge_0_70": true,
+    "answer_token_f1": 0.5806451612903226,
+    "answer_correct_f1_ge_0_70": false,
     "citation_matches_gold_page": true,
-    "citation_support_proxy": 1.0,
+    "citation_support_proxy": 0.8,
     "citation_supported": true,
-    "latency_sec": 0.0013131430005159928,
-    "input_tokens": 46,
-    "output_tokens": 12,
-    "guardrail_overhead_sec": 4.941299994243309e-05,
-    "backend": "mock",
+    "latency_sec": 5.1419148000422865,
+    "input_tokens": 455,
+    "output_tokens": 60,
+    "guardrail_overhead_sec": 0.0002269999822601676,
+    "backend": "ollama:qwen2.5:1.5b-instruct",
     "hits": [
       {
         "chunk_id": "WES-INV-044-p2-image-268-0",
         "source": "WES-INV-044.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.8369097294050762,
-        "text": "fm fo WES decision |=|Operator action| \u2122\u20acpnfirm / Exceptiagn Diagram callout: step 4 must complete before downstream release. Topic: inventory"
+        "score": 2.861134995799798,
+        "text": "=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 4 must complete before downstream release. Topic: inventory"
       },
       {
         "chunk_id": "WES-INV-044-p2-image-267-0",
         "source": "WES-INV-044.pdf",
         "page": 2,
         "modality": "image",
-        "score": 2.343325778385824,
+        "score": 2.3439460811241823,
         "text": "Raster workflow diagram; labels and callouts are indexed with OCR."
       },
       {
@@ -3158,7 +3158,7 @@
         "source": "WES-INV-044.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.181354610453384,
+        "score": 2.1787961757468257,
         "text": "Inventory Accuracy - PLAYBOOK #044"
       },
       {
@@ -3166,7 +3166,7 @@
         "source": "WES-INV-044.pdf",
         "page": 1,
         "modality": "text",
-        "score": 2.138476612335462,
+        "score": 2.137584902743308,
         "text": "If validation fails, open the matching exception code and hold the unit."
       },
       {
@@ -3178,12 +3178,12 @@
         "text": "All scans are validated by"
       },
       {
-        "chunk_id": "WES-INV-044-p1-text-263-0",
+        "chunk_id": "WES-INV-044-p1-text-261-0",
         "source": "WES-INV-044.pdf",
         "page": 1,
         "modality": "text",
         "score": 2.0636363636363635,
-        "text": "Adjustment role note for inventory doc 44."
+        "text": "Document 44: Cycle count ABC class A locations every 9 days."
       },
       {
         "chunk_id": "WES-INV-044-p1-text-262-0",
@@ -3194,12 +3194,12 @@
         "text": "Variance threshold note for inventory doc 44."
       },
       {
-        "chunk_id": "WES-INV-044-p1-text-261-0",
+        "chunk_id": "WES-INV-044-p1-text-263-0",
         "source": "WES-INV-044.pdf",
         "page": 1,
         "modality": "text",
         "score": 2.0636363636363635,
-        "text": "Document 44: Cycle count ABC class A locations every 9 days."
+        "text": "Adjustment role note for inventory doc 44."
       }
     ]
   }

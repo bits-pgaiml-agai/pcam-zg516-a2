@@ -1,8 +1,8 @@
 {
   "method": "whitespace token proxy, same method for both conditions",
   "n_queries": 36,
-  "naive_full_corpus_avg_tokens": 7305.611111111111,
-  "top_k_evidence_avg_tokens": 76.61111111111111,
-  "estimated_reduction_percent": 98.95133877308918,
+  "naive_full_corpus_avg_tokens": 7255.611111111111,
+  "top_k_evidence_avg_tokens": 75.66666666666667,
+  "estimated_reduction_percent": 98.95712896532186,
   "note": "Use the configured model's tokenizer for a model-specific token benchmark; this proxy supports a like-for-like design comparison only."
 }

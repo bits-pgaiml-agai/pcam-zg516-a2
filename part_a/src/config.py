@@ -31,3 +31,7 @@ SCENARIO = (
     "exception playbooks and diagram callouts — with citations — without fine-tuning."
 )
 N_GOLDEN_CONSISTENCY_RUNS = int(os.environ.get("N_GOLDEN_CONSISTENCY_RUNS", "5"))
+ABLATION_CONSISTENCY_RUNS = int(os.environ.get("ABLATION_CONSISTENCY_RUNS", "5"))
+GOLDEN_SOURCE_INDICES = frozenset(
+    {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 20, 24, 28, 32, 36, 40, 44}
+)

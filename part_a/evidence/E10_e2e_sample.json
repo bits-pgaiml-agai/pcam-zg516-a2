@@ -12,23 +12,15 @@
       "source": "WES-ASN-002.pdf",
       "page": 1,
       "modality": "text",
-      "score": 0.4577852769840317,
+      "score": 0.457638837153857,
       "text": "Damaged cartons must be booked to exception code RCV-DMG within 15 minutes."
     },
     {
-      "chunk_id": "WES-WAV-103-p1-text-1043-0",
-      "source": "WES-WAV-103.pdf",
+      "chunk_id": "WES-ASN-012-p1-text-13-0",
+      "source": "WES-ASN-012.pdf",
       "page": 1,
       "modality": "text",
-      "score": 0.1888450794825939,
-      "text": "validation fails, open the matching exception code and hold the unit."
-    },
-    {
-      "chunk_id": "WES-ASN-072-p1-text-80-0",
-      "source": "WES-ASN-072.pdf",
-      "page": 1,
-      "modality": "text",
-      "score": 0.1888450794825939,
+      "score": 0.18872274258150917,
       "text": "validation fails, open the matching exception code and hold the unit."
     },
     {
@@ -36,7 +28,39 @@
       "source": "WES-PAC-036.pdf",
       "page": 1,
       "modality": "text",
-      "score": 0.1888450794825939,
+      "score": 0.18872274258150917,
+      "text": "validation fails, open the matching exception code and hold the unit."
+    },
+    {
+      "chunk_id": "WES-ASN-042-p1-text-48-0",
+      "source": "WES-ASN-042.pdf",
+      "page": 1,
+      "modality": "text",
+      "score": 0.18872274258150917,
+      "text": "validation fails, open the matching exception code and hold the unit."
+    },
+    {
+      "chunk_id": "WES-ASN-072-p1-text-80-0",
+      "source": "WES-ASN-072.pdf",
+      "page": 1,
+      "modality": "text",
+      "score": 0.18872274258150917,
+      "text": "validation fails, open the matching exception code and hold the unit."
+    },
+    {
+      "chunk_id": "WES-PAC-066-p1-text-397-0",
+      "source": "WES-PAC-066.pdf",
+      "page": 1,
+      "modality": "text",
+      "score": 0.18872274258150917,
+      "text": "validation fails, open the matching exception code and hold the unit."
+    },
+    {
+      "chunk_id": "WES-SAF-008-p1-text-674-0",
+      "source": "WES-SAF-008.pdf",
+      "page": 1,
+      "modality": "text",
+      "score": 0.18872274258150917,
       "text": "validation fails, open the matching exception code and hold the unit."
     },
     {
@@ -44,38 +68,14 @@
       "source": "WES-PAC-006.pdf",
       "page": 1,
       "modality": "text",
-      "score": 0.1888450794825939,
-      "text": "validation fails, open the matching exception code and hold the unit."
-    },
-    {
-      "chunk_id": "WES-ASN-102-p1-text-115-0",
-      "source": "WES-ASN-102.pdf",
-      "page": 1,
-      "modality": "text",
-      "score": 0.1888450794825939,
-      "text": "validation fails, open the matching exception code and hold the unit."
-    },
-    {
-      "chunk_id": "WES-PAC-096-p1-text-428-0",
-      "source": "WES-PAC-096.pdf",
-      "page": 1,
-      "modality": "text",
-      "score": 0.1888450794825939,
-      "text": "validation fails, open the matching exception code and hold the unit."
-    },
-    {
-      "chunk_id": "WES-SAF-048-p1-text-706-0",
-      "source": "WES-SAF-048.pdf",
-      "page": 1,
-      "modality": "text",
-      "score": 0.1888450794825939,
+      "score": 0.18872274258150917,
       "text": "validation fails, open the matching exception code and hold the unit."
     }
   ],
   "prompt_variant": "jinja2",
-  "latency_sec": 0.001042433999828063,
-  "guardrail_overhead_sec": 4.0691000322112814e-05,
-  "input_tokens": 42,
+  "latency_sec": 1.405007699970156,
+  "guardrail_overhead_sec": 0.0008438000222668052,
+  "input_tokens": 452,
   "output_tokens": 15,
-  "backend": "mock"
+  "backend": "ollama:qwen2.5:1.5b-instruct"
 }

@@ -4,8 +4,8 @@
 
 | Module | Interface | Responsibility |
 |---|---|---|
-| `corpus_builder.py` | `build_corpus(n_docs=110)` | Seeded PDF and raster-diagram creation; inventories document, page, table, and image totals. |
-| `ingest.py` | `ingest_corpus()` | Extracts PDF text, converts table rows to key/value text, invokes Tesseract for the linked raster diagram, and emits modality-tagged elements. |
+| `corpus_builder.py` | `build_corpus(n_docs=110)` | Seeded PDF/PPTX and raster-diagram creation; inventories document, format, page, table, and image totals. |
+| `ingest.py` | `ingest_corpus()` | Extracts PDF and PPTX text, converts table rows to key/value text, invokes Tesseract for linked raster diagrams, and emits modality-tagged elements. |
 | `chunking.py` | `chunk_elements(elements, size, overlap)` | Creates page-preserving chunks; uses distinct chunk IDs for separate elements on the same page. |
 | `embeddings.py` | `build_embeddings(chunks)` | Fits and persists a TF-IDF vectorizer and sparse matrix. |
 | `vector_store.py` | `VectorStore.search(query, top_k, modality, topic, multimodal)` | Scores cosine similarity and query-term overlap; applies document-id and modality hints. |

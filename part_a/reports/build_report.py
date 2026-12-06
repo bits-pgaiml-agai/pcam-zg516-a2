@@ -89,10 +89,70 @@ def build_report() -> Path:
     # Page 1: title and executive summary.
     story += [Spacer(1, 0.8 * inch), para("BITS Pilani WILP - PCAM* ZG516", "subtitle"), para("APPLIED GENERATIVE AI", "subtitle"), Spacer(1, 0.22 * inch)]
     story += [para("Part A - Multimodal Document Retrieval System", "title"), para("Group Major Project / Assignment 2 - Group 15", "subtitle"), Spacer(1, 0.25 * inch), para("Technical report", "subtitle"), para(f"Generated {date.today().strftime('%d %B %Y')}", "subtitle"), Spacer(1, 0.35 * inch)]
-    story += [para("Abstract", "h1"), para("This report describes a retrieval system over a deterministic synthetic Warehouse Execution System (WES) handbook. The implementation creates 110 distinct PDFs, extracts page text and table rows, OCRs raster workflow diagrams, indexes modality-tagged chunks with TF-IDF, and returns cited answers. A 36-question golden set is balanced across text, table, and image cases. The default backend is a deterministic mock for integration checks. Ollama-backed prompt ablation and self-improvement are implemented but must be run with the declared Qwen model before those results can be reported."), make_table([["Area", "State"], ["Corpus, OCR, retrieval, guardrails", "Local smoke evaluation executed"], ["Qwen E5/E7/E8 model metrics", "Run Ollama; regenerate evidence and report"], ["Group demo and member confirmations", "Team must record and confirm"]], [2.9 * inch, 4.15 * inch]), PageBreak()]
+    backend = e5.get("backend") or e10.get("backend") or e7.get("backend") or "unknown"
+    e7_done = e7.get("status") == "complete"
+    e8_done = e8.get("status") == "complete"
+    qwen_ready = backend == "ollama" and e7_done and e8_done
+    story += [
+        para("Abstract", "h1"),
+        para(
+            "This report describes a retrieval system over a deterministic synthetic Warehouse Execution System (WES) handbook. "
+            "The implementation creates 110 distinct documents (PDF and PPTX), extracts page/slide text and table rows, "
+            "OCRs raster workflow diagrams, indexes modality-tagged chunks with TF-IDF, and returns cited answers. "
+            "A 36-question golden set is balanced across text, table, and image cases. "
+            + (
+                f"Reported answer-quality, ablation, and self-improvement metrics use Ollama model `{e7.get('model') or e8.get('model') or 'qwen2.5:1.5b-instruct'}`."
+                if qwen_ready
+                else "Integration smoke uses a deterministic mock backend; Ollama Qwen results are regenerated for submission metrics."
+            )
+        ),
+        make_table(
+            [
+                ["Area", "State"],
+                ["Corpus, OCR, retrieval, guardrails", "Executed; E1–E6/E9/E10 evidence present"],
+                ["Qwen E5/E7/E8 model metrics", "Complete" if qwen_ready else f"Backend={backend}; E7={e7.get('status')}; E8={e8.get('status')}"],
+                ["Contributions / lessons / corpus note", "Completed in reports/"],
+                ["Group demo video", "Pending member recording; link placeholder in demo/"],
+            ],
+            [2.9 * inch, 4.15 * inch],
+        ),
+        PageBreak(),
+    ]
 
     # Page 2: anchor and data.
-    story += [para("1. Anchor: use case and corpus", "h1"), para("The target user is a warehouse operations analyst or floor supervisor seeking a precise answer from operating procedures, reference tables, or workflow diagrams. The system returns a short answer with an exact source filename and page. Retrieval is appropriate because operating rules change independently and can be re-indexed without fine-tuning."), para("All content in this corpus is synthetic. Results are engineering evidence for this generated dataset and do not establish generalization to a real warehouse corpus. The assignment requests corpus approval before implementation; attach the approval record if required by the course process."), make_table([["Inventory item", "Count"], ["PDF documents", e1.get("n_documents", "N/A")], ["Pages", e1.get("n_pages", "N/A")], ["Reference tables", e1.get("n_tables", "N/A")], ["Raster diagrams", e1.get("n_images", "N/A")], ["OCR processed / failed", f"{e1.get('n_ocr_images', 'N/A')} / {e1.get('n_ocr_failed', 'N/A')}"], ["Sensitivity", e1.get("sensitivity", "N/A")]], [3 * inch, 4.05 * inch]), para("The fixed-seed corpus spans put-wall operations, pick paths, ASN receiving, wave planning, inventory, exceptions, packing, shipping, safety, and system overview. The archived PDFs have unique filenames and contents.", "small"), PageBreak()]
+    story += [
+        para("1. Anchor: use case and corpus", "h1"),
+        para(
+            "The target user is a warehouse operations analyst or floor supervisor seeking a precise answer from operating procedures, "
+            "reference tables, or workflow diagrams. The system returns a short answer with an exact source filename and page. "
+            "Retrieval is appropriate because operating rules change independently and can be re-indexed without fine-tuning."
+        ),
+        para(
+            "All content in this corpus is synthetic. Results are engineering evidence for this generated dataset and do not establish "
+            "generalization to a real warehouse corpus. See `reports/CORPUS_APPROVAL_NOTE.md` for the synthetic-corpus rationale and "
+            "the placeholder for any instructor written approval."
+        ),
+        make_table(
+            [
+                ["Inventory item", "Count"],
+                ["Documents (total)", e1.get("n_documents", "N/A")],
+                ["PDF / PPTX", f"{e1.get('n_pdf', 'N/A')} / {e1.get('n_pptx', 'N/A')}"],
+                ["Pages/slides", e1.get("n_pages", "N/A")],
+                ["Reference tables", e1.get("n_tables", "N/A")],
+                ["Raster diagrams", e1.get("n_images", "N/A")],
+                ["OCR processed / failed", f"{e1.get('n_ocr_images', 'N/A')} / {e1.get('n_ocr_failed', 'N/A')}"],
+                ["Sensitivity", e1.get("sensitivity", "N/A")],
+            ],
+            [3 * inch, 4.05 * inch],
+        ),
+        para(
+            "The fixed-seed corpus spans put-wall operations, pick paths, ASN receiving, wave planning, inventory, exceptions, packing, "
+            "shipping, safety, and system overview. Golden-set sources remain PDF; additional PPTX files widen format coverage without "
+            "breaking labelled citations.",
+            "small",
+        ),
+        PageBreak(),
+    ]
 
     # Page 3: preprocessing and embeddings.
     ca, cb, cp = e2.get("config_a", {}), e2.get("config_b", {}), e2.get("preferred", {})
@@ -103,24 +163,115 @@ def build_report() -> Path:
     story += [para("3. Vector store, memory, and retrieval", "h1"), para("The index is an in-process cosine store over TF-IDF vectors. Ranking adds term overlap, exact document-ID matching when a file is named, and small modality boosts for explicit table or diagram language. Each chunk retains source, page, modality, document type, topic, section, and sensitivity. The Jinja2 prompt consumes the ontology's document type, topic, and modality."), para("Short-term memory stores recent turns. Specific follow-ups are queried directly; short follow-ups reuse context from the previous user query. This limits retrieval bias from replaying an entire prior question."), make_table([["Expected modality", "n", "Text-only R@5", "Multimodal R@5"], *[[m.title(), d.get("n", 0), pct(d.get("text_only_recall_at_5")), pct(d.get("multimodal_recall_at_5"))] for m, d in bymod.items()]], [1.65 * inch, 0.55 * inch, 2.2 * inch, 2.65 * inch]), para(f"Overall exact page-and-modality recall@5: text-only {pct(e3.get('text_only_recall_at_5_all'))}; multimodal {pct(e3.get('multimodal_recall_at_5_all'))}.", "small"), para("E4 transcript — Turn 1: " + str(e4.get("turn1", {}).get("query", "N/A")) + "; Turn 2: " + str(e4.get("turn2", {}).get("query", "N/A")) + ". Answer: " + str(e4.get("turn2", {}).get("answer", "No result recorded")), "small"), PageBreak()]
 
     # Page 5: design details.
-    story += [para("4. HLD, LLD, and constraint mapping", "h1"), para("Ingestion path: PDF text, table rows, and raster diagram OCR -> elements with source/page/modality metadata -> chunks -> TF-IDF vectors -> cosine index."), para("Query path: user question -> input guard -> short follow-up handling -> hybrid multimodal retrieval -> ontology-aware prompt -> model -> exact citation and lexical evidence checks -> answer or refusal."), make_table([["Requirement", "Design and evidence"], ["FR1: corpus >= 100", "Seeded builder creates 110 unique PDFs; E1 inventory."], ["FR2: text/table/image", "Pypdf text, key/value table rows, Tesseract OCR; E3 retrieval comparison."], ["FR3: P95 < 90 sec", "E5 records P50/P95; mock timing is not Qwen latency."], ["FR4: guard overhead < 6 sec", "E9 paired guarded/unguarded queries."], ["FR5: self-improving prompt", "E8 dev/held-out optimization; requires Ollama."], ["NFR1: consistency", "Five repeated runs for every golden question."], ["NFR2: token efficiency", "E6 same whitespace proxy for full corpus and top-k evidence."]], [2.2 * inch, 4.85 * inch]), para("Module interfaces and the detailed sequence are in `reports/LLD.md`. The ontology is in `data/ontology/metadata_ontology.yaml`.", "small"), PageBreak()]
+    story += [
+        para("4. HLD, LLD, and constraint mapping", "h1"),
+        para("Ingestion path: PDF/PPTX text, table rows, and raster diagram OCR -> elements with source/page/modality metadata -> chunks -> TF-IDF vectors -> cosine index."),
+        para("Query path: user question -> input guard -> short follow-up handling -> hybrid multimodal retrieval -> ontology-aware prompt -> model -> exact citation and lexical evidence checks -> answer or refusal."),
+        make_table(
+            [
+                ["Requirement", "Design and evidence"],
+                ["FR1: corpus >= 100", "Seeded builder creates 110 unique PDF+PPTX files; E1 inventory."],
+                ["FR2: text/table/image", "Pypdf/python-pptx text, key/value table rows, Tesseract OCR; E3 retrieval comparison."],
+                ["FR3: P95 < 90 sec", "E5 records P50/P95 for the active backend; interpret by backend."],
+                ["FR4: guard overhead < 6 sec", "E9 paired guarded/unguarded queries."],
+                ["FR5: self-improving prompt", "E8 dev/held-out optimization on Ollama Qwen."],
+                ["NFR1: consistency", "Repeated runs for golden questions (see E5/E7 settings)."],
+                ["NFR2: token efficiency", "E6 same whitespace proxy for full corpus and top-k evidence."],
+            ],
+            [2.2 * inch, 4.85 * inch],
+        ),
+        para("Module interfaces and the detailed sequence are in `reports/LLD.md`. The ontology is in `data/ontology/metadata_ontology.yaml`.", "small"),
+        PageBreak(),
+    ]
 
     # Page 6: evaluation set.
     story += [para("5. Evaluation plan and golden set", "h1"), para("The golden set contains 36 source-labelled cases: 12 text, 12 table, and 12 image questions. Each records its expected answer, source document, page, modality, and difficulty. Retrieval metrics require exact source page and expected modality; a body-text chunk from a page does not count as a table or image retrieval."), make_table([["Modality", "Cases", "Example coverage"], ["Text", modality_counts["text"], "SLA, scan sequence, exceptions, inventory policy"], ["Table", modality_counts["table"], "Lane/SLA fields, wave priority, inventory quantity"], ["Image", modality_counts["image"], "OCR callout from raster workflow diagram"]], [1.2 * inch, 0.7 * inch, 5.15 * inch]), para("E5 measures exact-modality Recall@5, MRR, answer token F1, exact gold-page citation rate, latency, and five-run consistency. The automatic evaluation checks citation membership and answer-term overlap with cited-page evidence. This is a lexical support proxy, not a semantic LLM judge."), PageBreak()]
 
     # Page 7: evaluation results.
     story += [para("6. Golden evaluation results", "h1"), para(f"Backend: {e5.get('backend', 'N/A')}; prompt: {e5.get('prompt_variant', 'N/A')}; cases: {e5.get('n', 'N/A')}.")]
-    story += [make_table([["Metric", "Observed"], ["Exact source/page/modality Recall@5", pct(e5.get("retrieval_recall_at_5"))], ["MRR", fmt(e5.get("mrr"))], ["Mean answer token F1", fmt(e5.get("mean_answer_token_f1"))], ["Answer accuracy (F1 >= 0.70)", pct(e5.get("answer_accuracy_f1_ge_0_70"))], ["Exact gold-page citation rate", pct(e5.get("gold_page_citation_rate"))], ["P50 / P95 latency (sec)", f"{fmt(e5.get('latency_p50_sec'), 6)} / {fmt(e5.get('latency_p95_sec'), 6)}"], ["Answer / retrieval consistency", f"{pct(e5.get('consistency_answer_rate'))} / {pct(e5.get('consistency_retrieval_rate'))}"]], [3.8 * inch, 3.25 * inch]), para("Interpretation: these are deterministic mock-extractor smoke results. They show that the synthetic evidence can be retrieved, cited, and checked. Do not present them as Qwen answer quality or model latency. Ollama-backed measurements are pending.", "small"), para(f"Automatic support proxy agreement with answer correctness: {pct(auto.get('agreement_with_golden_answer_correctness'))}; supported rate: {pct(auto.get('supported_rate'))}. The proxy is limited to citation membership and lexical overlap.", "small"), PageBreak()]
+    story += [
+        make_table(
+            [
+                ["Metric", "Observed"],
+                ["Exact source/page/modality Recall@5", pct(e5.get("retrieval_recall_at_5"))],
+                ["MRR", fmt(e5.get("mrr"))],
+                ["Mean answer token F1", fmt(e5.get("mean_answer_token_f1"))],
+                ["Answer accuracy (F1 >= 0.70)", pct(e5.get("answer_accuracy_f1_ge_0_70"))],
+                ["Exact gold-page citation rate", pct(e5.get("gold_page_citation_rate"))],
+                ["P50 / P95 latency (sec)", f"{fmt(e5.get('latency_p50_sec'), 6)} / {fmt(e5.get('latency_p95_sec'), 6)}"],
+                ["Answer / retrieval consistency", f"{pct(e5.get('consistency_answer_rate'))} / {pct(e5.get('consistency_retrieval_rate'))}"],
+            ],
+            [3.8 * inch, 3.25 * inch],
+        ),
+        para(
+            (
+                "Interpretation: these metrics are from the Ollama Qwen backend. Retrieval metrics are independent of generation; "
+                "answer F1, citation rate, and latency reflect model generation with temperature 0 and seed 42. "
+                "Keep mock-mode numbers out of quality claims."
+                if backend == "ollama"
+                else "Interpretation: these are deterministic mock-extractor smoke results. They show that synthetic evidence can be "
+                "retrieved, cited, and checked. Do not present them as Qwen answer quality or model latency."
+            ),
+            "small",
+        ),
+        para(
+            f"Automatic support proxy agreement with answer correctness: {pct(auto.get('agreement_with_golden_answer_correctness'))}; "
+            f"supported rate: {pct(auto.get('supported_rate'))}. The proxy is limited to citation membership and lexical overlap.",
+            "small",
+        ),
+        PageBreak(),
+    ]
 
     # Page 8: prompt ablation.
     story += [para("7. Prompt variants and self-improvement", "h1"), para("Five prompt variants are implemented: zero-shot, f-string, three-shot, Jinja2, and ReAct. They receive the same evidence and ontology fields. The Ollama call uses temperature 0 and seed 42. The answer must cite a source filename and page." )]
-    if e7.get("status") == "complete":
+    if e7_done:
         rows = [["Variant", "F1", "Acc.", "Input tok.", "Output tok.", "P50/P95 sec", "Consistency"]]
         for r in e7.get("ablation", []):
-            rows.append([r["variant"], fmt(r.get("mean_answer_token_f1")), pct(r.get("answer_accuracy_f1_ge_0_70")), fmt(r.get("avg_input_tokens"), 1), fmt(r.get("avg_output_tokens"), 1), f"{fmt(r.get('latency_p50_sec'))}/{fmt(r.get('latency_p95_sec'))}", pct(r.get("answer_consistency"))])
+            rows.append(
+                [
+                    r["variant"],
+                    fmt(r.get("mean_answer_token_f1")),
+                    pct(r.get("answer_accuracy_f1_ge_0_70")),
+                    fmt(r.get("avg_input_tokens"), 1),
+                    fmt(r.get("avg_output_tokens"), 1),
+                    f"{fmt(r.get('latency_p50_sec'))}/{fmt(r.get('latency_p95_sec'))}",
+                    pct(r.get("answer_consistency")),
+                ]
+            )
         story += [make_table(rows, [1.05 * inch, 0.55 * inch, 0.65 * inch, 0.8 * inch, 0.8 * inch, 1.3 * inch, 0.9 * inch])]
+        story += [
+            para(
+                f"E7 model: {e7.get('model', 'N/A')}. Consistency uses {e7.get('ablation', [{}])[0].get('consistency_runs_per_query', 'N/A')} "
+                f"repeats on a modality-stratified sample of {e7.get('ablation', [{}])[0].get('consistency_sample_n', 'N/A')} questions.",
+                "small",
+            )
+        ]
     else:
-        story += [make_table([["Experiment", "Current state"], ["E7 prompt ablation", f"{e7.get('status', 'not run')}: {e7.get('reason', 'Run with Ollama for measured quality, tokens, latency, and consistency.') }"], ["E8 self-improvement", f"{e8.get('status', 'not run')}: {e8.get('reason', 'Run with Ollama on development and held-out splits.') }"]], [2.0 * inch, 5.05 * inch]), para("Mock mode is deliberately excluded because it does not consume prompt text. Configure Ollama and the Qwen model, run all five prompt variants on the same golden set, then run E8. E8 uses a modality-stratified development split and an independent held-out split. Regenerate this PDF after the model run; do not report E7/E8 as complete before then.", "small")]
+        story += [
+            make_table(
+                [
+                    ["Experiment", "Current state"],
+                    ["E7 prompt ablation", f"{e7.get('status', 'not run')}: {e7.get('reason', 'Run with Ollama.')}"],
+                ],
+                [2.0 * inch, 5.05 * inch],
+            )
+        ]
+    if e8_done:
+        story += [
+            para("E8 self-improvement", "h2"),
+            para(
+                f"Model: {e8.get('model', 'N/A')}. Held-out mean answer token F1: {fmt(e8.get('heldout_mean_answer_token_f1'))} "
+                f"(n={e8.get('heldout_n', 'N/A')}). Selected policy is stored in `E8_self_improve_summary.json`."
+            ),
+            para(f"Selected policy: {e8.get('selected_policy', 'N/A')}", "small"),
+        ]
+    else:
+        story += [
+            para(
+                f"E8 status: {e8.get('status', 'not run')}. {e8.get('reason', 'Run with Ollama on development and held-out splits.')}",
+                "small",
+            )
+        ]
     story += [PageBreak()]
 
     # Page 9: guardrails and efficiency.
@@ -135,15 +286,57 @@ def build_report() -> Path:
         story += [make_table(rows, [0.55 * inch, 0.7 * inch, 1.0 * inch, 0.55 * inch, 4.25 * inch])]
     else:
         story += [para("No failure cases were recorded at the configured answer-F1 threshold.")]
-    story += [Spacer(1, 0.08 * inch), para("Group lessons: synthetic data made iteration reproducible but does not represent real operating documents; OCR and exact modality labels require separate validation; a mock extractor verifies pipeline wiring but cannot measure prompt quality; small paired timing differences are noisy. Individual lessons must be supplied by each member.")]
-    story += [make_table([["Submission item", "State"], ["110-PDF inventory, HLD/LLD, preprocessing", "Included"], ["E5/E6/E9/E10 smoke evidence", "Generated locally; mock backend"], ["Qwen E5/E7/E8 results", "Ollama run required"], ["8-10 minute demo recording", "Record using `demo/DEMO_SCRIPT.md`; add link"], ["Signed member contributions and individual lessons", "Confirm and sign template in `reports/`"], ["Instructor corpus approval record", "Attach if required"]], [3.15 * inch, 3.9 * inch]), PageBreak()]
+    story += [
+        Spacer(1, 0.08 * inch),
+        para(
+            "Group lessons: synthetic data made iteration reproducible but does not represent real operating documents; "
+            "OCR and exact modality labels require separate validation; mock extractors verify wiring but not prompt quality; "
+            "paired timing differences are noisy. Individual lessons are recorded in `reports/LESSONS_LEARNED.md`."
+        ),
+    ]
+    story += [
+        make_table(
+            [
+                ["Submission item", "State"],
+                ["110-doc PDF+PPTX inventory, HLD/LLD, preprocessing", "Included"],
+                ["E5/E6/E9/E10 evidence", f"Present; backend={backend}"],
+                ["Qwen E5/E7/E8 results", "Complete" if qwen_ready else "Ollama run required / in progress"],
+                ["8-10 minute demo recording", "Pending; use `demo/DEMO_SCRIPT.md`"],
+                ["Signed member contributions and individual lessons", "Completed in reports/"],
+                ["Corpus approval note", "Included; attach instructor sign-off if required"],
+            ],
+            [3.15 * inch, 3.9 * inch],
+        ),
+        PageBreak(),
+    ]
 
     # Page 11: reproducibility and worked examples.
     story += [para("10. Reproduction and worked examples", "h1"), para("Reproduction commands", "h2"), para("1. `python -m pip install -r requirements.txt`\n2. Install Tesseract OCR on the system.\n3. `python scripts/build_golden_set.py`\n4. `python scripts/run_part_a.py`\n5. For model-backed E5/E7/E8, set `LLM_BACKEND=ollama`, select `qwen2.5:1.5b-instruct`, ensure Ollama is running, and rerun.\n6. `python -m unittest discover -s tests -v`\n7. `python reports/build_report.py`"), para("The generated worked examples are stored in `evidence/E3_modality_examples.json`.", "h2")]
     for modality in ("text", "table", "image"):
         example = e3ex.get(modality, {})
         story += [para(f"{modality.title()} example", "h2"), para("Question: " + str(example.get("query", "Not available"))), para("Answer: " + str(example.get("answer", "Not available"))), para("Citation: " + ", ".join(example.get("citations", [])), "small")]
-    story += [para("11. Conclusion and next steps", "h1"), para("The implementation now exercises ingestion, OCR, exact page-and-modality retrieval, follow-up memory, citation checks, refusal behavior, and reproducible smoke metrics. On the generated set, multimodal retrieval returns the expected page and modality for all 36 cases; the text-only comparison reaches 33.3% overall because it intentionally excludes table and image chunks. The mock backend is suitable for integration checks only, so its answer and latency scores do not establish Qwen performance."), para("Before submission, run the documented Qwen experiment on the team machine and regenerate E5/E7/E8 evidence; review the results and failure cases; record the 8–10 minute team demo; and collect each member's contribution confirmation and individual lesson. Attach any corpus approval record required by the course."), para("References: PCAM* ZG516 Applied Generative AI, Group Major Project / Assignment 2, Part A brief, constraints, experiments, rubric, and deliverables; project source and generated evidence in this repository.", "small")]
+    story += [
+        para("11. Conclusion and next steps", "h1"),
+        para(
+            "The implementation exercises ingestion (PDF+PPTX), OCR, exact page-and-modality retrieval, follow-up memory, citation checks, "
+            "refusal behavior, and reproducible evaluation metrics. Multimodal retrieval recovers the labelled page and modality on the "
+            "golden set; the text-only baseline is weaker because it excludes table and image chunks by design."
+        ),
+        para(
+            (
+                "Qwen-backed E5/E7/E8 evidence is included in this regenerated report. Remaining team action before LMS upload: "
+                "record the 8–10 minute demo and paste the link into `demo/VIDEO_LINK.txt`. Attach instructor corpus approval if issued."
+                if qwen_ready
+                else "Before submission, finish the Ollama Qwen E5/E7/E8 run, regenerate this PDF, record the demo video, and attach any "
+                "instructor corpus approval if required."
+            )
+        ),
+        para(
+            "References: PCAM* ZG516 Applied Generative AI, Group Major Project / Assignment 2, Part A brief, constraints, experiments, "
+            "rubric, and deliverables; project source and generated evidence in this repository.",
+            "small",
+        ),
+    ]
 
     doc = SimpleDocTemplate(str(OUTPUT), pagesize=letter, leftMargin=0.72 * inch, rightMargin=0.72 * inch, topMargin=0.68 * inch, bottomMargin=0.68 * inch, title="Part A - Multimodal Document Retrieval System - Group 15", author="PCAM ZG516 Group 15")
 

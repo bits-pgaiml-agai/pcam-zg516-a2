@@ -10,7 +10,14 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import inch
 from reportlab.pdfgen import canvas
 
-from .config import CORPUS_DIR, CORPUS_IMAGE_DIR, INVENTORY_DIR, PART_A_ROOT, SEED
+from .config import (
+    CORPUS_DIR,
+    CORPUS_IMAGE_DIR,
+    GOLDEN_SOURCE_INDICES,
+    INVENTORY_DIR,
+    PART_A_ROOT,
+    SEED,
+)
 
 TOPICS = [
     ("put_wall", "Put Wall Operations"),
@@ -40,6 +47,7 @@ class DocRecord:
     n_images: int
     image_path: str | None
     has_text: bool
+    format: str = "pdf"
     sensitivity: str = "public_synthetic"
 
 
@@ -360,6 +368,72 @@ def _write_pdf(
     return pages, n_tables, n_images
 
 
+def _write_pptx(
+    path: Path,
+    topic: str,
+    title: str,
+    doc_type: str,
+    idx: int,
+    with_table: bool,
+) -> tuple[int, int, int]:
+    from pptx import Presentation
+    from pptx.util import Inches, Pt
+
+    prs = Presentation()
+    blank = prs.slide_layouts[6]
+    slide = prs.slides.add_slide(blank)
+    box = slide.shapes.add_textbox(Inches(0.6), Inches(0.4), Inches(8.8), Inches(1.2))
+    tf = box.text_frame
+    tf.word_wrap = True
+    p = tf.paragraphs[0]
+    p.text = title[:90]
+    p.font.size = Pt(24)
+    p.font.bold = True
+    meta = tf.add_paragraph()
+    meta.text = f"Type: {doc_type} | Topic: {topic} | Synthetic WES handbook"
+    meta.font.size = Pt(12)
+
+    body = slide.shapes.add_textbox(Inches(0.6), Inches(1.7), Inches(8.8), Inches(5.0))
+    body_tf = body.text_frame
+    body_tf.word_wrap = True
+    heading = body_tf.paragraphs[0]
+    heading.text = "Key facts"
+    heading.font.size = Pt(16)
+    heading.font.bold = True
+    for fact in _facts(topic, idx):
+        para = body_tf.add_paragraph()
+        para.text = f"- {fact}"
+        para.font.size = Pt(14)
+        para.level = 0
+    proc = body_tf.add_paragraph()
+    proc.text = (
+        f"Operators follow the {title} procedure. All scans are validated by WES. "
+        f"If validation fails, open the matching exception code and hold the unit. "
+        f"Do not bypass confirmation for document index {idx}."
+    )
+    proc.font.size = Pt(13)
+
+    pages = 1
+    n_tables = 0
+    if with_table:
+        table_slide = prs.slides.add_slide(blank)
+        title_box = table_slide.shapes.add_textbox(Inches(0.6), Inches(0.4), Inches(8.8), Inches(0.6))
+        title_box.text_frame.paragraphs[0].text = "Reference table"
+        title_box.text_frame.paragraphs[0].font.size = Pt(18)
+        title_box.text_frame.paragraphs[0].font.bold = True
+        rows = _table_data(topic, idx)
+        table_shape = table_slide.shapes.add_table(len(rows), len(rows[0]), Inches(0.6), Inches(1.2), Inches(8.8), Inches(2.2))
+        table = table_shape.table
+        for r_idx, row in enumerate(rows):
+            for c_idx, cell in enumerate(row):
+                table.cell(r_idx, c_idx).text = str(cell)
+        pages = 2
+        n_tables = 1
+
+    prs.save(str(path))
+    return pages, n_tables, 0
+
+
 def _write_diagram_image(path: Path, topic: str, idx: int) -> None:
     """Create a raster diagram whose labels must be recovered by OCR."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -426,8 +500,9 @@ def build_corpus(n_docs: int = 110, out_dir: Path | None = None) -> list[DocReco
     image_dir.mkdir(parents=True, exist_ok=True)
     INVENTORY_DIR.mkdir(parents=True, exist_ok=True)
 
-    for old in out_dir.glob("*.pdf"):
-        old.unlink()
+    for pattern in ("*.pdf", "*.pptx"):
+        for old in out_dir.glob(pattern):
+            old.unlink()
     for old in image_dir.glob("*.png"):
         old.unlink()
 
@@ -437,16 +512,24 @@ def build_corpus(n_docs: int = 110, out_dir: Path | None = None) -> list[DocReco
         doc_type = DOC_TYPES[i % len(DOC_TYPES)]
         doc_id = f"WES-{topic_key[:3].upper()}-{i:03d}"
         title = f"{topic_title} - {doc_type.upper()} #{i:03d}"
-        filename = f"{doc_id}.pdf"
-        path = out_dir / filename
         with_table = i % 3 != 2
-        with_image = i % 4 == 0
+        use_pptx = i not in GOLDEN_SOURCE_INDICES and i % 5 == 3
+        with_image = (i % 4 == 0) and not use_pptx
         diagram_path = image_dir / f"{doc_id}_diagram.png" if with_image else None
         if diagram_path is not None:
             _write_diagram_image(diagram_path, topic_key, i)
-        pages, n_tables, n_images = _write_pdf(
-            path, topic_key, title, doc_type, i, with_table, with_image, diagram_path
-        )
+        if use_pptx:
+            filename = f"{doc_id}.pptx"
+            path = out_dir / filename
+            pages, n_tables, n_images = _write_pptx(path, topic_key, title, doc_type, i, with_table)
+            fmt = "pptx"
+        else:
+            filename = f"{doc_id}.pdf"
+            path = out_dir / filename
+            pages, n_tables, n_images = _write_pdf(
+                path, topic_key, title, doc_type, i, with_table, with_image, diagram_path
+            )
+            fmt = "pdf"
         records.append(
             DocRecord(
                 doc_id=doc_id,
@@ -463,12 +546,15 @@ def build_corpus(n_docs: int = 110, out_dir: Path | None = None) -> list[DocReco
                     else str(diagram_path.resolve()) if diagram_path else None
                 ),
                 has_text=True,
+                format=fmt,
             )
         )
 
     inventory = {
         "domain": "synthetic_wes_operations",
         "n_documents": len(records),
+        "n_pdf": sum(1 for r in records if r.format == "pdf"),
+        "n_pptx": sum(1 for r in records if r.format == "pptx"),
         "n_pages": sum(r.pages for r in records),
         "n_tables": sum(r.n_tables for r in records),
         "n_images": sum(r.n_images for r in records),

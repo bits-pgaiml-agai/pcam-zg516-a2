@@ -39,7 +39,7 @@ flowchart LR
 
 | Requirement | Design decision and evidence |
 |---|---|
-| FR1 - at least 100 PDFs/PPTs | Seeded builder emits 110 unique PDFs; inventory records file-level metadata and counts. |
+| FR1 - at least 100 PDFs/PPTs | Seeded builder emits 110 unique files (PDF + PPTX mix); inventory records format, page, table, and image counts. |
 | FR2 - searchable text, tables, images | `pypdf` extracts body text; table rows become named key/value records; raster diagrams are OCRed with Tesseract. Modality is retained on each chunk. |
 | FR3 - P95 query latency under 90 seconds | E5 records P50/P95 over the golden questions. Mock timing is smoke-test timing only; use the Ollama run for model latency. |
 | FR4 - guardrail overhead under 6 seconds | E9 compares paired guarded and unguarded query runs and records input guardrail tests. |

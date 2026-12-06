@@ -10,9 +10,9 @@ Same group as Assignment-1 ([pcam-zg516-a1-banking77](https://github.com/bits-pg
 
 ## Shared contracts
 
-- **Part A corpus domain:** Synthetic WES operations handbook (public synthetic)
+- **Part A corpus domain:** Synthetic WES operations handbook (public synthetic; PDF + PPTX)
 - **Part A embedding / vector store:** TF-IDF + in-process cosine store
-- **Part A LLM backend:** `mock` default; optional `ollama` (`qwen2.5:1.5b-instruct`)
+- **Part A LLM backend:** `mock` default; submission metrics via `ollama` (`qwen2.5:1.5b-instruct`)
 - **Part B models:** ≥1 each from Qwen, DeepSeek, gpt-oss-20b (per member package)
 - **Seed:** 42
 

@@ -1,6 +1,6 @@
 {
   "method": "citation_to_retrieved_evidence lexical support proxy",
-  "agreement_with_golden_answer_correctness": 1,
+  "agreement_with_golden_answer_correctness": 0.5277777777777778,
   "n": 36,
   "supported_rate": 1,
   "limits": "This rule checks citation membership and token overlap only; it is not a semantic LLM judge."

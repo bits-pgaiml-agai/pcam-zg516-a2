@@ -1,9 +1,11 @@
 {
   "domain": "synthetic_wes_operations",
   "n_documents": 110,
-  "n_pages": 138,
+  "n_pdf": 91,
+  "n_pptx": 19,
+  "n_pages": 147,
   "n_tables": 74,
-  "n_images": 28,
+  "n_images": 24,
   "sensitivity": "public_synthetic",
   "documents": [
     {
@@ -15,8 +17,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-PUT-000_diagram.png",
+      "image_path": "data\\corpus_images\\WES-PUT-000_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -30,6 +33,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -43,6 +47,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -56,6 +61,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -67,8 +73,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-INV-004_diagram.png",
+      "image_path": "data\\corpus_images\\WES-INV-004_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -82,6 +89,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -95,6 +103,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -108,6 +117,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -119,8 +129,9 @@
       "pages": 2,
       "n_tables": 0,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-SAF-008_diagram.png",
+      "image_path": "data\\corpus_images\\WES-SAF-008_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -134,6 +145,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -147,6 +159,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -160,6 +173,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -171,21 +185,23 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-ASN-012_diagram.png",
+      "image_path": "data\\corpus_images\\WES-ASN-012_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-WAV-013",
-      "filename": "WES-WAV-013.pdf",
+      "filename": "WES-WAV-013.pptx",
       "document_type": "guide",
       "topic": "wave_planning",
       "title": "Wave Planning - GUIDE #013",
-      "pages": 1,
+      "pages": 2,
       "n_tables": 1,
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -199,6 +215,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -212,6 +229,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -223,8 +241,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-PAC-016_diagram.png",
+      "image_path": "data\\corpus_images\\WES-PAC-016_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -238,19 +257,21 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-SAF-018",
-      "filename": "WES-SAF-018.pdf",
+      "filename": "WES-SAF-018.pptx",
       "document_type": "sop",
       "topic": "safety",
       "title": "Floor Safety - SOP #018",
-      "pages": 1,
+      "pages": 2,
       "n_tables": 1,
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -264,6 +285,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -275,8 +297,9 @@
       "pages": 2,
       "n_tables": 0,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-PUT-020_diagram.png",
+      "image_path": "data\\corpus_images\\WES-PUT-020_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -290,6 +313,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -303,11 +327,12 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-WAV-023",
-      "filename": "WES-WAV-023.pdf",
+      "filename": "WES-WAV-023.pptx",
       "document_type": "checklist",
       "topic": "wave_planning",
       "title": "Wave Planning - CHECKLIST #023",
@@ -316,6 +341,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -327,8 +353,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-INV-024_diagram.png",
+      "image_path": "data\\corpus_images\\WES-INV-024_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -342,6 +369,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -355,6 +383,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -368,6 +397,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -379,8 +409,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-SAF-028_diagram.png",
+      "image_path": "data\\corpus_images\\WES-SAF-028_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -394,6 +425,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -407,6 +439,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -420,6 +453,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -431,21 +465,23 @@
       "pages": 2,
       "n_tables": 0,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-ASN-032_diagram.png",
+      "image_path": "data\\corpus_images\\WES-ASN-032_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-WAV-033",
-      "filename": "WES-WAV-033.pdf",
+      "filename": "WES-WAV-033.pptx",
       "document_type": "reference",
       "topic": "wave_planning",
       "title": "Wave Planning - REFERENCE #033",
-      "pages": 1,
+      "pages": 2,
       "n_tables": 1,
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -459,6 +495,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -472,6 +509,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -483,8 +521,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-PAC-036_diagram.png",
+      "image_path": "data\\corpus_images\\WES-PAC-036_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -498,11 +537,12 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-SAF-038",
-      "filename": "WES-SAF-038.pdf",
+      "filename": "WES-SAF-038.pptx",
       "document_type": "playbook",
       "topic": "safety",
       "title": "Floor Safety - PLAYBOOK #038",
@@ -511,6 +551,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -524,6 +565,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -535,8 +577,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-PUT-040_diagram.png",
+      "image_path": "data\\corpus_images\\WES-PUT-040_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -550,6 +593,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -563,19 +607,21 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-WAV-043",
-      "filename": "WES-WAV-043.pdf",
+      "filename": "WES-WAV-043.pptx",
       "document_type": "guide",
       "topic": "wave_planning",
       "title": "Wave Planning - GUIDE #043",
-      "pages": 1,
+      "pages": 2,
       "n_tables": 1,
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -587,8 +633,9 @@
       "pages": 2,
       "n_tables": 0,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-INV-044_diagram.png",
+      "image_path": "data\\corpus_images\\WES-INV-044_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -602,6 +649,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -615,6 +663,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -628,19 +677,21 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-SAF-048",
-      "filename": "WES-SAF-048.pdf",
+      "filename": "WES-SAF-048.pptx",
       "document_type": "sop",
       "topic": "safety",
       "title": "Floor Safety - SOP #048",
       "pages": 2,
       "n_tables": 1,
-      "n_images": 1,
-      "image_path": "data/corpus_images/WES-SAF-048_diagram.png",
+      "n_images": 0,
+      "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -654,6 +705,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -667,6 +719,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -680,6 +733,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -691,13 +745,14 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-ASN-052_diagram.png",
+      "image_path": "data\\corpus_images\\WES-ASN-052_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-WAV-053",
-      "filename": "WES-WAV-053.pdf",
+      "filename": "WES-WAV-053.pptx",
       "document_type": "checklist",
       "topic": "wave_planning",
       "title": "Wave Planning - CHECKLIST #053",
@@ -706,6 +761,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -719,6 +775,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -732,6 +789,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -743,8 +801,9 @@
       "pages": 2,
       "n_tables": 0,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-PAC-056_diagram.png",
+      "image_path": "data\\corpus_images\\WES-PAC-056_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -758,19 +817,21 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-SAF-058",
-      "filename": "WES-SAF-058.pdf",
+      "filename": "WES-SAF-058.pptx",
       "document_type": "diagram_sheet",
       "topic": "safety",
       "title": "Floor Safety - DIAGRAM_SHEET #058",
-      "pages": 1,
+      "pages": 2,
       "n_tables": 1,
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -784,6 +845,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -795,8 +857,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-PUT-060_diagram.png",
+      "image_path": "data\\corpus_images\\WES-PUT-060_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -810,6 +873,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -823,19 +887,21 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-WAV-063",
-      "filename": "WES-WAV-063.pdf",
+      "filename": "WES-WAV-063.pptx",
       "document_type": "reference",
       "topic": "wave_planning",
       "title": "Wave Planning - REFERENCE #063",
-      "pages": 1,
+      "pages": 2,
       "n_tables": 1,
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -847,8 +913,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-INV-064_diagram.png",
+      "image_path": "data\\corpus_images\\WES-INV-064_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -862,6 +929,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -875,6 +943,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -888,19 +957,21 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-SAF-068",
-      "filename": "WES-SAF-068.pdf",
+      "filename": "WES-SAF-068.pptx",
       "document_type": "playbook",
       "topic": "safety",
       "title": "Floor Safety - PLAYBOOK #068",
-      "pages": 2,
+      "pages": 1,
       "n_tables": 0,
-      "n_images": 1,
-      "image_path": "data/corpus_images/WES-SAF-068_diagram.png",
+      "n_images": 0,
+      "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -914,6 +985,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -927,6 +999,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -940,6 +1013,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -951,21 +1025,23 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-ASN-072_diagram.png",
+      "image_path": "data\\corpus_images\\WES-ASN-072_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-WAV-073",
-      "filename": "WES-WAV-073.pdf",
+      "filename": "WES-WAV-073.pptx",
       "document_type": "guide",
       "topic": "wave_planning",
       "title": "Wave Planning - GUIDE #073",
-      "pages": 1,
+      "pages": 2,
       "n_tables": 1,
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -979,6 +1055,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -992,6 +1069,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1003,8 +1081,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-PAC-076_diagram.png",
+      "image_path": "data\\corpus_images\\WES-PAC-076_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1018,19 +1097,21 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-SAF-078",
-      "filename": "WES-SAF-078.pdf",
+      "filename": "WES-SAF-078.pptx",
       "document_type": "sop",
       "topic": "safety",
       "title": "Floor Safety - SOP #078",
-      "pages": 1,
+      "pages": 2,
       "n_tables": 1,
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1044,6 +1125,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1055,8 +1137,9 @@
       "pages": 2,
       "n_tables": 0,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-PUT-080_diagram.png",
+      "image_path": "data\\corpus_images\\WES-PUT-080_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1070,6 +1153,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1083,11 +1167,12 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-WAV-083",
-      "filename": "WES-WAV-083.pdf",
+      "filename": "WES-WAV-083.pptx",
       "document_type": "checklist",
       "topic": "wave_planning",
       "title": "Wave Planning - CHECKLIST #083",
@@ -1096,6 +1181,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1107,8 +1193,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-INV-084_diagram.png",
+      "image_path": "data\\corpus_images\\WES-INV-084_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1122,6 +1209,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1135,6 +1223,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1148,19 +1237,21 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-SAF-088",
-      "filename": "WES-SAF-088.pdf",
+      "filename": "WES-SAF-088.pptx",
       "document_type": "diagram_sheet",
       "topic": "safety",
       "title": "Floor Safety - DIAGRAM_SHEET #088",
       "pages": 2,
       "n_tables": 1,
-      "n_images": 1,
-      "image_path": "data/corpus_images/WES-SAF-088_diagram.png",
+      "n_images": 0,
+      "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1174,6 +1265,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1187,6 +1279,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1200,6 +1293,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1211,21 +1305,23 @@
       "pages": 2,
       "n_tables": 0,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-ASN-092_diagram.png",
+      "image_path": "data\\corpus_images\\WES-ASN-092_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-WAV-093",
-      "filename": "WES-WAV-093.pdf",
+      "filename": "WES-WAV-093.pptx",
       "document_type": "reference",
       "topic": "wave_planning",
       "title": "Wave Planning - REFERENCE #093",
-      "pages": 1,
+      "pages": 2,
       "n_tables": 1,
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1239,6 +1335,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1252,6 +1349,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1263,8 +1361,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-PAC-096_diagram.png",
+      "image_path": "data\\corpus_images\\WES-PAC-096_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1278,11 +1377,12 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-SAF-098",
-      "filename": "WES-SAF-098.pdf",
+      "filename": "WES-SAF-098.pptx",
       "document_type": "playbook",
       "topic": "safety",
       "title": "Floor Safety - PLAYBOOK #098",
@@ -1291,6 +1391,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1304,6 +1405,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1315,8 +1417,9 @@
       "pages": 2,
       "n_tables": 1,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-PUT-100_diagram.png",
+      "image_path": "data\\corpus_images\\WES-PUT-100_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1330,6 +1433,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1343,19 +1447,21 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-WAV-103",
-      "filename": "WES-WAV-103.pdf",
+      "filename": "WES-WAV-103.pptx",
       "document_type": "guide",
       "topic": "wave_planning",
       "title": "Wave Planning - GUIDE #103",
-      "pages": 1,
+      "pages": 2,
       "n_tables": 1,
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1367,8 +1473,9 @@
       "pages": 2,
       "n_tables": 0,
       "n_images": 1,
-      "image_path": "data/corpus_images/WES-INV-104_diagram.png",
+      "image_path": "data\\corpus_images\\WES-INV-104_diagram.png",
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1382,6 +1489,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1395,6 +1503,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1408,19 +1517,21 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     },
     {
       "doc_id": "WES-SAF-108",
-      "filename": "WES-SAF-108.pdf",
+      "filename": "WES-SAF-108.pptx",
       "document_type": "sop",
       "topic": "safety",
       "title": "Floor Safety - SOP #108",
       "pages": 2,
       "n_tables": 1,
-      "n_images": 1,
-      "image_path": "data/corpus_images/WES-SAF-108_diagram.png",
+      "n_images": 0,
+      "image_path": null,
       "has_text": true,
+      "format": "pptx",
       "sensitivity": "public_synthetic"
     },
     {
@@ -1434,6 +1545,7 @@
       "n_images": 0,
       "image_path": null,
       "has_text": true,
+      "format": "pdf",
       "sensitivity": "public_synthetic"
     }
   ]

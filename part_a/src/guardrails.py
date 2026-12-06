@@ -73,7 +73,11 @@ def check_output(
         return GuardResult(False, "ungrounded", time.perf_counter() - t0)
     cited = {
         f"{filename} p.{page}"
-        for filename, page in re.findall(r"([A-Za-z0-9_-]+\.pdf)\s+p\.(\d+)", answer, flags=re.IGNORECASE)
+        for filename, page in re.findall(
+            r"([A-Za-z0-9_-]+\.(?:pdf|pptx))\s*[,:]?\s*p(?:age)?\.?\s*(\d+)",
+            answer,
+            flags=re.IGNORECASE,
+        )
     }
     if not cited:
         return GuardResult(False, "citation_missing_from_answer", time.perf_counter() - t0)

@@ -1,0 +1,1082 @@
+[
+  {
+    "variant": "zero_shot",
+    "id": "T01",
+    "answer": "The P95 put dwell SLA is 90 seconds per induction cycle. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.8695652173913044
+  },
+  {
+    "variant": "zero_shot",
+    "id": "T02",
+    "answer": "According to the evidence, a put confirmation must be scanned before the next SKU is released to the wall. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.8333333333333333
+  },
+  {
+    "variant": "zero_shot",
+    "id": "T03",
+    "answer": "Green indicates the target cubby, and red indicates a blocked lane. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.5599999999999999
+  },
+  {
+    "variant": "zero_shot",
+    "id": "T04",
+    "answer": "At a congestion score exceeding 0.7, the shortest-path heuristic is disabled. Source: WES-PIC-001.pdf p.1.",
+    "token_f1": 0.4545454545454546
+  },
+  {
+    "variant": "zero_shot",
+    "id": "T05",
+    "answer": "Pickers must scan location, SKU, then quantity for each pick line. Source: WES-PIC-001.pdf p.1.",
+    "token_f1": 0.8799999999999999
+  },
+  {
+    "variant": "zero_shot",
+    "id": "T06",
+    "answer": "Blind receiving is blocked when ASN lines exceed 200 without a dock appointment. Source: WES-ASN-002.pdf p.1.",
+    "token_f1": 0.888888888888889
+  },
+  {
+    "variant": "zero_shot",
+    "id": "T07",
+    "answer": "Damaged cartons must be booked to exception code RCV-DMG within 15 minutes. Source: WES-ASN-002.pdf p.1.",
+    "token_f1": 0.923076923076923
+  },
+  {
+    "variant": "zero_shot",
+    "id": "T08",
+    "answer": "The maximum number of concurrent active waves per building is 8. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.761904761904762
+  },
+  {
+    "variant": "zero_shot",
+    "id": "T09",
+    "answer": "The reservation success rate required for wave release is >= 98%. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.6363636363636365
+  },
+  {
+    "variant": "zero_shot",
+    "id": "T10",
+    "answer": "Variance above 2% triggers recount before adjustment posting. Source: WES-INV-004.pdf p.1.",
+    "token_f1": 0.888888888888889
+  },
+  {
+    "variant": "zero_shot",
+    "id": "T11",
+    "answer": "A stuck-in-cubby incident open a put-wall recovery task within 5 minutes. Source: WES-EXC-005.pdf p.1.",
+    "token_f1": 0.7826086956521738
+  },
+  {
+    "variant": "zero_shot",
+    "id": "T12",
+    "answer": "The pack-station weight-check tolerance is +/- 3% of the expected ship weight. Source: WES-PAC-006.pdf p.1.",
+    "token_f1": 0.6923076923076923
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B01",
+    "answer": "The SLA_sec for lane L1 is 90. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.625
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B02",
+    "answer": "Lane L2 has 10 cubbies. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.8333333333333333
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B03",
+    "answer": "In WES-WAV-003, wave W-4 is assigned a priority of HIGH. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.47058823529411764
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B04",
+    "answer": "In WES-WAV-003, the reservation percentage for wave W-4 is 99.1%. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.4444444444444444
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B05",
+    "answer": "In WES-INV-004, SKU-0004 is listed as ABC=A. Source: WES-INV-004.pdf p.1.",
+    "token_f1": 0.4
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B06",
+    "answer": "In WES-INV-004, the on-hand quantity for SKU-0004 is 54. Source: WES-INV-004.pdf p.1.",
+    "token_f1": 0.625
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B07",
+    "answer": "The actual P95 latency sec shown in WES-PAC-006 is 46. Source: WES-PAC-006.pdf p.1.",
+    "token_f1": 0.5263157894736842
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B08",
+    "answer": "The actual Accuracy_% shown in WES-PAC-006 is 99.1. Source: WES-PAC-006.pdf p.1.",
+    "token_f1": 0.4705882352941177
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B09",
+    "answer": "The target for P95_latency_sec in WES-SHI-007 is 90. Source: WES-SHI-007.pdf p.1.",
+    "token_f1": 0.5263157894736842
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B10",
+    "answer": "In WES-SHI-007, the actual Exceptions_per_hour shown is 2. Source: WES-SHI-007.pdf p.1.",
+    "token_f1": 0.6666666666666666
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B11",
+    "answer": "The actual Accuracy_% shown in WES-SYS-009 is 99.4. Source: WES-SYS-009.pdf p.1.",
+    "token_f1": 0.4705882352941177
+  },
+  {
+    "variant": "zero_shot",
+    "id": "B12",
+    "answer": "In WES-SYS-009, the actual Exceptions_per_hour is 4. Source: WES-SYS-009.pdf p.1.",
+    "token_f1": 0.7058823529411764
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I01",
+    "answer": "According to the evidence, step 1 must complete before downstream release. Source: WES-PUT-000.pdf p.2.",
+    "token_f1": 0.6363636363636364
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I02",
+    "answer": "According to the WES-INV-004.pdf, step 2 must complete before downstream release. Source: WES-INV-004.pdf p.2.",
+    "token_f1": 0.6363636363636364
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I03",
+    "answer": "In the WES-SAF-008.pdf diagram, step 3 must complete before downstream release. Source: WES-SAF-008.pdf p.2.",
+    "token_f1": 0.7272727272727274
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I04",
+    "answer": "According to the WES-ASN-012.pdf diagram, step 4 must complete before downstream release. Source: WES-ASN-012.pdf p.2.",
+    "token_f1": 0.6956521739130435
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I05",
+    "answer": "In the WES-PAC-016.pdf diagram, step 1 must complete before downstream release. Source: WES-PAC-016.pdf p.2.",
+    "token_f1": 0.7272727272727274
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I06",
+    "answer": "According to the evidence, step 2 must complete before downstream release in the WES-PUT-020.pdf diagram. Source: WES-PUT-020.pdf p.2.",
+    "token_f1": 0.46153846153846156
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I07",
+    "answer": "According to the WES-INV-024.pdf, step 3 must complete before downstream release. Source: WES-INV-024.pdf p.2.",
+    "token_f1": 0.6363636363636364
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I08",
+    "answer": "Step 4 must complete before downstream release. Source: WES-SAF-028.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I09",
+    "answer": "According to the evidence, in the WES-ASN-032.pdf diagram, step 1 must complete before downstream release. Source: WES-ASN-032.pdf p.2.",
+    "token_f1": 0.6153846153846153
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I10",
+    "answer": "According to the evidence, step 2 must complete before downstream release in the WES-PAC-036.pdf diagram. Source: WES-PAC-036.pdf p.2.",
+    "token_f1": 0.46153846153846156
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I11",
+    "answer": "According to the evidence, step 3 must complete before downstream release. Source: WES-PUT-040.pdf p.2.",
+    "token_f1": 0.6363636363636364
+  },
+  {
+    "variant": "zero_shot",
+    "id": "I12",
+    "answer": "Step 4 must complete before downstream release. Source: WES-INV-044.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "f_string",
+    "id": "T01",
+    "answer": "The P95 put dwell SLA is 90 seconds per induction cycle. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.8695652173913044
+  },
+  {
+    "variant": "f_string",
+    "id": "T02",
+    "answer": "A put confirmation must be scanned before the next SKU is released to the wall. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.9375
+  },
+  {
+    "variant": "f_string",
+    "id": "T03",
+    "answer": "Green indicates the target cubby, and red indicates a blocked lane. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.5599999999999999
+  },
+  {
+    "variant": "f_string",
+    "id": "T04",
+    "answer": "At a congestion score exceeding 0.7, the shortest-path heuristic is disabled. Source: WES-PIC-001.pdf p.1.",
+    "token_f1": 0.4545454545454546
+  },
+  {
+    "variant": "f_string",
+    "id": "T05",
+    "answer": "Pickers must scan location then SKU then quantity for each pick line. Source: WES-PIC-001.pdf p.1.",
+    "token_f1": 0.923076923076923
+  },
+  {
+    "variant": "f_string",
+    "id": "T06",
+    "answer": "Blind receiving is blocked when ASN lines exceed 200 without a dock appointment. Source: WES-ASN-002.pdf p.1.",
+    "token_f1": 0.888888888888889
+  },
+  {
+    "variant": "f_string",
+    "id": "T07",
+    "answer": "Exception code RCV-DMG must be booked within 15 minutes for damaged cartons. Source: WES-ASN-002.pdf p.1.",
+    "token_f1": 0.6923076923076924
+  },
+  {
+    "variant": "f_string",
+    "id": "T08",
+    "answer": "The maximum number of concurrent active waves per building is 8. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.761904761904762
+  },
+  {
+    "variant": "f_string",
+    "id": "T09",
+    "answer": "The reservation success rate required for wave release is >= 98%. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.6363636363636365
+  },
+  {
+    "variant": "f_string",
+    "id": "T10",
+    "answer": "Variance above 2% triggers recount before adjustment posting. Source: WES-INV-004.pdf p.1.",
+    "token_f1": 0.888888888888889
+  },
+  {
+    "variant": "f_string",
+    "id": "T11",
+    "answer": "A stuck-in-cubby incident must open a put-wall recovery task within 5 minutes. Source: WES-EXC-005.pdf p.1.",
+    "token_f1": 0.75
+  },
+  {
+    "variant": "f_string",
+    "id": "T12",
+    "answer": "The pack-station weight-check tolerance is +/- 3% of the expected ship weight. Source: WES-PAC-006.pdf p.1.",
+    "token_f1": 0.6923076923076923
+  },
+  {
+    "variant": "f_string",
+    "id": "B01",
+    "answer": "SLA_sec for lane L1 is 90. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.6666666666666667
+  },
+  {
+    "variant": "f_string",
+    "id": "B02",
+    "answer": "Lane L2 has 10 cubbies. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.8333333333333333
+  },
+  {
+    "variant": "f_string",
+    "id": "B03",
+    "answer": "Wave W-4 has a priority score of HIGH. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.6666666666666666
+  },
+  {
+    "variant": "f_string",
+    "id": "B04",
+    "answer": "Insufficient grounded evidence (output guardrail: answer_not_supported_by_cited_evidence).",
+    "token_f1": 0.0
+  },
+  {
+    "variant": "f_string",
+    "id": "B05",
+    "answer": "SKU-0004 is listed as class A. Source: WES-INV-004.pdf p.1.",
+    "token_f1": 0.4615384615384615
+  },
+  {
+    "variant": "f_string",
+    "id": "B06",
+    "answer": "In WES-INV-004, the on-hand quantity for SKU-0004 is 54. Source: WES-INV-004.pdf p.1.",
+    "token_f1": 0.625
+  },
+  {
+    "variant": "f_string",
+    "id": "B07",
+    "answer": "The actual P95 latency sec shown in WES-PAC-006 is 46. Source: WES-PAC-006.pdf p.1.",
+    "token_f1": 0.5263157894736842
+  },
+  {
+    "variant": "f_string",
+    "id": "B08",
+    "answer": "Insufficient grounded evidence (output guardrail: answer_not_supported_by_cited_evidence).",
+    "token_f1": 0.0
+  },
+  {
+    "variant": "f_string",
+    "id": "B09",
+    "answer": "The target for P95_latency_sec is 90. Source: WES-SHI-007.pdf p.1.",
+    "token_f1": 0.588235294117647
+  },
+  {
+    "variant": "f_string",
+    "id": "B10",
+    "answer": "Insufficient grounded evidence (output guardrail: answer_not_supported_by_cited_evidence).",
+    "token_f1": 0.0
+  },
+  {
+    "variant": "f_string",
+    "id": "B11",
+    "answer": "In WES-SYS-009, the actual Accuracy_% shown is 99.4. Source: WES-SYS-009.pdf p.1.",
+    "token_f1": 0.4705882352941177
+  },
+  {
+    "variant": "f_string",
+    "id": "B12",
+    "answer": "In WES-SYS-009, the actual Exceptions_per_hour is 4. Source: WES-SYS-009.pdf p.1.",
+    "token_f1": 0.7058823529411764
+  },
+  {
+    "variant": "f_string",
+    "id": "I01",
+    "answer": "Step 1 must complete before downstream release. Source: WES-PUT-000.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "f_string",
+    "id": "I02",
+    "answer": "Step 2 must complete before downstream release. Source: WES-INV-004.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "f_string",
+    "id": "I03",
+    "answer": "Step 3 must complete before downstream release. Source: WES-SAF-008.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "f_string",
+    "id": "I04",
+    "answer": "Step 4 must complete before downstream release. Source: WES-ASN-012.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "f_string",
+    "id": "I05",
+    "answer": "Step 1 must complete before downstream release. Source: WES-PAC-016.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "f_string",
+    "id": "I06",
+    "answer": "Step 2 must complete before downstream release. Source: WES-PUT-020.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "f_string",
+    "id": "I07",
+    "answer": "In the WES-INV-024.pdf diagram, step 3 must complete before downstream release. Source: WES-INV-024.pdf p.2.",
+    "token_f1": 0.7272727272727274
+  },
+  {
+    "variant": "f_string",
+    "id": "I08",
+    "answer": "Step 4 must complete before downstream release. Source: WES-SAF-028.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "f_string",
+    "id": "I09",
+    "answer": "Step 1 must complete before downstream release. Source: WES-ASN-032.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "f_string",
+    "id": "I10",
+    "answer": "Step 2 must complete before downstream release. Source: WES-PAC-036.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "f_string",
+    "id": "I11",
+    "answer": "Step 3 must complete before downstream release. Source: WES-PUT-040.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "f_string",
+    "id": "I12",
+    "answer": "In the WES-INV-044.pdf diagram, step 4 must complete before downstream release. Source: WES-INV-044.pdf p.2.",
+    "token_f1": 0.7272727272727274
+  },
+  {
+    "variant": "three_shot",
+    "id": "T01",
+    "answer": "P95 put dwell SLA is 90 seconds per induction cycle. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.9090909090909091
+  },
+  {
+    "variant": "three_shot",
+    "id": "T02",
+    "answer": "A put confirmation must be scanned before the next SKU is released to the wall. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.9375
+  },
+  {
+    "variant": "three_shot",
+    "id": "T03",
+    "answer": "Green indicates the target cubby, and red indicates a blocked lane. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.5599999999999999
+  },
+  {
+    "variant": "three_shot",
+    "id": "T04",
+    "answer": "At a congestion score exceeding 0.7, the shortest-path heuristic is disabled. Source: WES-PIC-001.pdf p.1.",
+    "token_f1": 0.4545454545454546
+  },
+  {
+    "variant": "three_shot",
+    "id": "T05",
+    "answer": "Pickers must scan location, SKU, and quantity for each pick line. Source: WES-PIC-001.pdf p.1.",
+    "token_f1": 0.8
+  },
+  {
+    "variant": "three_shot",
+    "id": "T06",
+    "answer": "Blind receiving is blocked when ASN lines exceed 200 without a dock appointment. Source: WES-ASN-002.pdf p.1.",
+    "token_f1": 0.888888888888889
+  },
+  {
+    "variant": "three_shot",
+    "id": "T07",
+    "answer": "Damaged cartons must be booked to exception code RCV-DMG within 15 minutes. Source: WES-ASN-002.pdf p.1.",
+    "token_f1": 0.923076923076923
+  },
+  {
+    "variant": "three_shot",
+    "id": "T08",
+    "answer": "The maximum number of concurrent active waves per building is 8. [WES-WAV-003.pdf p.1 | text/wave_planning]",
+    "token_f1": 0.7272727272727273
+  },
+  {
+    "variant": "three_shot",
+    "id": "T09",
+    "answer": "Wave release is gated on inventory reservation success rate >= 98%. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.9090909090909091
+  },
+  {
+    "variant": "three_shot",
+    "id": "T10",
+    "answer": "Inventory variance above 2% triggers a recount before adjustment posting. Source: WES-INV-004.pdf p.1.",
+    "token_f1": 0.8
+  },
+  {
+    "variant": "three_shot",
+    "id": "T11",
+    "answer": "Open a put-wall recovery task within 5 minutes. Source: WES-EXC-005.pdf p.1.",
+    "token_f1": 0.8000000000000002
+  },
+  {
+    "variant": "three_shot",
+    "id": "T12",
+    "answer": "Pack-station weight check tolerance is +/- 3% of expected ship weight. Source: WES-PAC-006.pdf p.1.",
+    "token_f1": 0.88
+  },
+  {
+    "variant": "three_shot",
+    "id": "B01",
+    "answer": "Insufficient grounded evidence (output guardrail: answer_not_supported_by_cited_evidence).",
+    "token_f1": 0.0
+  },
+  {
+    "variant": "three_shot",
+    "id": "B02",
+    "answer": "Lane L2 has 10 cubbies. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.8333333333333333
+  },
+  {
+    "variant": "three_shot",
+    "id": "B03",
+    "answer": "Wave W-4 is assigned a priority score of HIGH. [WES-WAV-003.pdf p.1 | text/wave_planning]",
+    "token_f1": 0.47058823529411764
+  },
+  {
+    "variant": "three_shot",
+    "id": "B04",
+    "answer": "The reservation percentage for wave W-4 in WES-WAV-003 is 99.1%. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.4444444444444444
+  },
+  {
+    "variant": "three_shot",
+    "id": "B05",
+    "answer": "SKU-0004 is listed as class A. Source: WES-INV-004.pdf p.1.",
+    "token_f1": 0.4615384615384615
+  },
+  {
+    "variant": "three_shot",
+    "id": "B06",
+    "answer": "SKU-0004 has an on-hand quantity of 54. [WES-INV-004.pdf p.1 | table/inventory]",
+    "token_f1": 0.5714285714285714
+  },
+  {
+    "variant": "three_shot",
+    "id": "B07",
+    "answer": "The actual P95 latency sec shown in WES-PAC-006 is 46 seconds. Source: WES-PAC-006.pdf p.1.",
+    "token_f1": 0.7000000000000001
+  },
+  {
+    "variant": "three_shot",
+    "id": "B08",
+    "answer": "Actual Accuracy_% is 99.1. [WES-PAC-006.pdf p.1 | table/packing] score=2.453",
+    "token_f1": 0.5333333333333333
+  },
+  {
+    "variant": "three_shot",
+    "id": "B09",
+    "answer": "The target for P95 latency sec in WES-SHI-007 is 90 seconds. Source: WES-SHI-007.pdf p.1.",
+    "token_f1": 0.7000000000000001
+  },
+  {
+    "variant": "three_shot",
+    "id": "B10",
+    "answer": "Actual: 2 Exceptions_per_hour [WES-SHI-007.pdf p.1 | table/shipping] score=2.440",
+    "token_f1": 0.5333333333333333
+  },
+  {
+    "variant": "three_shot",
+    "id": "B11",
+    "answer": "Actual Accuracy_% is 99.4. [WES-SYS-009.pdf p.1 | table/system_overview]",
+    "token_f1": 0.5714285714285715
+  },
+  {
+    "variant": "three_shot",
+    "id": "B12",
+    "answer": "Actual Exceptions_per_hour is 4. [WES-SYS-009.pdf p.1 | table/system_overview]",
+    "token_f1": 0.8
+  },
+  {
+    "variant": "three_shot",
+    "id": "I01",
+    "answer": "The step that must complete before downstream release is the confirmation of a put wall. [WES-PUT-000.pdf p.1]",
+    "token_f1": 0.4166666666666667
+  },
+  {
+    "variant": "three_shot",
+    "id": "I02",
+    "answer": "The step that must complete before downstream release is step 2. [WES-INV-004.pdf p.2 | image/inventory]",
+    "token_f1": 0.4545454545454546
+  },
+  {
+    "variant": "three_shot",
+    "id": "I03",
+    "answer": "The step that must complete before downstream release is step 3. [WES-SAF-008.pdf p.2 | image/safety]",
+    "token_f1": 0.4545454545454546
+  },
+  {
+    "variant": "three_shot",
+    "id": "I04",
+    "answer": "The step that must complete before downstream release is step 4. [WES-ASN-012.pdf p.2]",
+    "token_f1": 0.5
+  },
+  {
+    "variant": "three_shot",
+    "id": "I05",
+    "answer": "Insufficient grounded evidence (output guardrail: answer_not_supported_by_cited_evidence).",
+    "token_f1": 0.0
+  },
+  {
+    "variant": "three_shot",
+    "id": "I06",
+    "answer": "Step 2 must complete before downstream release. Source: WES-PUT-020.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "three_shot",
+    "id": "I07",
+    "answer": "Step 3 must complete before downstream release. Source: WES-INV-024.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "three_shot",
+    "id": "I08",
+    "answer": "Step 4 must complete before downstream release. Source: WES-SAF-028.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "three_shot",
+    "id": "I09",
+    "answer": "Step 1 must complete before downstream release. Source: WES-ASN-032.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "three_shot",
+    "id": "I10",
+    "answer": "The step that must complete before downstream release is step 2. [WES-PAC-036.pdf p.2 | image/packing] score=2.859",
+    "token_f1": 0.4166666666666667
+  },
+  {
+    "variant": "three_shot",
+    "id": "I11",
+    "answer": "Step 3 must complete before downstream release. Source: WES-PUT-040.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "three_shot",
+    "id": "I12",
+    "answer": "The step that must complete before downstream release is step 4. [WES-INV-044.pdf p.2 | image/inventory]",
+    "token_f1": 0.4545454545454546
+  },
+  {
+    "variant": "jinja2",
+    "id": "T01",
+    "answer": "The P95 put dwell SLA is 90 seconds per induction cycle, as indicated by the evidence from WES-PUT-000.pdf p.1.",
+    "token_f1": 0.6428571428571429
+  },
+  {
+    "variant": "jinja2",
+    "id": "T02",
+    "answer": "Insufficient grounded evidence (output guardrail: answer_not_supported_by_cited_evidence).",
+    "token_f1": 0.0
+  },
+  {
+    "variant": "jinja2",
+    "id": "T03",
+    "answer": "Source: WES-PUT-000.pdf p.1 | text/put_wall\nGreen indicates the target cubby, and red indicates a blocked lane.",
+    "token_f1": 0.5925925925925926
+  },
+  {
+    "variant": "jinja2",
+    "id": "T04",
+    "answer": "Insufficient grounded evidence (output guardrail: answer_not_supported_by_cited_evidence).",
+    "token_f1": 0.0
+  },
+  {
+    "variant": "jinja2",
+    "id": "T05",
+    "answer": "Source: WES-PIC-001.pdf p.1, p.1 | text/pick_path, score=0.588. Pickers must scan location then SKU then quantity for each pick line.",
+    "token_f1": 0.7741935483870968
+  },
+  {
+    "variant": "jinja2",
+    "id": "T06",
+    "answer": "Blind receiving is blocked when ASN lines exceed 200 without dock appointment, as per the evidence from WES-ASN-002.pdf p.1.",
+    "token_f1": 0.7333333333333334
+  },
+  {
+    "variant": "jinja2",
+    "id": "T07",
+    "answer": "Source: WES-ASN-002.pdf p.1 | text/asn_receiving\nDamaged cartons must be booked to exception code RCV-DMG within 15 minutes.",
+    "token_f1": 0.8571428571428571
+  },
+  {
+    "variant": "jinja2",
+    "id": "T08",
+    "answer": "Insufficient grounded evidence (output guardrail: answer_not_supported_by_cited_evidence).",
+    "token_f1": 0.0
+  },
+  {
+    "variant": "jinja2",
+    "id": "T09",
+    "answer": "Source: WES-WAV-003.pdf p.1; Wave release is gated on inventory reservation success rate >= 98%.",
+    "token_f1": 0.9523809523809523
+  },
+  {
+    "variant": "jinja2",
+    "id": "T10",
+    "answer": "Insufficient grounded evidence (output guardrail: answer_not_supported_by_cited_evidence).",
+    "token_f1": 0.0
+  },
+  {
+    "variant": "jinja2",
+    "id": "T11",
+    "answer": "Source: WES-EXC-005.pdf p.1 | text/exceptions\n\nStuck-in-cubby incidents open a put-wall recovery task within 5 minutes.",
+    "token_f1": 0.8695652173913044
+  },
+  {
+    "variant": "jinja2",
+    "id": "T12",
+    "answer": "Insufficient grounded evidence (output guardrail: answer_not_supported_by_cited_evidence).",
+    "token_f1": 0.0
+  },
+  {
+    "variant": "jinja2",
+    "id": "B01",
+    "answer": "Source: WES-PUT-000.pdf p.1 | table/put_wall, SLA_sec=90",
+    "token_f1": 0.30769230769230765
+  },
+  {
+    "variant": "jinja2",
+    "id": "B02",
+    "answer": "Source: WES-PUT-000.pdf p.1 | table/put_wall, Lane=L2; Cubbies=10.",
+    "token_f1": 0.3076923076923077
+  },
+  {
+    "variant": "jinja2",
+    "id": "B03",
+    "answer": "Source: WES-WAV-003.pdf p.1 | table/wave_planning | score=2.458\nWave W-4 has a priority score of HIGH.",
+    "token_f1": 0.5263157894736842
+  },
+  {
+    "variant": "jinja2",
+    "id": "B04",
+    "answer": "Source: WES-WAV-003.pdf p.1; Wave=W-4; Reservation_%=99.1",
+    "token_f1": 0.6666666666666666
+  },
+  {
+    "variant": "jinja2",
+    "id": "B05",
+    "answer": "Source: WES-INV-004.pdf p.1 | table/inventory; SKU-0004 is listed as ABC=A.",
+    "token_f1": 0.42857142857142855
+  },
+  {
+    "variant": "jinja2",
+    "id": "B06",
+    "answer": "Source: WES-INV-004.pdf p.1 | table/inventory; SKU-0004: OnHand=54.",
+    "token_f1": 0.3636363636363636
+  },
+  {
+    "variant": "jinja2",
+    "id": "B07",
+    "answer": "Source: WES-PAC-006.pdf p.1; P95_latency_sec = 46.",
+    "token_f1": 0.5
+  },
+  {
+    "variant": "jinja2",
+    "id": "B08",
+    "answer": "Source: WES-PAC-006.pdf p.1 | table/packing | score=2.453\nMetric=Accuracy_%; Target=99.5; Actual=99.1",
+    "token_f1": 0.4444444444444444
+  },
+  {
+    "variant": "jinja2",
+    "id": "B09",
+    "answer": "Source: WES-SHI-007.pdf p.1 | table/shipping, score=2.400\nThe target for P95_latency_sec is 90.",
+    "token_f1": 0.5
+  },
+  {
+    "variant": "jinja2",
+    "id": "B10",
+    "answer": "In WES-SHI-007, the actual Exceptions_per_hour is 2. Source: WES-SHI-007.pdf p.1.",
+    "token_f1": 0.7058823529411764
+  },
+  {
+    "variant": "jinja2",
+    "id": "B11",
+    "answer": "Source: WES-SYS-009.pdf p.1 | table/system_overview, Actual=99.4",
+    "token_f1": 0.3333333333333333
+  },
+  {
+    "variant": "jinja2",
+    "id": "B12",
+    "answer": "Source: WES-SYS-009.pdf p.1 | table/system_overview; Actual=4",
+    "token_f1": 0.16666666666666666
+  },
+  {
+    "variant": "jinja2",
+    "id": "I01",
+    "answer": "Source: WES-PUT-000.pdf p.2 | image/put_wall\nStep 1 must complete before downstream release.",
+    "token_f1": 0.7000000000000001
+  },
+  {
+    "variant": "jinja2",
+    "id": "I02",
+    "answer": "Source: WES-INV-004.pdf p.2 | image/inventory\nStep 2 must complete before downstream release.",
+    "token_f1": 0.7368421052631577
+  },
+  {
+    "variant": "jinja2",
+    "id": "I03",
+    "answer": "Source: WES-SAF-008.pdf p.2 | image/safety\nStep 3 must complete before downstream release.",
+    "token_f1": 0.7368421052631577
+  },
+  {
+    "variant": "jinja2",
+    "id": "I04",
+    "answer": "Source: WES-ASN-012.pdf p.2 | image/asn_receiving\nStep 4 must complete before downstream release.",
+    "token_f1": 0.7000000000000001
+  },
+  {
+    "variant": "jinja2",
+    "id": "I05",
+    "answer": "Source: WES-PAC-016.pdf p.2 | image/packing | score=2.859\nThe step must complete before downstream release is step 1, as indicated by the callout on the diagram.",
+    "token_f1": 0.43750000000000006
+  },
+  {
+    "variant": "jinja2",
+    "id": "I06",
+    "answer": "Source: WES-PUT-020.pdf p.2 | image/put_wall | Step 2 must complete before downstream release.",
+    "token_f1": 0.7000000000000001
+  },
+  {
+    "variant": "jinja2",
+    "id": "I07",
+    "answer": "Source: WES-INV-024.pdf p.2 | image/inventory\nStep 3 must complete before downstream release.",
+    "token_f1": 0.7368421052631577
+  },
+  {
+    "variant": "jinja2",
+    "id": "I08",
+    "answer": "Source: WES-SAF-028.pdf p.2 | image/safety\nThe step 4 must complete before downstream release.",
+    "token_f1": 0.7000000000000001
+  },
+  {
+    "variant": "jinja2",
+    "id": "I09",
+    "answer": "Source: WES-ASN-032.pdf p.2 | image/asn_receiving\nStep 1 must complete before downstream release.",
+    "token_f1": 0.7000000000000001
+  },
+  {
+    "variant": "jinja2",
+    "id": "I10",
+    "answer": "Source: WES-PAC-036.pdf p.2 | image/packing, score=2.859\nStep 2 must complete before downstream release.",
+    "token_f1": 0.6666666666666666
+  },
+  {
+    "variant": "jinja2",
+    "id": "I11",
+    "answer": "Source: WES-PUT-040.pdf p.2 | image/put_wall | The step 3 must complete before downstream release.",
+    "token_f1": 0.6666666666666666
+  },
+  {
+    "variant": "jinja2",
+    "id": "I12",
+    "answer": "Source: WES-INV-044.pdf p.2 | image/inventory | score=2.861\n=>! WES decision || Operator action |\u00e2\u20ac\u201dConfirm / Exceptio Diagram callout: step 4 must complete before downstream release. Topic: inventory",
+    "token_f1": 0.5806451612903226
+  },
+  {
+    "variant": "react",
+    "id": "T01",
+    "answer": "The P95 put dwell SLA per induction cycle is 90 seconds. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.6956521739130435
+  },
+  {
+    "variant": "react",
+    "id": "T02",
+    "answer": "Source: WES-PUT-000.pdf p.1 | text/put_wall\nA put confirmation must be scanned before the next SKU is released to the wall.",
+    "token_f1": 0.8823529411764706
+  },
+  {
+    "variant": "react",
+    "id": "T03",
+    "answer": "Green indicates the target cubby, and red indicates a blocked lane. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.5599999999999999
+  },
+  {
+    "variant": "react",
+    "id": "T04",
+    "answer": "The shortest-path heuristic is disabled when the congestion score exceeds 0.7. Source: WES-PIC-001.pdf p.1.",
+    "token_f1": 0.8181818181818181
+  },
+  {
+    "variant": "react",
+    "id": "T05",
+    "answer": "Pickers must scan location, SKU, and quantity for each pick line. Source: WES-PIC-001.pdf p.1.",
+    "token_f1": 0.8
+  },
+  {
+    "variant": "react",
+    "id": "T06",
+    "answer": "Blind receiving is blocked when ASN lines exceed 200 without a dock appointment. Source: WES-ASN-002.pdf p.1.",
+    "token_f1": 0.888888888888889
+  },
+  {
+    "variant": "react",
+    "id": "T07",
+    "answer": "Exception code: RCV-DMG  \nTime limit: 15 minutes Source: WES-ASN-002.pdf p.1.",
+    "token_f1": 0.380952380952381
+  },
+  {
+    "variant": "react",
+    "id": "T08",
+    "answer": "The maximum number of concurrent active waves per building is 8. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.761904761904762
+  },
+  {
+    "variant": "react",
+    "id": "T09",
+    "answer": "A reservation success rate of 98% or higher is required for wave release. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.4
+  },
+  {
+    "variant": "react",
+    "id": "T10",
+    "answer": "Variance above 2% triggers a recount before adjustment posting. Source: WES-INV-004.pdf p.1.",
+    "token_f1": 0.8421052631578948
+  },
+  {
+    "variant": "react",
+    "id": "T11",
+    "answer": "A stuck-in-cubby incident must open a put-wall recovery task within 5 minutes. Source: WES-EXC-005.pdf p.1.",
+    "token_f1": 0.75
+  },
+  {
+    "variant": "react",
+    "id": "T12",
+    "answer": "The pack-station weight-check tolerance is +/- 3% of the expected ship weight. Source: WES-PAC-006.pdf p.1.",
+    "token_f1": 0.6923076923076923
+  },
+  {
+    "variant": "react",
+    "id": "B01",
+    "answer": "SLA_sec for lane L1 is 90. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.6666666666666667
+  },
+  {
+    "variant": "react",
+    "id": "B02",
+    "answer": "Lane L2 has 10 cubbies. Source: WES-PUT-000.pdf p.1.",
+    "token_f1": 0.8333333333333333
+  },
+  {
+    "variant": "react",
+    "id": "B03",
+    "answer": "Wave W-4 has a priority score of HIGH. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.6666666666666666
+  },
+  {
+    "variant": "react",
+    "id": "B04",
+    "answer": "The reservation percentage for wave W-4 is 99.1%. Source: WES-WAV-003.pdf p.1.",
+    "token_f1": 0.5
+  },
+  {
+    "variant": "react",
+    "id": "B05",
+    "answer": "ABC class A is listed for SKU-0004. Source: WES-INV-004.pdf p.1.",
+    "token_f1": 0.2857142857142857
+  },
+  {
+    "variant": "react",
+    "id": "B06",
+    "answer": "The on-hand quantity for SKU-0004 is 54. Source: WES-INV-004.pdf p.1.",
+    "token_f1": 0.7142857142857143
+  },
+  {
+    "variant": "react",
+    "id": "B07",
+    "answer": "The actual P95 latency sec shown in WES-PAC-006 is 46. Source: WES-PAC-006.pdf p.1.",
+    "token_f1": 0.5263157894736842
+  },
+  {
+    "variant": "react",
+    "id": "B08",
+    "answer": "Actual Accuracy_%: 99.1% Source: WES-PAC-006.pdf p.1.",
+    "token_f1": 0.5
+  },
+  {
+    "variant": "react",
+    "id": "B09",
+    "answer": "The target for P95_latency_sec in WES-SHI-007 is 90. Source: WES-SHI-007.pdf p.1.",
+    "token_f1": 0.5263157894736842
+  },
+  {
+    "variant": "react",
+    "id": "B10",
+    "answer": "In WES-SHI-007, the actual Exceptions_per_hour is 2. Source: WES-SHI-007.pdf p.1.",
+    "token_f1": 0.7058823529411764
+  },
+  {
+    "variant": "react",
+    "id": "B11",
+    "answer": "The actual Accuracy_% shown in WES-SYS-009 is 99.4%. Source: WES-SYS-009.pdf p.1.",
+    "token_f1": 0.4705882352941177
+  },
+  {
+    "variant": "react",
+    "id": "B12",
+    "answer": "In WES-SYS-009, the actual Exceptions_per_hour is 4. Source: WES-SYS-009.pdf p.1.",
+    "token_f1": 0.7058823529411764
+  },
+  {
+    "variant": "react",
+    "id": "I01",
+    "answer": "In the WES-PUT-000.pdf diagram, step 1 must complete before downstream release. Source: WES-PUT-000.pdf p.2.",
+    "token_f1": 0.7272727272727274
+  },
+  {
+    "variant": "react",
+    "id": "I02",
+    "answer": "In the WES-INV-004.pdf diagram, step 2 must complete before downstream release. Source: WES-INV-004.pdf p.2.",
+    "token_f1": 0.7272727272727274
+  },
+  {
+    "variant": "react",
+    "id": "I03",
+    "answer": "Step 3 must complete before downstream release. Source: WES-SAF-008.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "react",
+    "id": "I04",
+    "answer": "Step 4 must complete before downstream release. Source: WES-ASN-012.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "react",
+    "id": "I05",
+    "answer": "In the WES-PAC-016.pdf diagram, step 1 must complete before downstream release. Source: WES-PAC-016.pdf p.2.",
+    "token_f1": 0.7272727272727274
+  },
+  {
+    "variant": "react",
+    "id": "I06",
+    "answer": "Step 2 must complete before downstream release. Source: WES-PUT-020.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "react",
+    "id": "I07",
+    "answer": "The step that must complete before downstream release is step 3. Source: WES-INV-024.pdf p.2.",
+    "token_f1": 0.4545454545454546
+  },
+  {
+    "variant": "react",
+    "id": "I08",
+    "answer": "In the WES-SAF-028.pdf diagram, step 4 must complete before downstream release. Source: WES-SAF-028.pdf p.2.",
+    "token_f1": 0.7272727272727274
+  },
+  {
+    "variant": "react",
+    "id": "I09",
+    "answer": "In the WES-ASN-032.pdf diagram, step 1 must complete before downstream release. Source: WES-ASN-032.pdf p.2.",
+    "token_f1": 0.7272727272727274
+  },
+  {
+    "variant": "react",
+    "id": "I10",
+    "answer": "Step 2 must complete before downstream release. Source: WES-PAC-036.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "react",
+    "id": "I11",
+    "answer": "Step 3 must complete before downstream release. Source: WES-PUT-040.pdf p.2.",
+    "token_f1": 0.7777777777777778
+  },
+  {
+    "variant": "react",
+    "id": "I12",
+    "answer": "In the WES-INV-044.pdf diagram, step 4 must complete before downstream release. Source: WES-INV-044.pdf p.2.",
+    "token_f1": 0.7272727272727274
+  }
+]

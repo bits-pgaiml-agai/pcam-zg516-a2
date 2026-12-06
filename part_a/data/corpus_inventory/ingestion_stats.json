@@ -1,10 +1,12 @@
 {
-  "n_elements": 1048,
+  "n_elements": 1040,
   "n_text": 765,
   "n_table": 222,
-  "n_image": 61,
+  "n_image": 53,
   "n_docs": 110,
+  "n_pdf": 91,
+  "n_pptx": 19,
   "ocr_engine": "tesseract",
-  "n_ocr_images": 28,
+  "n_ocr_images": 24,
   "n_ocr_failed": 0
 }

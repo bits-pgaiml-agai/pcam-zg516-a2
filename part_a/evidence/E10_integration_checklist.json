@@ -5,9 +5,9 @@
   "E4": true,
   "E5": true,
   "E6": true,
-  "E7": false,
-  "E8": false,
+  "E7": true,
+  "E8": true,
   "E9": true,
   "E10": true,
-  "backend": "mock"
+  "backend": "ollama"
 }

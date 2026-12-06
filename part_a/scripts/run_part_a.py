@@ -47,7 +47,19 @@ def main() -> None:
                 "domain": DOMAIN,
                 "target_user": TARGET_USER,
                 "scenario": SCENARIO,
-                **{k: inv[k] for k in ["n_documents", "n_pages", "n_tables", "n_images", "sensitivity"]},
+                **{
+                    k: inv[k]
+                    for k in [
+                        "n_documents",
+                        "n_pdf",
+                        "n_pptx",
+                        "n_pages",
+                        "n_tables",
+                        "n_images",
+                        "sensitivity",
+                    ]
+                    if k in inv
+                },
             },
             indent=2,
         ),
@@ -58,7 +70,23 @@ def main() -> None:
     elements = ingest_corpus()
     ingestion_stats = json.loads((INVENTORY_DIR / "ingestion_stats.json").read_text(encoding="utf-8"))
     e1 = json.loads((EVIDENCE_DIR / "E1_corpus_ingestion.json").read_text(encoding="utf-8"))
-    e1.update({k: ingestion_stats[k] for k in ("n_elements", "n_text", "n_table", "n_image", "n_ocr_images", "n_ocr_failed", "ocr_engine")})
+    e1.update(
+        {
+            k: ingestion_stats[k]
+            for k in (
+                "n_elements",
+                "n_text",
+                "n_table",
+                "n_image",
+                "n_pdf",
+                "n_pptx",
+                "n_ocr_images",
+                "n_ocr_failed",
+                "ocr_engine",
+            )
+            if k in ingestion_stats
+        }
+    )
     (EVIDENCE_DIR / "E1_corpus_ingestion.json").write_text(json.dumps(e1, indent=2), encoding="utf-8")
     chunk_cmp = compare_chunking(elements)
     (EVIDENCE_DIR / "E2_chunking_comparison.json").write_text(json.dumps(chunk_cmp, indent=2), encoding="utf-8")
@@ -115,7 +143,11 @@ def main() -> None:
     e7 = json.loads((EVIDENCE_DIR / "E7_prompt_ablation.json").read_text(encoding="utf-8"))
     e8 = json.loads((EVIDENCE_DIR / "E8_self_improve_summary.json").read_text(encoding="utf-8"))
     checklist = {
-        "E1": bool(ingestion_stats.get("n_docs") == 110 and ingestion_stats.get("n_ocr_images", 0) > 0),
+        "E1": bool(
+            ingestion_stats.get("n_docs") == 110
+            and ingestion_stats.get("n_ocr_images", 0) > 0
+            and ingestion_stats.get("n_pptx", 0) > 0
+        ),
         "E2": len(chunk_cmp.get("config_a", {})) > 0 and len(chunk_cmp.get("config_b", {})) > 0,
         "E3": True,
         "E4": True,

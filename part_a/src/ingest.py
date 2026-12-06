@@ -8,6 +8,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from pypdf import PdfReader
+from pptx import Presentation
 
 from .config import CORPUS_DIR, INVENTORY_DIR, PART_A_ROOT
 
@@ -89,6 +90,38 @@ def _split_modalities(page_text: str) -> list[tuple[str, str, str]]:
     return chunks
 
 
+def _extract_pptx_slide_text(slide) -> str:
+    parts: list[str] = []
+    for shape in slide.shapes:
+        if getattr(shape, "has_text_frame", False):
+            text = shape.text_frame.text.strip()
+            if text:
+                parts.append(text)
+        if getattr(shape, "has_table", False):
+            rows = []
+            for row in shape.table.rows:
+                cells = [cell.text.strip() for cell in row.cells]
+                rows.append(" | ".join(cells))
+            if rows:
+                parts.append("Reference table\n" + "\n".join(rows))
+    return "\n".join(parts)
+
+
+def _tesseract_bin() -> str | None:
+    found = shutil.which("tesseract")
+    if found:
+        return found
+    candidates = [
+        Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe"),
+        Path(r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"),
+        Path.home() / r"AppData\Local\Programs\Tesseract-OCR\tesseract.exe",
+    ]
+    for path in candidates:
+        if path.is_file():
+            return str(path)
+    return None
+
+
 def ingest_corpus(corpus_dir: Path | None = None) -> list[Element]:
     corpus_dir = corpus_dir or CORPUS_DIR
     inventory_path = INVENTORY_DIR / "inventory.json"
@@ -96,10 +129,15 @@ def ingest_corpus(corpus_dir: Path | None = None) -> list[Element]:
     meta_by_file = {d["filename"]: d for d in inv.get("documents", [])}
 
     elements: list[Element] = []
-    ocr_available = shutil.which("tesseract") is not None
+    tesseract = _tesseract_bin()
+    ocr_available = tesseract is not None
     n_ocr_images = 0
     n_ocr_failed = 0
+    n_pdf = 0
+    n_pptx = 0
+
     for pdf_path in sorted(corpus_dir.glob("*.pdf")):
+        n_pdf += 1
         meta = meta_by_file.get(pdf_path.name, {})
         doc_id = meta.get("doc_id", pdf_path.stem)
         reader = PdfReader(str(pdf_path))
@@ -130,7 +168,7 @@ def ingest_corpus(corpus_dir: Path | None = None) -> list[Element]:
             if ocr_available and image_path.is_file():
                 try:
                     proc = subprocess.run(
-                        ["tesseract", str(image_path), "stdout", "--psm", "6"],
+                        [tesseract, str(image_path), "stdout", "--psm", "6"],
                         check=False,
                         capture_output=True,
                         text=True,
@@ -158,6 +196,30 @@ def ingest_corpus(corpus_dir: Path | None = None) -> list[Element]:
             else:
                 n_ocr_failed += 1
 
+    for pptx_path in sorted(corpus_dir.glob("*.pptx")):
+        n_pptx += 1
+        meta = meta_by_file.get(pptx_path.name, {})
+        doc_id = meta.get("doc_id", pptx_path.stem)
+        presentation = Presentation(str(pptx_path))
+        for page_idx, slide in enumerate(presentation.slides, start=1):
+            raw = _extract_pptx_slide_text(slide)
+            doc_type, topic = _parse_header_meta(raw)
+            doc_type = meta.get("document_type", doc_type)
+            topic = meta.get("topic", topic)
+            for modality, section, text in _split_modalities(raw):
+                elements.append(
+                    Element(
+                        doc_id=doc_id,
+                        source=pptx_path.name,
+                        page=page_idx,
+                        modality=modality,
+                        document_type=doc_type,
+                        topic=topic,
+                        section=section,
+                        text=text,
+                    )
+                )
+
     out = INVENTORY_DIR / "elements.jsonl"
     with out.open("w", encoding="utf-8") as f:
         for el in elements:
@@ -169,6 +231,8 @@ def ingest_corpus(corpus_dir: Path | None = None) -> list[Element]:
         "n_table": sum(1 for e in elements if e.modality == "table"),
         "n_image": sum(1 for e in elements if e.modality == "image"),
         "n_docs": len({e.doc_id for e in elements}),
+        "n_pdf": n_pdf,
+        "n_pptx": n_pptx,
         "ocr_engine": "tesseract" if ocr_available else None,
         "n_ocr_images": n_ocr_images,
         "n_ocr_failed": n_ocr_failed,

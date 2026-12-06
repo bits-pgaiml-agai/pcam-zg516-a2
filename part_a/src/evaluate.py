@@ -6,7 +6,7 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
-from .config import EVIDENCE_DIR, GOLDEN_DIR, LLM_BACKEND
+from .config import ABLATION_CONSISTENCY_RUNS, EVIDENCE_DIR, GOLDEN_DIR, LLM_BACKEND, OLLAMA_MODEL
 from .pipeline import QueryResult, RetrievalPipeline
 from .prompts import PROMPT_VARIANTS
 from .prompt_optimize import optimize_prompt
@@ -215,9 +215,10 @@ def run_ablation(pipeline: RetrievalPipeline, golden: list[dict] | None = None) 
         for modality in ("text", "table", "image"):
             consistency_sample.extend([row for row in golden if row["modality"] == modality][:2])
         answer_shares, retrieval_shares = [], []
+        consistency_runs = max(1, ABLATION_CONSISTENCY_RUNS)
         for row in consistency_sample:
             answers, retrievals = [], []
-            for _ in range(5):
+            for _ in range(consistency_runs):
                 result = pipeline.query(row["question"], prompt_variant=name, use_memory=False)
                 answers.append(result.answer)
                 retrievals.append(tuple(hit["chunk_id"] for hit in result.hits))
@@ -234,12 +235,12 @@ def run_ablation(pipeline: RetrievalPipeline, golden: list[dict] | None = None) 
                 "latency_p50_sec": _quantile(latencies, 50),
                 "latency_p95_sec": _quantile(latencies, 95),
                 "consistency_sample_n": len(consistency_sample),
-                "consistency_runs_per_query": 5,
+                "consistency_runs_per_query": consistency_runs,
                 "answer_consistency": statistics.mean(answer_shares),
                 "retrieval_consistency": statistics.mean(retrieval_shares),
             }
         )
-    out = {"status": "complete", "backend": LLM_BACKEND, "ablation": rows}
+    out = {"status": "complete", "backend": LLM_BACKEND, "model": OLLAMA_MODEL, "ablation": rows}
     (EVIDENCE_DIR / "E7_prompt_ablation.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     (EVIDENCE_DIR / "E7_prompt_ablation_per_case.json").write_text(json.dumps(per_case, indent=2), encoding="utf-8")
     return out
@@ -359,6 +360,7 @@ def run_self_improve(pipeline: RetrievalPipeline, golden: list[dict] | None = No
     payload = {
         "status": "complete",
         "backend": LLM_BACKEND,
+        "model": OLLAMA_MODEL,
         "dev_ids": [row["id"] for row in dev],
         "heldout_ids": [row["id"] for row in held],
         "history": [step.__dict__ for step in history],

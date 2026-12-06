@@ -1,5 +1,77 @@
 {
-  "status": "skipped",
-  "backend": "mock",
-  "reason": "Prompt ablation requires the configured Ollama model; mock generation does not consume prompt text."
+  "status": "complete",
+  "backend": "ollama",
+  "model": "qwen2.5:1.5b-instruct",
+  "ablation": [
+    {
+      "variant": "zero_shot",
+      "n_questions": 36,
+      "mean_answer_token_f1": 0.6590521067360705,
+      "answer_accuracy_f1_ge_0_70": 0.3888888888888889,
+      "avg_input_tokens": 442.1111111111111,
+      "avg_output_tokens": 19.75,
+      "latency_p50_sec": 5.993373700010125,
+      "latency_p95_sec": 6.76686727500055,
+      "consistency_sample_n": 6,
+      "consistency_runs_per_query": 3,
+      "answer_consistency": 1.0,
+      "retrieval_consistency": 1.0
+    },
+    {
+      "variant": "f_string",
+      "n_questions": 36,
+      "mean_answer_token_f1": 0.6619971996675064,
+      "answer_accuracy_f1_ge_0_70": 0.5833333333333334,
+      "avg_input_tokens": 446.1111111111111,
+      "avg_output_tokens": 14.416666666666666,
+      "latency_p50_sec": 5.441076949995477,
+      "latency_p95_sec": 6.245676374994218,
+      "consistency_sample_n": 6,
+      "consistency_runs_per_query": 3,
+      "answer_consistency": 1.0,
+      "retrieval_consistency": 1.0
+    },
+    {
+      "variant": "three_shot",
+      "n_questions": 36,
+      "mean_answer_token_f1": 0.633187574498849,
+      "answer_accuracy_f1_ge_0_70": 0.5277777777777778,
+      "avg_input_tokens": 561.2777777777778,
+      "avg_output_tokens": 22.11111111111111,
+      "latency_p50_sec": 5.861192949989345,
+      "latency_p95_sec": 7.15957395004807,
+      "consistency_sample_n": 6,
+      "consistency_runs_per_query": 3,
+      "answer_consistency": 1.0,
+      "retrieval_consistency": 1.0
+    },
+    {
+      "variant": "jinja2",
+      "n_questions": 36,
+      "mean_answer_token_f1": 0.5204158921004663,
+      "answer_accuracy_f1_ge_0_70": 0.3888888888888889,
+      "avg_input_tokens": 468.69444444444446,
+      "avg_output_tokens": 32.666666666666664,
+      "latency_p50_sec": 2.7606923999846913,
+      "latency_p95_sec": 4.381149449967779,
+      "consistency_sample_n": 6,
+      "consistency_runs_per_query": 3,
+      "answer_consistency": 1.0,
+      "retrieval_consistency": 1.0
+    },
+    {
+      "variant": "react",
+      "n_questions": 36,
+      "mean_answer_token_f1": 0.6744741059540046,
+      "answer_accuracy_f1_ge_0_70": 0.6111111111111112,
+      "avg_input_tokens": 465.1111111111111,
+      "avg_output_tokens": 17.416666666666668,
+      "latency_p50_sec": 5.678903649968561,
+      "latency_p95_sec": 6.645359024987556,
+      "consistency_sample_n": 6,
+      "consistency_runs_per_query": 3,
+      "answer_consistency": 1.0,
+      "retrieval_consistency": 1.0
+    }
+  ]
 }

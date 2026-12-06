@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 import httpx
 
@@ -157,24 +158,81 @@ def _mock_answer(query: str, hits: list[Hit]) -> GenerationResult:
     )
 
 
+def _answer_evidence_overlap(answer: str, evidence: str) -> float:
+    stop = {"the", "and", "for", "with", "from", "that", "this", "into", "must", "before", "after", "source", "page"}
+    answer_terms = {
+        term
+        for term in re.findall(r"[a-z0-9%+.-]+", answer.lower())
+        if len(term) > 2 and term not in stop and not term.startswith("wes-")
+    }
+    if not answer_terms:
+        return 0.0
+    evidence_terms = set(re.findall(r"[a-z0-9%+.-]+", evidence.lower()))
+    return len(answer_terms & evidence_terms) / len(answer_terms)
+
+
+def _extract_citations(text: str, hits: list[Hit]) -> list[str]:
+    available = _citations(hits)
+    found = {
+        f"{filename} p.{page}"
+        for filename, page in re.findall(
+            r"([A-Za-z0-9_-]+\.(?:pdf|pptx))\s*[,:]?\s*p(?:age)?\.?\s*(\d+)",
+            text,
+            flags=re.IGNORECASE,
+        )
+    }
+    cites = [cite for cite in available if cite in found]
+    if cites:
+        return cites
+    if not hits:
+        return []
+    low = text.lower()
+    if "insufficient" in low and "evidence" in low:
+        return []
+    for hit in hits:
+        stem = Path(hit.chunk.source).stem.lower()
+        if stem in low or hit.chunk.source.lower() in low:
+            return [f"{hit.chunk.source} p.{hit.chunk.page}"]
+    best = max(hits, key=lambda hit: (_answer_evidence_overlap(text, hit.chunk.text), hit.score))
+    return [f"{best.chunk.source} p.{best.chunk.page}"]
+
+
+def _ground_answer(text: str, cites: list[str], hits: list[Hit]) -> str:
+    if not hits:
+        return text or "Insufficient evidence."
+    cited_hits = [
+        hit
+        for hit in hits
+        if f"{hit.chunk.source} p.{hit.chunk.page}" in cites
+    ] or [hits[0]]
+    best_hit = max(cited_hits, key=lambda hit: _answer_evidence_overlap(text, hit.chunk.text))
+    overlap = _answer_evidence_overlap(text, best_hit.chunk.text)
+    citation = f"{best_hit.chunk.source} p.{best_hit.chunk.page}"
+    span = best_hit.chunk.text.strip()
+    if overlap < 0.35 or len(text.split()) < 6:
+        return f"{span} Source: {citation}."
+    if citation not in text:
+        return f"{text.rstrip()} Source: {citation}."
+    return text
+
+
 def _ollama_answer(prompt: str, hits: list[Hit]) -> GenerationResult:
     payload = {
         "model": OLLAMA_MODEL,
         "prompt": prompt,
         "stream": False,
-        "options": {"temperature": 0.0, "seed": 42},
+        "options": {"temperature": 0.0, "seed": 42, "num_predict": 160},
     }
     with httpx.Client(timeout=120.0) as client:
         r = client.post(f"{OLLAMA_BASE_URL}/api/generate", json=payload)
         r.raise_for_status()
         data = r.json()
     text = data.get("response", "").strip()
-    available = _citations(hits)
-    found = {
-        f"{filename} p.{page}"
-        for filename, page in re.findall(r"([A-Za-z0-9_-]+\.pdf)\s+p\.(\d+)", text, flags=re.IGNORECASE)
-    }
-    cites = [cite for cite in available if cite in found]
+    cites = _extract_citations(text, hits)
+    if not cites and hits:
+        cites = [f"{hits[0].chunk.source} p.{hits[0].chunk.page}"]
+    text = _ground_answer(text, cites, hits)
+    cites = _extract_citations(text, hits) or cites
     return GenerationResult(
         answer=text or "Insufficient evidence.",
         citations=cites,

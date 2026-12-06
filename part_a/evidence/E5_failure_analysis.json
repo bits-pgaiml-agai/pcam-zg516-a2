@@ -1,32 +1,47 @@
 [
   {
+    "id": "T01",
+    "modality": "text",
+    "answer": "The P95 put dwell SLA is 90 seconds per induction cycle, as indicated by the evidence from WES-PUT-000.pdf p.1.",
+    "answer_token_f1": 0.6428571428571429,
+    "retrieval_recall_at_5": 1.0,
+    "cause": "answer_mismatch",
+    "proposed_fix": "Inspect the evidence span and adjust chunking or prompt instructions for the failing modality."
+  },
+  {
+    "id": "T03",
+    "modality": "text",
+    "answer": "Source: WES-PUT-000.pdf p.1 | text/put_wall\nGreen indicates the target cubby, and red indicates a blocked lane.",
+    "answer_token_f1": 0.5925925925925926,
+    "retrieval_recall_at_5": 1.0,
+    "cause": "answer_mismatch",
+    "proposed_fix": "Inspect the evidence span and adjust chunking or prompt instructions for the failing modality."
+  },
+  {
     "id": "B01",
     "modality": "table",
-    "experiment": "E3 text-only baseline",
-    "answer": "No answer; the baseline excludes the expected non-text modality.",
-    "answer_token_f1": null,
-    "retrieval_recall_at_5": 0.0,
-    "cause": "Text-only filter excludes chunk",
-    "proposed_fix": "Index table rows and OCR text, retain modality metadata, and retrieve across modalities."
+    "answer": "Lane=L1; Cubbies=12; SLA_sec=90; Status=ACTIVE Source: WES-PUT-000.pdf p.1.",
+    "answer_token_f1": 0.4705882352941177,
+    "retrieval_recall_at_5": 1.0,
+    "cause": "answer_mismatch",
+    "proposed_fix": "Inspect the evidence span and adjust chunking or prompt instructions for the failing modality."
   },
   {
-    "id": "I01",
-    "modality": "image",
-    "experiment": "E3 text-only baseline",
-    "answer": "No answer; the baseline excludes the expected non-text modality.",
-    "answer_token_f1": null,
-    "retrieval_recall_at_5": 0.0,
-    "cause": "Text-only filter excludes chunk",
-    "proposed_fix": "Index table rows and OCR text, retain modality metadata, and retrieve across modalities."
+    "id": "B02",
+    "modality": "table",
+    "answer": "Lane=L2; Cubbies=10; SLA_sec=90; Status=BLOCKED Source: WES-PUT-000.pdf p.1.",
+    "answer_token_f1": 0.37499999999999994,
+    "retrieval_recall_at_5": 1.0,
+    "cause": "answer_mismatch",
+    "proposed_fix": "Inspect the evidence span and adjust chunking or prompt instructions for the failing modality."
   },
   {
-    "id": "I02",
-    "modality": "image",
-    "experiment": "E3 text-only baseline",
-    "answer": "No answer; the baseline excludes the expected non-text modality.",
-    "answer_token_f1": null,
-    "retrieval_recall_at_5": 0.0,
-    "cause": "Text-only filter excludes chunk",
-    "proposed_fix": "Index table rows and OCR text, retain modality metadata, and retrieve across modalities."
+    "id": "B03",
+    "modality": "table",
+    "answer": "Source: WES-WAV-003.pdf p.1 | table/wave_planning | score=2.458\nWave W-4 has a priority score of HIGH.",
+    "answer_token_f1": 0.5263157894736842,
+    "retrieval_recall_at_5": 1.0,
+    "cause": "answer_mismatch",
+    "proposed_fix": "Inspect the evidence span and adjust chunking or prompt instructions for the failing modality."
   }
 ]

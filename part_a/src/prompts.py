@@ -4,7 +4,8 @@ from jinja2 import Template
 
 SYSTEM_POLICY = (
     "You are a WES operations assistant. Answer ONLY from the provided evidence. "
-    "Every answer must cite source filename and page. If evidence is insufficient, refuse."
+    "Give one short factual sentence, then cite exactly like: Source: FILENAME.pdf p.N. "
+    "Do not list retrieval scores or multiple sources. If evidence is insufficient, refuse."
 )
 
 FEW_SHOTS = [
@@ -60,7 +61,7 @@ Conversation:
 Evidence:
 {{ evidence }}
 Question: {{ query }}
-Return a grounded answer with [source p.page] citations. Refuse if unsupported.
+Return one short grounded sentence ending with Source: filename.pdf p.page. Refuse if unsupported.
 """
 )
 

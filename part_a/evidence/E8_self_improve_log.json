@@ -1,5 +1,20 @@
-{
-  "status": "skipped",
-  "backend": "mock",
-  "reason": "Self-improvement requires generation that consumes the changing policy; mock generation ignores prompts."
-}
+[
+  {
+    "iteration": 1,
+    "prompt_prefix": "You are a WES operations assistant. Answer only from the provided evidence. Cite the exact filename and page. Refuse if evidence is insufficient.",
+    "score": 0.4615433169959032,
+    "change": "baseline"
+  },
+  {
+    "iteration": 2,
+    "prompt_prefix": "You are a WES operations assistant. Answer only from the provided evidence. Cite the exact filename and page. Refuse if evidence is insufficient. For table questions, identify the requested row and column before answering.",
+    "score": 0.5095687925622135,
+    "change": "For table questions, identify the requested row and column before answering."
+  },
+  {
+    "iteration": 3,
+    "prompt_prefix": "You are a WES operations assistant. Answer only from the provided evidence. Cite the exact filename and page. Refuse if evidence is insufficient. For table questions, identify the requested row and column before answering. For diagram questions, use OCR text from the cited diagram page; do not infer unlabeled steps.",
+    "score": 0.41850569773363894,
+    "change": "For diagram questions, use OCR text from the cited diagram page; do not infer unlabeled steps."
+  }
+]

@@ -51,3 +51,5 @@ part_a/data/corpus_processed/
 part_a/data/index/
 *.pptx
 *.ppt
+!part_a/data/corpus_synthetic/*.pptx
+!part_a/data/corpus_synthetic/*.ppt

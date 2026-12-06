@@ -1,231 +1,231 @@
 {
   "n": 36,
-  "backend": "mock",
+  "backend": "ollama",
   "prompt_variant": "jinja2",
   "retrieval_recall_at_5": 1.0,
   "mrr": 1.0,
-  "mean_answer_token_f1": 0.8882698705615372,
-  "answer_accuracy_f1_ge_0_70": 1,
+  "mean_answer_token_f1": 0.6419120543441776,
+  "answer_accuracy_f1_ge_0_70": 0.5277777777777778,
   "gold_page_citation_rate": 1.0,
-  "latency_p50_sec": 0.0011321720012347214,
-  "latency_p95_sec": 0.0013571655003943306,
-  "consistency_runs_per_query": 5,
+  "latency_p50_sec": 2.6694775500218384,
+  "latency_p95_sec": 4.655448150006123,
+  "consistency_runs_per_query": 3,
   "consistency_answer_rate": 1.0,
   "consistency_retrieval_rate": 1.0,
   "consistency": [
     {
       "id": "T01",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "T02",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "T03",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "T04",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "T05",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "T06",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "T07",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "T08",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "T09",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "T10",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "T11",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "T12",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B01",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B02",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B03",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B04",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B05",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B06",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B07",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B08",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B09",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B10",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B11",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "B12",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I01",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I02",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I03",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I04",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I05",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I06",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I07",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I08",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I09",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I10",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I11",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     },
     {
       "id": "I12",
-      "runs": 5,
+      "runs": 3,
       "answer_share": 1.0,
       "retrieval_share": 1.0
     }

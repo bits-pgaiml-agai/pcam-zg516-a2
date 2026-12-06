@@ -21,7 +21,7 @@ python scripts/run_part_a.py
 python -m unittest discover -s tests -v
 ```
 
-The default `LLM_BACKEND=mock` run is a deterministic smoke test for ingestion, retrieval, citations, guardrails, memory, and metrics. It does not measure LLM answer quality. The E7 prompt ablation and E8 prompt optimization are explicitly marked `skipped` in mock mode.
+The corpus builder emits 110 seeded documents: PDF for golden-set sources and a PPTX subset for brief compliance. The default `LLM_BACKEND=mock` run is a deterministic smoke test for ingestion, retrieval, citations, guardrails, memory, and metrics. It does not measure LLM answer quality. The E7 prompt ablation and E8 prompt optimization are explicitly marked `skipped` in mock mode.
 
 For the model-backed experiments, start Ollama and pull the model first:
 
