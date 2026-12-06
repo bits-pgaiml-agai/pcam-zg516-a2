@@ -1,0 +1,30 @@
+{
+  "n": 21,
+  "schema_validity": {
+    "first_pass": 0.9523809523809523,
+    "after_repair": 1.0
+  },
+  "mean_field_accuracy": 0.5071428571428571,
+  "latency_p50": 6.329766699927859,
+  "latency_p95": 24.880936099914834,
+  "avg_input_tokens": 1396,
+  "avg_output_tokens": 67.19047619047619,
+  "by_prompt": {
+    "customer_update_summariser": {
+      "n": 1,
+      "mean_field_accuracy": 0.25
+    },
+    "order_exception_classifier": {
+      "n": 14,
+      "mean_field_accuracy": 0.5142857142857142
+    },
+    "priority_impact_assessor": {
+      "n": 3,
+      "mean_field_accuracy": 0.3333333333333333
+    },
+    "resolution_recommender": {
+      "n": 3,
+      "mean_field_accuracy": 0.7333333333333334
+    }
+  }
+}

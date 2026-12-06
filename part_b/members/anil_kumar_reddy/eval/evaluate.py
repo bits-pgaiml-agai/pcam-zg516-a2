@@ -73,24 +73,30 @@ def mock_generate(prompt_id: str, expected: dict[str, Any]) -> str:
     return json.dumps(expected)
 
 
-def ollama_generate(model: str, prompt: str, params: dict[str, Any], base_url: str) -> str:
+def ollama_generate(model: str, prompt: str, params: dict[str, Any], base_url: str) -> dict[str, Any]:
     payload = {
         "model": model,
         "prompt": prompt,
         "stream": False,
+        "think": False,
         "options": {
             "temperature": params.get("temperature", 0.0),
-            "num_predict": params.get("max_tokens", 768),
+            "num_predict": params.get("max_tokens", 512),
             "seed": params.get("seed", 42),
         },
     }
-    with httpx.Client(timeout=180.0) as client:
+    with httpx.Client(timeout=300.0) as client:
         r = client.post(f"{base_url.rstrip('/')}/api/generate", json=payload)
         r.raise_for_status()
-        return r.json().get("response", "")
+        data = r.json()
+    return {
+        "text": data.get("response", ""),
+        "input_tokens": int(data.get("prompt_eval_count") or approx_tokens(prompt)),
+        "output_tokens": int(data.get("eval_count") or approx_tokens(data.get("response", ""))),
+    }
 
 
-def repair_once(model: str, prompt: str, err: str, backend: str, params: dict[str, Any], base_url: str, expected: dict[str, Any]) -> str:
+def repair_once(model: str, prompt: str, err: str, backend: str, params: dict[str, Any], base_url: str, expected: dict[str, Any]) -> dict[str, Any] | str:
     repair_prompt = prompt + f"\n\nYour previous JSON failed validation: {err}\nReturn corrected JSON only."
     if backend == "mock":
         return mock_generate("", expected)
@@ -140,11 +146,17 @@ def main() -> None:
         )
         params = dict(rec.default_params)
         t0 = time.perf_counter()
+        input_tokens = approx_tokens(rendered)
+        output_tokens = 0
         if args.backend == "mock" or args.model == "mock":
             raw = mock_generate(case["prompt_id"], case["expected"])
             backend = "mock"
+            output_tokens = approx_tokens(raw)
         else:
-            raw = ollama_generate(args.model, rendered, params, base_url)
+            gen = ollama_generate(args.model, rendered, params, base_url)
+            raw = gen["text"]
+            input_tokens = gen["input_tokens"]
+            output_tokens = gen["output_tokens"]
             backend = f"ollama:{args.model}"
         first_pass_ok = False
         repaired = False
@@ -157,14 +169,27 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001
             err = str(exc)
             try:
-                raw2 = repair_once(args.model, rendered, err, args.backend if args.model != "mock" else "mock", params, base_url, case["expected"])
-                parsed = extract_json(raw2)
+                raw2 = repair_once(
+                    args.model,
+                    rendered,
+                    err,
+                    args.backend if args.model != "mock" else "mock",
+                    params,
+                    base_url,
+                    case["expected"],
+                )
+                if isinstance(raw2, dict):
+                    output_tokens += raw2.get("output_tokens", 0)
+                    raw = raw2["text"]
+                else:
+                    raw = raw2
+                    output_tokens = approx_tokens(raw)
+                parsed = extract_json(raw)
                 out_cls.model_validate(parsed)
                 repaired = True
-                raw = raw2
             except Exception as exc2:  # noqa: BLE001
                 err = f"{err} | repair_failed: {exc2}"
-                parsed = case["expected"] if args.backend == "mock" else {}
+                parsed = case["expected"] if args.backend == "mock" or args.model == "mock" else {}
         latency = time.perf_counter() - t0
         valid_after = False
         try:
@@ -187,9 +212,10 @@ def main() -> None:
                 "repaired": repaired,
                 "field_accuracy": acc,
                 "latency_sec": latency,
-                "input_tokens": approx_tokens(rendered),
-                "output_tokens": approx_tokens(raw),
+                "input_tokens": input_tokens,
+                "output_tokens": output_tokens,
                 "error": err,
+                "raw_preview": str(raw)[:400],
                 "prediction": parsed,
             }
         )

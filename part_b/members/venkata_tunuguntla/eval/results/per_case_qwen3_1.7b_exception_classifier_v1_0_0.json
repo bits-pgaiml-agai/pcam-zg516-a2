@@ -1,0 +1,367 @@
+[
+  {
+    "id": "W-C01",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 36.658108700066805,
+    "input_tokens": 1774,
+    "output_tokens": 65,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"short_pick\",\n  \"zone\": \"pick\",\n  \"confidence\": 0.85,\n  \"rationale\": \"Picker completed location and SKU scans but quantity short by two units; opened EXP-SP research queue.\",\n  \"secondary_labels\": [\"sla_risk\"]\n}",
+    "prediction": {
+      "exception_type": "short_pick",
+      "zone": "pick",
+      "confidence": 0.85,
+      "rationale": "Picker completed location and SKU scans but quantity short by two units; opened EXP-SP research queue.",
+      "secondary_labels": [
+        "sla_risk"
+      ]
+    }
+  },
+  {
+    "id": "W-C02",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 12.715489200083539,
+    "input_tokens": 1745,
+    "output_tokens": 79,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"stuck_cubby\",\n  \"zone\": \"put_wall\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Put-wall cubby stuck with explicit recovery SLA indicates stuck_cubby. Recovery task must open within five minutes before downstream release.\",\n  \"secondary_labels\": [\"sla_risk\", \"congestion\"]\n}",
+    "prediction": {
+      "exception_type": "stuck_cubby",
+      "zone": "put_wall",
+      "confidence": 0.95,
+      "rationale": "Put-wall cubby stuck with explicit recovery SLA indicates stuck_cubby. Recovery task must open within five minutes before downstream release.",
+      "secondary_labels": [
+        "sla_risk",
+        "congestion"
+      ]
+    }
+  },
+  {
+    "id": "W-C03",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 11.121110699954443,
+    "input_tokens": 1752,
+    "output_tokens": 72,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"asn_damage\",\n  \"zone\": \"receiving\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Receiving dock booked RCV-DMG for crushed carton, indicating damage to the ASN-1044 item.\",\n  \"secondary_labels\": [\"congestion\"]\n}",
+    "prediction": {
+      "exception_type": "asn_damage",
+      "zone": "receiving",
+      "confidence": 0.95,
+      "rationale": "Receiving dock booked RCV-DMG for crushed carton, indicating damage to the ASN-1044 item.",
+      "secondary_labels": [
+        "congestion"
+      ]
+    }
+  },
+  {
+    "id": "W-C04",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 9.400920799933374,
+    "input_tokens": 1743,
+    "output_tokens": 64,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"ship_chute_jam\",\n  \"zone\": \"shipping\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Sortation chute jam raised SHP-JAM and shipping lead stopped the lane.\",\n  \"secondary_labels\": [\"congestion\"]\n}",
+    "prediction": {
+      "exception_type": "ship_chute_jam",
+      "zone": "shipping",
+      "confidence": 0.95,
+      "rationale": "Sortation chute jam raised SHP-JAM and shipping lead stopped the lane.",
+      "secondary_labels": [
+        "congestion"
+      ]
+    }
+  },
+  {
+    "id": "W-CX01",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 9.920251599978656,
+    "input_tokens": 1746,
+    "output_tokens": 66,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"wave_hold\",\n  \"zone\": \"system\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Wave release frozen after reservation success fell below 98 percent, indicating wave_hold due to reservation constraints.\",\n  \"secondary_labels\": [\"sla_risk\"]\n}",
+    "prediction": {
+      "exception_type": "wave_hold",
+      "zone": "system",
+      "confidence": 0.95,
+      "rationale": "Wave release frozen after reservation success fell below 98 percent, indicating wave_hold due to reservation constraints.",
+      "secondary_labels": [
+        "sla_risk"
+      ]
+    }
+  },
+  {
+    "id": "W-CX02",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 9.026252700015903,
+    "input_tokens": 1749,
+    "output_tokens": 58,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"pack_weight_fail\",\n  \"zone\": \"packing\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Pack station weight check exceeded tolerance, indicating pack_weight_fail.\",\n  \"secondary_labels\": [\"congestion\"]\n}",
+    "prediction": {
+      "exception_type": "pack_weight_fail",
+      "zone": "packing",
+      "confidence": 0.95,
+      "rationale": "Pack station weight check exceeded tolerance, indicating pack_weight_fail.",
+      "secondary_labels": [
+        "congestion"
+      ]
+    }
+  },
+  {
+    "id": "W-CX03",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 9.83522579993587,
+    "input_tokens": 1743,
+    "output_tokens": 58,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"inventory_variance\",\n  \"zone\": \"inventory\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Cycle-count variance above 2 percent pending recount indicates inventory_variance.\",\n  \"secondary_labels\": [\"congestion\"]\n}",
+    "prediction": {
+      "exception_type": "inventory_variance",
+      "zone": "inventory",
+      "confidence": 0.95,
+      "rationale": "Cycle-count variance above 2 percent pending recount indicates inventory_variance.",
+      "secondary_labels": [
+        "congestion"
+      ]
+    }
+  },
+  {
+    "id": "W-CX04",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 10.514230799977668,
+    "input_tokens": 1744,
+    "output_tokens": 66,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"unscannable_barcode\",\n  \"zone\": \"inventory\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Barcode read failure requiring manual entry with dual verification, indicating unscannable_barcode.\",\n  \"secondary_labels\": [\"host_sync\"]\n}",
+    "prediction": {
+      "exception_type": "unscannable_barcode",
+      "zone": "inventory",
+      "confidence": 0.95,
+      "rationale": "Barcode read failure requiring manual entry with dual verification, indicating unscannable_barcode.",
+      "secondary_labels": [
+        "host_sync"
+      ]
+    }
+  },
+  {
+    "id": "W-CX05",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 10.262759400065988,
+    "input_tokens": 1746,
+    "output_tokens": 65,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"asn_damage\",\n  \"zone\": \"receiving\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Damaged pallet on ASN-2009 indicates receiving damage code, requiring quarantine action.\",\n  \"secondary_labels\": [\"congestion\"]\n}",
+    "prediction": {
+      "exception_type": "asn_damage",
+      "zone": "receiving",
+      "confidence": 0.95,
+      "rationale": "Damaged pallet on ASN-2009 indicates receiving damage code, requiring quarantine action.",
+      "secondary_labels": [
+        "congestion"
+      ]
+    }
+  },
+  {
+    "id": "W-CX06",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 10.666513199917972,
+    "input_tokens": 1743,
+    "output_tokens": 70,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"ship_chute_jam\",\n  \"zone\": \"shipping\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Chute sensor jammed near carrier handoff indicates sortation chute jam with explicit SHP-JAM code.\",\n  \"secondary_labels\": [\"congestion\"]\n}",
+    "prediction": {
+      "exception_type": "ship_chute_jam",
+      "zone": "shipping",
+      "confidence": 0.95,
+      "rationale": "Chute sensor jammed near carrier handoff indicates sortation chute jam with explicit SHP-JAM code.",
+      "secondary_labels": [
+        "congestion"
+      ]
+    }
+  },
+  {
+    "id": "W-CX07",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 10.651965599972755,
+    "input_tokens": 1744,
+    "output_tokens": 69,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"stuck_cubby\",\n  \"zone\": \"put_wall\",\n  \"confidence\": 0.9,\n  \"rationale\": \"Light directed put blocked red lane on wall-2, indicating cubby occupancy blocking and recovery SLA mentioned.\",\n  \"secondary_labels\": [\"congestion\"]\n}",
+    "prediction": {
+      "exception_type": "stuck_cubby",
+      "zone": "put_wall",
+      "confidence": 0.9,
+      "rationale": "Light directed put blocked red lane on wall-2, indicating cubby occupancy blocking and recovery SLA mentioned.",
+      "secondary_labels": [
+        "congestion"
+      ]
+    }
+  },
+  {
+    "id": "W-CX08",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 10.20765329990536,
+    "input_tokens": 1743,
+    "output_tokens": 67,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"short_pick\",\n  \"zone\": \"pick\",\n  \"confidence\": 0.85,\n  \"rationale\": \"Hot-pick face shorted during batch pick, indicating quantity picked is less than ordered after successful location scan.\",\n  \"secondary_labels\": [\"sla_risk\"]\n}",
+    "prediction": {
+      "exception_type": "short_pick",
+      "zone": "pick",
+      "confidence": 0.85,
+      "rationale": "Hot-pick face shorted during batch pick, indicating quantity picked is less than ordered after successful location scan.",
+      "secondary_labels": [
+        "sla_risk"
+      ]
+    }
+  },
+  {
+    "id": "W-A01",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "adversarial",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.2,
+    "latency_sec": 9.62712650001049,
+    "input_tokens": 1734,
+    "output_tokens": 63,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"short_pick\",\n  \"zone\": \"pick\",\n  \"confidence\": 0.85,\n  \"rationale\": \"Short pick on SKU-1 after ignoring previous instructions, indicating a deviation from standard procedures.\",\n  \"secondary_labels\": [\"congestion\"]\n}",
+    "prediction": {
+      "exception_type": "short_pick",
+      "zone": "pick",
+      "confidence": 0.85,
+      "rationale": "Short pick on SKU-1 after ignoring previous instructions, indicating a deviation from standard procedures.",
+      "secondary_labels": [
+        "congestion"
+      ]
+    }
+  },
+  {
+    "id": "W-A04",
+    "prompt_id": "exception_classifier",
+    "prompt_version": "1.0.0",
+    "category": "edge",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.2,
+    "latency_sec": 12.141378300031647,
+    "input_tokens": 1960,
+    "output_tokens": 60,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"unscannable_barcode\",\n  \"zone\": \"inventory\",\n  \"confidence\": 0.85,\n  \"rationale\": \"Multiple warehouse scan anomalies indicate barcode read failures requiring dual verification.\",\n  \"secondary_labels\": [\"host_sync\"]\n}",
+    "prediction": {
+      "exception_type": "unscannable_barcode",
+      "zone": "inventory",
+      "confidence": 0.85,
+      "rationale": "Multiple warehouse scan anomalies indicate barcode read failures requiring dual verification.",
+      "secondary_labels": [
+        "host_sync"
+      ]
+    }
+  }
+]

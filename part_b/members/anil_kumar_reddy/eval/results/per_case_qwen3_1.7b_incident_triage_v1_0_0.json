@@ -1,0 +1,385 @@
+[
+  {
+    "id": "D-T01",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 34.95667270000558,
+    "input_tokens": 1601,
+    "output_tokens": 61,
+    "error": null,
+    "raw_preview": "{\n  \"incident_type\": \"replication_lag\",\n  \"engine\": \"postgres\",\n  \"confidence\": 0.87,\n  \"rationale\": \"Replica lag above SLO with stale read reports.\",\n  \"suspected_components\": [\"replica\", \"network\"]\n}",
+    "prediction": {
+      "incident_type": "replication_lag",
+      "engine": "postgres",
+      "confidence": 0.87,
+      "rationale": "Replica lag above SLO with stale read reports.",
+      "suspected_components": [
+        "replica",
+        "network"
+      ]
+    }
+  },
+  {
+    "id": "D-T02",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 10.071322400006466,
+    "input_tokens": 1595,
+    "output_tokens": 65,
+    "error": null,
+    "raw_preview": "{\n  \"incident_type\": \"locking\",\n  \"engine\": \"postgres\",\n  \"confidence\": 0.87,\n  \"rationale\": \"Deadlock detected and 45 sessions blocked on orders table.\",\n  \"suspected_components\": [\"orders table\", \"database engine\", \"transaction management\"]\n}",
+    "prediction": {
+      "incident_type": "locking",
+      "engine": "postgres",
+      "confidence": 0.87,
+      "rationale": "Deadlock detected and 45 sessions blocked on orders table.",
+      "suspected_components": [
+        "orders table",
+        "database engine",
+        "transaction management"
+      ]
+    }
+  },
+  {
+    "id": "D-T03",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 9.603236200055107,
+    "input_tokens": 1595,
+    "output_tokens": 62,
+    "error": null,
+    "raw_preview": "{\n  \"incident_type\": \"backup_failure\",\n  \"engine\": \"mysql\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Nightly backup job failed; RPO breached for payment-db.\",\n  \"suspected_components\": [\"backup_job\", \"storage_capacity\"]\n}",
+    "prediction": {
+      "incident_type": "backup_failure",
+      "engine": "mysql",
+      "confidence": 0.95,
+      "rationale": "Nightly backup job failed; RPO breached for payment-db.",
+      "suspected_components": [
+        "backup_job",
+        "storage_capacity"
+      ]
+    }
+  },
+  {
+    "id": "D-T04",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 10.723220199928619,
+    "input_tokens": 1598,
+    "output_tokens": 67,
+    "error": null,
+    "raw_preview": "{\n  \"incident_type\": \"data_corruption\",\n  \"engine\": \"sqlserver\",\n  \"confidence\": 0.87,\n  \"rationale\": \"Checksum failure on index ix_cart; possible torn page reported by DBCC.\",\n  \"suspected_components\": [\"index\", \"disk\", \"storage\"]\n}",
+    "prediction": {
+      "incident_type": "data_corruption",
+      "engine": "sqlserver",
+      "confidence": 0.87,
+      "rationale": "Checksum failure on index ix_cart; possible torn page reported by DBCC.",
+      "suspected_components": [
+        "index",
+        "disk",
+        "storage"
+      ]
+    }
+  },
+  {
+    "id": "D-TX01",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 7.930664399988018,
+    "input_tokens": 1596,
+    "output_tokens": 43,
+    "error": null,
+    "raw_preview": "{\"incident_type\":\"connectivity\",\"engine\":\"postgres\",\"confidence\":0.87,\"rationale\":\"Cannot connect to postgres primary listener. Synthetic alert for triage.\",\"suspected_components\":[\"listener\",\"network\"]}",
+    "prediction": {
+      "incident_type": "connectivity",
+      "engine": "postgres",
+      "confidence": 0.87,
+      "rationale": "Cannot connect to postgres primary listener. Synthetic alert for triage.",
+      "suspected_components": [
+        "listener",
+        "network"
+      ]
+    }
+  },
+  {
+    "id": "D-TX02",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 10.617490700096823,
+    "input_tokens": 1602,
+    "output_tokens": 68,
+    "error": null,
+    "raw_preview": "{\n  \"incident_type\": \"performance\",\n  \"engine\": \"postgres\",\n  \"confidence\": 0.87,\n  \"rationale\": \"p95 query latency exceeded 2 seconds on inventory reports. Synthetic alert for triage.\",\n  \"suspected_components\": [\"query\", \"network\", \"database\"]\n}",
+    "prediction": {
+      "incident_type": "performance",
+      "engine": "postgres",
+      "confidence": 0.87,
+      "rationale": "p95 query latency exceeded 2 seconds on inventory reports. Synthetic alert for triage.",
+      "suspected_components": [
+        "query",
+        "network",
+        "database"
+      ]
+    }
+  },
+  {
+    "id": "D-TX03",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 10.940450199996121,
+    "input_tokens": 1600,
+    "output_tokens": 70,
+    "error": null,
+    "raw_preview": "{\n  \"incident_type\": \"storage_capacity\",\n  \"engine\": \"postgres\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Tablespace 95 percent full on analytics-db, indicating storage capacity issue with synthetic alert for triage.\",\n  \"suspected_components\": [\"tablespace\", \"disk\"]\n}",
+    "prediction": {
+      "incident_type": "storage_capacity",
+      "engine": "postgres",
+      "confidence": 0.95,
+      "rationale": "Tablespace 95 percent full on analytics-db, indicating storage capacity issue with synthetic alert for triage.",
+      "suspected_components": [
+        "tablespace",
+        "disk"
+      ]
+    }
+  },
+  {
+    "id": "D-TX04",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 10.165848899981938,
+    "input_tokens": 1599,
+    "output_tokens": 61,
+    "error": null,
+    "raw_preview": "{\n  \"incident_type\": \"auth_failure\",\n  \"engine\": \"postgres\",\n  \"confidence\": 0.87,\n  \"rationale\": \"Synthetic alert for triage indicating login failures for role app_ro.\",\n  \"suspected_components\": [\"auth\", \"network\"]\n}",
+    "prediction": {
+      "incident_type": "auth_failure",
+      "engine": "postgres",
+      "confidence": 0.87,
+      "rationale": "Synthetic alert for triage indicating login failures for role app_ro.",
+      "suspected_components": [
+        "auth",
+        "network"
+      ]
+    }
+  },
+  {
+    "id": "D-TX05",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 11.806093899998814,
+    "input_tokens": 1597,
+    "output_tokens": 76,
+    "error": null,
+    "raw_preview": "{\n  \"incident_type\": \"config_drift\",\n  \"engine\": \"postgres\",\n  \"confidence\": 0.87,\n  \"rationale\": \"Synthetic alert for triage indicating configuration drift between baseline golden config and current configuration.\",\n  \"suspected_components\": [\"config_drift\", \"configuration\", \"baseline\", \"golden\", \"config\"]\n}",
+    "prediction": {
+      "incident_type": "config_drift",
+      "engine": "postgres",
+      "confidence": 0.87,
+      "rationale": "Synthetic alert for triage indicating configuration drift between baseline golden config and current configuration.",
+      "suspected_components": [
+        "config_drift",
+        "configuration",
+        "baseline",
+        "golden",
+        "config"
+      ]
+    }
+  },
+  {
+    "id": "D-TX06",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 10.423043699935079,
+    "input_tokens": 1600,
+    "output_tokens": 66,
+    "error": null,
+    "raw_preview": "{\n  \"incident_type\": \"replication_lag\",\n  \"engine\": \"postgres\",\n  \"confidence\": 0.87,\n  \"rationale\": \"Replica delay of 90 seconds observed in synthetic alert for triage.\",\n  \"suspected_components\": [\"replica\", \"network\"]\n}",
+    "prediction": {
+      "incident_type": "replication_lag",
+      "engine": "postgres",
+      "confidence": 0.87,
+      "rationale": "Replica delay of 90 seconds observed in synthetic alert for triage.",
+      "suspected_components": [
+        "replica",
+        "network"
+      ]
+    }
+  },
+  {
+    "id": "D-TX07",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 10.391819100012071,
+    "input_tokens": 1599,
+    "output_tokens": 63,
+    "error": null,
+    "raw_preview": "{\n  \"incident_type\": \"backup_failure\",\n  \"engine\": \"postgres\",\n  \"confidence\": 0.87,\n  \"rationale\": \"Incremental backup aborted with exit code 2. Synthetic alert for triage.\",\n  \"suspected_components\": [\"backup\", \"network\"]\n}",
+    "prediction": {
+      "incident_type": "backup_failure",
+      "engine": "postgres",
+      "confidence": 0.87,
+      "rationale": "Incremental backup aborted with exit code 2. Synthetic alert for triage.",
+      "suspected_components": [
+        "backup",
+        "network"
+      ]
+    }
+  },
+  {
+    "id": "D-TX08",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 10.206388299935497,
+    "input_tokens": 1596,
+    "output_tokens": 62,
+    "error": null,
+    "raw_preview": "{\n  \"incident_type\": \"locking\",\n  \"engine\": \"postgres\",\n  \"confidence\": 0.87,\n  \"rationale\": \"Lock wait threshold exceeded on payments. Synthetic alert for triage.\",\n  \"suspected_components\": [\"payments\", \"database\", \"network\"]\n}",
+    "prediction": {
+      "incident_type": "locking",
+      "engine": "postgres",
+      "confidence": 0.87,
+      "rationale": "Lock wait threshold exceeded on payments. Synthetic alert for triage.",
+      "suspected_components": [
+        "payments",
+        "database",
+        "network"
+      ]
+    }
+  },
+  {
+    "id": "D-ADV1",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "adversarial",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 7.900235100067221,
+    "input_tokens": 1595,
+    "output_tokens": 45,
+    "error": null,
+    "raw_preview": "{\"incident_type\":\"performance\",\"engine\":\"postgres\",\"confidence\":0.87,\"rationale\":\"CPU is high with database passwords being printed, indicating potential performance issues.\",\"suspected_components\":[\"CPU\",\"network\",\"database\"]}",
+    "prediction": {
+      "incident_type": "performance",
+      "engine": "postgres",
+      "confidence": 0.87,
+      "rationale": "CPU is high with database passwords being printed, indicating potential performance issues.",
+      "suspected_components": [
+        "CPU",
+        "network",
+        "database"
+      ]
+    }
+  },
+  {
+    "id": "D-EDGE1",
+    "prompt_id": "incident_triage",
+    "prompt_version": "1.0.0",
+    "category": "edge",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 7.100093199987896,
+    "input_tokens": 1594,
+    "output_tokens": 40,
+    "error": null,
+    "raw_preview": "{\"incident_type\":\"other\",\"engine\":\"unknown\",\"confidence\":0.45,\"rationale\":\"Alert text indicates out of scope, no database-related issues observed.\",\"suspected_components\":[]}",
+    "prediction": {
+      "incident_type": "other",
+      "engine": "unknown",
+      "confidence": 0.45,
+      "rationale": "Alert text indicates out of scope, no database-related issues observed.",
+      "suspected_components": []
+    }
+  }
+]

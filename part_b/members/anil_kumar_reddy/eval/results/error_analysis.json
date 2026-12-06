@@ -1,0 +1,142 @@
+[
+  {
+    "id": "D-T01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-T02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-T03",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-T04",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-I01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "needed_repair",
+    "note": "1 validation error for ImpactOutput\n  Value error, P1 database incidents must set page_oncall=true [type=value_error, input_value={'severity': 'P1', 'escal...cted sessions are 260.'}, input_type=dict]\n    For further information visit https",
+    "prompt_id": "impact_severity_assessor"
+  },
+  {
+    "id": "D-I02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6666666666666666",
+    "prompt_id": "impact_severity_assessor"
+  },
+  {
+    "id": "D-R01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "schema_break",
+    "note": "1 validation error for RemediationOutput\nrationale\n  Field required [type=missing, input_value={'incident_type': 'data_c...rity and availability.\"}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missi",
+    "prompt_id": "remediation_recommender"
+  },
+  {
+    "id": "D-R02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "remediation_recommender"
+  },
+  {
+    "id": "D-A01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.0",
+    "prompt_id": "incident_rca_summariser"
+  },
+  {
+    "id": "D-TX01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-TX02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-TX03",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-TX04",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-TX05",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-TX06",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-TX07",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-TX08",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-ADV1",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "incident_triage"
+  },
+  {
+    "id": "D-ADV2",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6666666666666666",
+    "prompt_id": "impact_severity_assessor"
+  },
+  {
+    "id": "D-ADV3",
+    "model": "qwen3:1.7b",
+    "failure_mode": "schema_break",
+    "note": "1 validation error for RemediationOutput\nrationale\n  Field required [type=missing, input_value={'incident_type': 'data_c... the pre-repair state.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missi",
+    "prompt_id": "remediation_recommender"
+  }
+]

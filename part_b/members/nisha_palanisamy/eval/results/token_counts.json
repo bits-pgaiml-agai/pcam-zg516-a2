@@ -1,40 +1,45 @@
 {
-  "tokenizer": "approx_whitespace_and_char4_proxy",
+  "tokenizer": "transformers:Qwen/Qwen2.5-1.5B-Instruct",
   "per_prompt_version": [
     {
       "id": "customer_update_summariser",
       "version": "1.0.0",
+      "tokens_model": 966,
       "tokens_approx": 1022,
       "path": "customer_update_summariser_v1_0_0.yaml"
     },
     {
       "id": "order_exception_classifier",
       "version": "1.0.0",
+      "tokens_model": 1091,
       "tokens_approx": 1177,
       "path": "order_exception_classifier_v1_0_0.yaml"
     },
     {
       "id": "order_exception_classifier",
       "version": "1.1.0",
+      "tokens_model": 1115,
       "tokens_approx": 1203,
       "path": "order_exception_classifier_v1_1_0.yaml"
     },
     {
       "id": "priority_impact_assessor",
       "version": "1.0.0",
+      "tokens_model": 1003,
       "tokens_approx": 1053,
       "path": "priority_impact_assessor_v1_0_0.yaml"
     },
     {
       "id": "resolution_recommender",
       "version": "1.0.0",
+      "tokens_model": 981,
       "tokens_approx": 1043,
       "path": "resolution_recommender_v1_0_0.yaml"
     }
   ],
-  "total_tokens_all_versions": 5498,
-  "latest_only_total": 4321,
-  "min_tokens_any_version": 1022,
+  "total_tokens_all_versions": 5156,
+  "latest_only_total": 4065,
+  "min_tokens_any_version": 966,
   "meets_4000_total": true,
   "meets_500_each": true
 }

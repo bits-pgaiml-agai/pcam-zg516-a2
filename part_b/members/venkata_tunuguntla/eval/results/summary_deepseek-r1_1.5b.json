@@ -1,0 +1,30 @@
+{
+  "n": 21,
+  "schema_validity": {
+    "first_pass": 0.2857142857142857,
+    "after_repair": 0.6666666666666666
+  },
+  "mean_field_accuracy": 0.30634920634920637,
+  "latency_p50": 93.61745929997414,
+  "latency_p95": 138.34322249994148,
+  "avg_input_tokens": 1732.2380952380952,
+  "avg_output_tokens": 822.3333333333334,
+  "by_prompt": {
+    "exception_classifier": {
+      "n": 14,
+      "mean_field_accuracy": 0.2571428571428571
+    },
+    "remediation_planner": {
+      "n": 3,
+      "mean_field_accuracy": 0.6111111111111112
+    },
+    "severity_sla_assessor": {
+      "n": 3,
+      "mean_field_accuracy": 0.3333333333333333
+    },
+    "shift_handoff_summariser": {
+      "n": 1,
+      "mean_field_accuracy": 0.0
+    }
+  }
+}

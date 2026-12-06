@@ -1,0 +1,18 @@
+{
+  "n": 14,
+  "schema_validity": {
+    "first_pass": 1.0,
+    "after_repair": 1.0
+  },
+  "mean_field_accuracy": 0.5142857142857142,
+  "latency_p50": 6.022620999952778,
+  "latency_p95": 9.010949300020002,
+  "avg_input_tokens": 1431,
+  "avg_output_tokens": 41.285714285714285,
+  "by_prompt": {
+    "order_exception_classifier": {
+      "n": 14,
+      "mean_field_accuracy": 0.5142857142857142
+    }
+  }
+}

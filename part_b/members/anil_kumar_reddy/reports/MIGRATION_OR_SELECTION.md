@@ -1,13 +1,13 @@
-# Model selection / migration — Anil DB Ops
+﻿# Model selection / migration — Anil DB Ops
 
 ## Per-prompt model fit
 
 | Prompt | Recommended model | Why |
 |--------|-------------------|-----|
-| incident_triage | qwen2.5:1.5b-instruct | Stable taxonomy classification |
-| impact_severity_assessor | qwen2.5:1.5b-instruct | Rule-like severity mapping |
+| incident_triage | qwen3:1.7b | Stable taxonomy classification |
+| impact_severity_assessor | qwen3:1.7b | Rule-like severity mapping |
 | remediation_recommender | deepseek-r1:1.5b | Ordered remediation planning |
-| incident_rca_summariser | gpt-oss:20b | Narrative RCA quality |
+| incident_rca_summariser | llama3.2:1b | Narrative RCA quality |
 
 ## Migration gates (triage v1.0.0 → v1.2.0 on Qwen)
 

@@ -1,11 +1,11 @@
-# Model selection / migration — Nisha OMS
+﻿# Model selection / migration — Nisha OMS
 
 | Prompt | Recommended model | Why |
 |--------|-------------------|-----|
-| order_exception_classifier | qwen2.5:1.5b-instruct | Stable taxonomy JSON |
-| priority_impact_assessor | qwen2.5:1.5b-instruct | Rule-like severity |
+| order_exception_classifier | qwen3:1.7b | Stable taxonomy JSON |
+| priority_impact_assessor | qwen3:1.7b | Rule-like severity |
 | resolution_recommender | deepseek-r1:1.5b | Multi-step resolution planning |
-| customer_update_summariser | gpt-oss:20b | Customer-facing wording quality |
+| customer_update_summariser | llama3.2:1b | Customer-facing wording quality |
 
 ## Gates
 - schema validity after repair >= 95%

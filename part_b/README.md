@@ -28,4 +28,23 @@ python token_count.py
 python eval/evaluate.py --model mock --prompt-version latest
 ```
 
-For open-weight runs (Qwen / DeepSeek / gpt-oss), set `LLM_BACKEND=ollama` and pass `--model`.
+For open-weight runs (`qwen3:1.7b` / `deepseek-r1:1.5b` / `llama3.2:1b`), set `LLM_BACKEND=ollama` and pass `--model`.
+
+```bash
+# from part_b/
+python scripts/run_part_b_complete.py --skip-pull
+```
+
+## Deliverables (per member)
+
+| Artifact | Path |
+|----------|------|
+| Versioned prompts (≥4 prompts, ≥4k tokens total) | `registry/prompts/` + `eval/results/token_counts.json` |
+| Golden set (≥20) | `data/golden/` |
+| 3-model eval summaries | `eval/results/summary_*.json` |
+| Prompt v1 vs v2 comparison | `eval/results/version_comparison.json` |
+| Error analysis | `eval/results/error_analysis.json` |
+| Model migration/selection note | `reports/MIGRATION_OR_SELECTION.md` |
+| ≤8-page report | `reports/report.pdf` |
+
+Completed locally with Ollama models `qwen3:1.7b`, `deepseek-r1:1.5b`, and `llama3.2:1b` (laptop-scale substitutes documented in each report).

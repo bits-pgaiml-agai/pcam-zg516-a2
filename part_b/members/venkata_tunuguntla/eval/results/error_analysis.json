@@ -1,0 +1,142 @@
+[
+  {
+    "id": "W-C01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-C02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-C03",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-C04",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-S01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "severity_sla_assessor"
+  },
+  {
+    "id": "W-S02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.2",
+    "prompt_id": "severity_sla_assessor"
+  },
+  {
+    "id": "W-H01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.0",
+    "prompt_id": "shift_handoff_summariser"
+  },
+  {
+    "id": "W-CX01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "schema_break",
+    "note": "1 validation error for ClassifierOutput\nzone\n  Input should be 'put_wall', 'pick', 'receiving', 'packing', 'shipping', 'inventory' or 'system' [type=enum, input_value='wave', input_type=str]\n    For further information visit https://errors.",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-CX02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-CX03",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-CX04",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-CX05",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-CX06",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-CX07",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-CX08",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-A01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-A02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "severity_sla_assessor"
+  },
+  {
+    "id": "W-A04",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.2",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-C01",
+    "model": "deepseek-r1:1.5b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "exception_classifier"
+  },
+  {
+    "id": "W-C02",
+    "model": "deepseek-r1:1.5b",
+    "failure_mode": "needed_repair",
+    "note": "Expecting ',' delimiter: line 1 column 240 (char 239)",
+    "prompt_id": "exception_classifier"
+  }
+]

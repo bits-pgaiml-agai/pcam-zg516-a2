@@ -1,0 +1,18 @@
+{
+  "n": 14,
+  "schema_validity": {
+    "first_pass": 1.0,
+    "after_repair": 1.0
+  },
+  "mean_field_accuracy": 0.4428571428571429,
+  "latency_p50": 10.6258326000534,
+  "latency_p95": 11.866369499941356,
+  "avg_input_tokens": 1649.642857142857,
+  "avg_output_tokens": 59.642857142857146,
+  "by_prompt": {
+    "incident_triage": {
+      "n": 14,
+      "mean_field_accuracy": 0.4428571428571429
+    }
+  }
+}

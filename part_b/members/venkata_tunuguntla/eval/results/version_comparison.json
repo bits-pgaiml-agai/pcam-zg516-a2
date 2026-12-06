@@ -1,0 +1,45 @@
+{
+  "prompt_id": "exception_classifier",
+  "model": "qwen3:1.7b",
+  "old_version": "1.0.0",
+  "new_version": "1.1.0",
+  "old": {
+    "n": 14,
+    "schema_validity": {
+      "first_pass": 1.0,
+      "after_repair": 1.0
+    },
+    "mean_field_accuracy": 0.5,
+    "latency_p50": 10.514230799977668,
+    "latency_p95": 12.715489200083539,
+    "avg_input_tokens": 1761.857142857143,
+    "avg_output_tokens": 65.85714285714286,
+    "by_prompt": {
+      "exception_classifier": {
+        "n": 14,
+        "mean_field_accuracy": 0.5
+      }
+    }
+  },
+  "new": {
+    "n": 14,
+    "schema_validity": {
+      "first_pass": 0.9285714285714286,
+      "after_repair": 0.9285714285714286
+    },
+    "mean_field_accuracy": 0.4714285714285714,
+    "latency_p50": 10.309388200053945,
+    "latency_p95": 21.026621599914506,
+    "avg_input_tokens": 1820.857142857143,
+    "avg_output_tokens": 70,
+    "by_prompt": {
+      "exception_classifier": {
+        "n": 14,
+        "mean_field_accuracy": 0.4714285714285714
+      }
+    }
+  },
+  "delta_field_accuracy": -0.02857142857142858,
+  "delta_schema_after_repair": -0.0714285714285714,
+  "interpretation": "Newer prompt version traded some field accuracy; inspect failing cases before promoting."
+}

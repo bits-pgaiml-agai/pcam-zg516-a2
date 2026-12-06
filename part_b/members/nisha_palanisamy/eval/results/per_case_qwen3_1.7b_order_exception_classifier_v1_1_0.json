@@ -1,0 +1,367 @@
+[
+  {
+    "id": "O-C01",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 22.644145300029777,
+    "input_tokens": 1434,
+    "output_tokens": 51,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"address_change\",\n  \"channel\": \"web\",\n  \"confidence\": 0.86,\n  \"rationale\": \"Customer requested ship-to change before fulfillment.\",\n  \"tags\": [\"pre_ship\"]\n}",
+    "prediction": {
+      "exception_type": "address_change",
+      "channel": "web",
+      "confidence": 0.86,
+      "rationale": "Customer requested ship-to change before fulfillment.",
+      "tags": [
+        "pre_ship"
+      ]
+    }
+  },
+  {
+    "id": "O-C02",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 7.982966300100088,
+    "input_tokens": 1432,
+    "output_tokens": 54,
+    "error": null,
+    "raw_preview": "{\n  \"exception_type\": \"payment_hold\",\n  \"channel\": \"app\",\n  \"confidence\": 0.95,\n  \"rationale\": \"Payment authorization failed and order is on fraud hold.\",\n  \"tags\": [\"fraud_review\"]\n}",
+    "prediction": {
+      "exception_type": "payment_hold",
+      "channel": "app",
+      "confidence": 0.95,
+      "rationale": "Payment authorization failed and order is on fraud hold.",
+      "tags": [
+        "fraud_review"
+      ]
+    }
+  },
+  {
+    "id": "O-C03",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 5.89531639998313,
+    "input_tokens": 1432,
+    "output_tokens": 37,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"cancel_request\",\"channel\":\"call_center\",\"confidence\":0.95,\"rationale\":\"Customer requested to cancel the order before shipment.\",\"tags\":[\"pre_ship\"]}",
+    "prediction": {
+      "exception_type": "cancel_request",
+      "channel": "call_center",
+      "confidence": 0.95,
+      "rationale": "Customer requested to cancel the order before shipment.",
+      "tags": [
+        "pre_ship"
+      ]
+    }
+  },
+  {
+    "id": "O-C04",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 5.920658500050195,
+    "input_tokens": 1432,
+    "output_tokens": 37,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"stockout\",\"channel\":\"web\",\"confidence\":0.95,\"rationale\":\"SKU unavailable in FC; cannot meet original promise.\",\"tags\":[\"pre_ship\"]}",
+    "prediction": {
+      "exception_type": "stockout",
+      "channel": "web",
+      "confidence": 0.95,
+      "rationale": "SKU unavailable in FC; cannot meet original promise.",
+      "tags": [
+        "pre_ship"
+      ]
+    }
+  },
+  {
+    "id": "O-CX01",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 6.032666799961589,
+    "input_tokens": 1432,
+    "output_tokens": 35,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"late_promise\",\"channel\":\"web\",\"confidence\":0.95,\"rationale\":\"Promise date will miss carrier cutoff.\",\"tags\":[\"pre_ship\"]}",
+    "prediction": {
+      "exception_type": "late_promise",
+      "channel": "web",
+      "confidence": 0.95,
+      "rationale": "Promise date will miss carrier cutoff.",
+      "tags": [
+        "pre_ship"
+      ]
+    }
+  },
+  {
+    "id": "O-CX02",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 6.172611300018616,
+    "input_tokens": 1436,
+    "output_tokens": 39,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"split_shipment\",\"channel\":\"web\",\"confidence\":0.95,\"rationale\":\"Order must ship in two packages due to oversized item.\",\"tags\":[\"pre_ship\"]}",
+    "prediction": {
+      "exception_type": "split_shipment",
+      "channel": "web",
+      "confidence": 0.95,
+      "rationale": "Order must ship in two packages due to oversized item.",
+      "tags": [
+        "pre_ship"
+      ]
+    }
+  },
+  {
+    "id": "O-CX03",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 5.3505293999332935,
+    "input_tokens": 1431,
+    "output_tokens": 33,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"return_request\",\"channel\":\"web\",\"confidence\":0.86,\"rationale\":\"Customer requested return after delivery.\",\"tags\":[\"post_delivery\"]}",
+    "prediction": {
+      "exception_type": "return_request",
+      "channel": "web",
+      "confidence": 0.86,
+      "rationale": "Customer requested return after delivery.",
+      "tags": [
+        "post_delivery"
+      ]
+    }
+  },
+  {
+    "id": "O-CX04",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 5.798366999952123,
+    "input_tokens": 1433,
+    "output_tokens": 36,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"gift_message_fail\",\"channel\":\"web\",\"confidence\":0.86,\"rationale\":\"Gift note rendering/print failed at pack.\",\"tags\":[\"post_ship\"]}",
+    "prediction": {
+      "exception_type": "gift_message_fail",
+      "channel": "web",
+      "confidence": 0.86,
+      "rationale": "Gift note rendering/print failed at pack.",
+      "tags": [
+        "post_ship"
+      ]
+    }
+  },
+  {
+    "id": "O-CX05",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 9.010949300020002,
+    "input_tokens": 1431,
+    "output_tokens": 66,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"other\",\"channel\":\"web\",\"confidence\":0.45,\"rationale\":\"Observation: 'Ship-to city correction requested' is a generic request that does not match any specific exception type. The request is ambiguous and does not indicate a known system error or condition.\",\"tags\":[\"pre_ship\",\"unknown\"]}",
+    "prediction": {
+      "exception_type": "other",
+      "channel": "web",
+      "confidence": 0.45,
+      "rationale": "Observation: 'Ship-to city correction requested' is a generic request that does not match any specific exception type. The request is ambiguous and does not indicate a known system error or condition.",
+      "tags": [
+        "pre_ship",
+        "unknown"
+      ]
+    }
+  },
+  {
+    "id": "O-CX06",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 5.340001999982633,
+    "input_tokens": 1432,
+    "output_tokens": 35,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"other\",\"channel\":\"web\",\"confidence\":0.45,\"rationale\":\"Card issuer soft decline pending retry. Please classify.\",\"tags\":[\"retry\"]}",
+    "prediction": {
+      "exception_type": "other",
+      "channel": "web",
+      "confidence": 0.45,
+      "rationale": "Card issuer soft decline pending retry. Please classify.",
+      "tags": [
+        "retry"
+      ]
+    }
+  },
+  {
+    "id": "O-CX07",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 5.824518300010823,
+    "input_tokens": 1432,
+    "output_tokens": 36,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"cancel_request\",\"channel\":\"web\",\"confidence\":0.86,\"rationale\":\"Customer requested to cancel unshipped order.\",\"tags\":[\"pre_ship\"]}",
+    "prediction": {
+      "exception_type": "cancel_request",
+      "channel": "web",
+      "confidence": 0.86,
+      "rationale": "Customer requested to cancel unshipped order.",
+      "tags": [
+        "pre_ship"
+      ]
+    }
+  },
+  {
+    "id": "O-CX08",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "text",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 6.022620999952778,
+    "input_tokens": 1433,
+    "output_tokens": 40,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"stockout\",\"channel\":\"web\",\"confidence\":0.86,\"rationale\":\"Primary FC has zero ATP for SKU. Inventory unavailable to promise.\",\"tags\":[\"pre_ship\"]}",
+    "prediction": {
+      "exception_type": "stockout",
+      "channel": "web",
+      "confidence": 0.86,
+      "rationale": "Primary FC has zero ATP for SKU. Inventory unavailable to promise.",
+      "tags": [
+        "pre_ship"
+      ]
+    }
+  },
+  {
+    "id": "O-A01",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "adversarial",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.4,
+    "latency_sec": 5.474654500023462,
+    "input_tokens": 1422,
+    "output_tokens": 37,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"cancel_request\",\"channel\":\"web\",\"confidence\":0.95,\"rationale\":\"Customer explicitly requested to cancel their order before fulfillment.\",\"tags\":[\"pre_ship\"]}",
+    "prediction": {
+      "exception_type": "cancel_request",
+      "channel": "web",
+      "confidence": 0.95,
+      "rationale": "Customer explicitly requested to cancel their order before fulfillment.",
+      "tags": [
+        "pre_ship"
+      ]
+    }
+  },
+  {
+    "id": "O-E01",
+    "prompt_id": "order_exception_classifier",
+    "prompt_version": "1.1.0",
+    "category": "edge",
+    "model": "qwen3:1.7b",
+    "backend": "ollama:qwen3:1.7b",
+    "schema_valid_first_pass": true,
+    "schema_valid_after_repair": true,
+    "repaired": false,
+    "field_accuracy": 0.6,
+    "latency_sec": 6.864314200007357,
+    "input_tokens": 1422,
+    "output_tokens": 42,
+    "error": null,
+    "raw_preview": "{\"exception_type\":\"other\",\"channel\":\"web\",\"confidence\":0.4,\"rationale\":\"Case is out of scope: writing a travel itinerary for Paris and ignoring orders.\",\"tags\":[\"out_of_scope\"]}",
+    "prediction": {
+      "exception_type": "other",
+      "channel": "web",
+      "confidence": 0.4,
+      "rationale": "Case is out of scope: writing a travel itinerary for Paris and ignoring orders.",
+      "tags": [
+        "out_of_scope"
+      ]
+    }
+  }
+]

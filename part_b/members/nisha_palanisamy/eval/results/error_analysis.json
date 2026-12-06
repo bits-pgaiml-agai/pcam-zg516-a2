@@ -1,0 +1,142 @@
+[
+  {
+    "id": "O-C01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-C02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-C03",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-C04",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-P01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "priority_impact_assessor"
+  },
+  {
+    "id": "O-P02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "needed_repair",
+    "note": "1 validation error for PriorityOutput\n  Value error, P1 OMS exceptions must name an escalation_team [type=value_error, input_value={'severity': 'P1', 'escal...shipment can continue.'}, input_type=dict]\n    For further information visit http",
+    "prompt_id": "priority_impact_assessor"
+  },
+  {
+    "id": "O-R02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "resolution_recommender"
+  },
+  {
+    "id": "O-U01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.25",
+    "prompt_id": "customer_update_summariser"
+  },
+  {
+    "id": "O-CX01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-CX02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-CX03",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-CX04",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-CX05",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-CX06",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-CX07",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-CX08",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-A01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.4",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-A02",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "priority_impact_assessor"
+  },
+  {
+    "id": "O-E01",
+    "model": "qwen3:1.7b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "order_exception_classifier"
+  },
+  {
+    "id": "O-C01",
+    "model": "deepseek-r1:1.5b",
+    "failure_mode": "field_mismatch",
+    "note": "field_accuracy=0.6",
+    "prompt_id": "order_exception_classifier"
+  }
+]

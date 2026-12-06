@@ -1,13 +1,13 @@
-# Model selection / migration — Venkata WES
+﻿# Model selection / migration — Venkata WES
 
 ## Per-prompt model fit (recommended)
 
 | Prompt | Recommended model | Why |
 |--------|-------------------|-----|
-| exception_classifier | qwen2.5:1.5b-instruct | Fast structured classification, low latency |
-| severity_sla_assessor | qwen2.5:1.5b-instruct | Deterministic rule-heavy JSON |
+| exception_classifier | qwen3:1.7b | Fast structured classification, low latency |
+| severity_sla_assessor | qwen3:1.7b | Deterministic rule-heavy JSON |
 | remediation_planner | deepseek-r1:1.5b | Multi-step planning benefits from reasoning |
-| shift_handoff_summariser | gpt-oss:20b | Longer summary quality when available |
+| shift_handoff_summariser | llama3.2:1b | Longer summary quality when available |
 
 ## Migration plan (Qwen → DeepSeek for remediation)
 

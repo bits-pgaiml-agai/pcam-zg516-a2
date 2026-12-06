@@ -1,0 +1,45 @@
+{
+  "prompt_id": "incident_triage",
+  "model": "qwen3:1.7b",
+  "old_version": "1.0.0",
+  "new_version": "1.2.0",
+  "old": {
+    "n": 14,
+    "schema_validity": {
+      "first_pass": 1.0,
+      "after_repair": 1.0
+    },
+    "mean_field_accuracy": 0.4428571428571429,
+    "latency_p50": 10.391819100012071,
+    "latency_p95": 11.806093899998814,
+    "avg_input_tokens": 1597.642857142857,
+    "avg_output_tokens": 60.642857142857146,
+    "by_prompt": {
+      "incident_triage": {
+        "n": 14,
+        "mean_field_accuracy": 0.4428571428571429
+      }
+    }
+  },
+  "new": {
+    "n": 14,
+    "schema_validity": {
+      "first_pass": 1.0,
+      "after_repair": 1.0
+    },
+    "mean_field_accuracy": 0.4428571428571429,
+    "latency_p50": 10.6258326000534,
+    "latency_p95": 11.866369499941356,
+    "avg_input_tokens": 1649.642857142857,
+    "avg_output_tokens": 59.642857142857146,
+    "by_prompt": {
+      "incident_triage": {
+        "n": 14,
+        "mean_field_accuracy": 0.4428571428571429
+      }
+    }
+  },
+  "delta_field_accuracy": 0.0,
+  "delta_schema_after_repair": 0.0,
+  "interpretation": "Field accuracy is effectively unchanged; prefer the newer version for clearer business rules."
+}

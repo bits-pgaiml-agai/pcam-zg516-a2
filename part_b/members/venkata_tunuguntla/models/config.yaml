@@ -2,7 +2,7 @@ seed: 42
 default_backend: mock
 ollama_base_url: http://localhost:11434
 models:
-  qwen2.5:1.5b-instruct:
+  qwen3:1.7b:
     family: qwen
     provider: ollama
     temperature: 0.0
@@ -15,12 +15,12 @@ models:
     max_tokens: 1024
     strip_think_tags: true
     notes: Distilled reasoning model; strip think tags before JSON parse.
-  gpt-oss:20b:
-    family: gpt-oss
+  llama3.2:1b:
+    family: llama
     provider: ollama
     temperature: 0.0
     max_tokens: 768
-    notes: Open-weight GPT-OSS family endpoint when available locally.
+    notes: Compact Llama 3.2 endpoint for laptop-scale evals.
 mock:
   family: mock
   provider: local

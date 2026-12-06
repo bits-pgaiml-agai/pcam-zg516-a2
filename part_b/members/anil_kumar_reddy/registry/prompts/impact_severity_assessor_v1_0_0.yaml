@@ -148,13 +148,13 @@ template: '{{ system_policy }}
 
   {{ case_payload }}'
 model_variants:
-  qwen2.5:1.5b-instruct:
+  qwen3:1.7b:
     enable_thinking: false
     response_format: json
   deepseek-r1:1.5b:
     strip_think_tags: true
     max_tokens: 1024
-  gpt-oss:20b:
+  llama3.2:1b:
     reasoning_effort: low
     response_format: json_schema
 default_params:
