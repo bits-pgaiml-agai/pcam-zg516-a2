@@ -112,7 +112,7 @@ def build_report() -> Path:
                 ["Corpus, OCR, retrieval, guardrails", "Executed; E1–E6/E9/E10 evidence present"],
                 ["Qwen E5/E7/E8 model metrics", "Complete" if qwen_ready else f"Backend={backend}; E7={e7.get('status')}; E8={e8.get('status')}"],
                 ["Contributions / lessons / corpus note", "Completed in reports/"],
-                ["Group demo video", "Pending member recording; link placeholder in demo/"],
+                ["Group demo video", "Complete — see demo/VIDEO_LINK.txt (Google Drive share link)"],
             ],
             [2.9 * inch, 4.15 * inch],
         ),
@@ -324,11 +324,11 @@ def build_report() -> Path:
         ),
         para(
             (
-                "Qwen-backed E5/E7/E8 evidence is included in this regenerated report. Remaining team action before LMS upload: "
-                "record the 8–10 minute demo and paste the link into `demo/VIDEO_LINK.txt`. Attach instructor corpus approval if issued."
+                "Qwen-backed E5/E7/E8 evidence is included in this regenerated report. The 8–10 minute group demo is linked from "
+                "`demo/VIDEO_LINK.txt`. Attach instructor corpus approval if the course still requires a separate written sign-off."
                 if qwen_ready
-                else "Before submission, finish the Ollama Qwen E5/E7/E8 run, regenerate this PDF, record the demo video, and attach any "
-                "instructor corpus approval if required."
+                else "Before submission, finish the Ollama Qwen E5/E7/E8 run, regenerate this PDF, and attach any "
+                "instructor corpus approval if required. Demo link: `demo/VIDEO_LINK.txt`."
             )
         ),
         para(

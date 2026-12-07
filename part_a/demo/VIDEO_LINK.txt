@@ -1,2 +1,5 @@
-PENDING — demo video intentionally deferred by the team.
-Record the required 8–10 minute presentation using DEMO_SCRIPT.md, then replace this line with the final shareable URL before LMS submission.
+https://drive.google.com/file/d/195C5XHU6OZv4L32Jlf_h8mn6PcRDlgt4/view?usp=drive_link
+
+Group 15 — Part A demo video (8–10 min)
+Verified downloadable via share link (Incognito / InPrivate).
+File: AppliedGenAI_Assignment2 (compressed upload copy available locally as AppliedGenAI_Assignment2_compressed.mp4)
