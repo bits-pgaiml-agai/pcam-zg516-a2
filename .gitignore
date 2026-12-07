@@ -53,8 +53,3 @@ part_a/data/index/
 *.ppt
 !part_a/data/corpus_synthetic/*.pptx
 !part_a/data/corpus_synthetic/*.ppt
-
-# Leftover locked pre-BITS-ID member folders (safe to delete locally when report.pdf previews are closed)
-part_b/members/anil_kumar_reddy/
-part_b/members/nisha_palanisamy/
-part_b/members/venkata_tunuguntla/
