@@ -57,4 +57,8 @@ python eval/evaluate.py --model mock --prompt-version latest
 | Need | Link |
 |------|------|
 | GitHub | [bits-pgaiml-agai/pcam-zg516-a2](https://github.com/bits-pgaiml-agai/pcam-zg516-a2) |
-| Assignment 1 | [bits-pgaiml-agai/pcam-zg516-a1-banking77](https://github.com/bits-pgaiml-agai/pcam-zg516-a1-banking77) |
+| Related prior repo (Banking77) | [bits-pgaiml-agai/pcam-zg516-a1-banking77](https://github.com/bits-pgaiml-agai/pcam-zg516-a1-banking77) |
+| Contact (2025paml538) | 2025paml538@wilp.bits-pilani.ac.in |
+| Contact (2025paml603) | 2025paml603@wilp.bits-pilani.ac.in |
+| Contact (2025paml586) | 2025paml586@wilp.bits-pilani.ac.in |
+| Submission guide | [README.docx](README.docx) |
