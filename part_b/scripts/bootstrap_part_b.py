@@ -1482,7 +1482,7 @@ def main() -> None:
             """
             # Part B — Venkata — Warehouse exception triage registry
 
-            **Owner:** Venkata Srinivasa Rao Tunuguntla  
+            **Owner:** Venkata Srinivasa Rao Tunuguntla (2025paml586)  
             **Domain:** Synthetic warehouse execution (WES) exception classification, severity, remediation, shift handoff.
 
             ## Run
@@ -1555,7 +1555,7 @@ def main() -> None:
             """
             # Part B — Anil — Database operations incident triage registry
 
-            **Owner:** Anil Kumar Reddy K  
+            **Owner:** Anil Kumar Reddy K (2025paml538)  
             **Domain:** Synthetic database operations incident triage, severity, remediation, RCA.
 
             ## Run

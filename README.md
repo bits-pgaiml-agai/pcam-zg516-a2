@@ -35,11 +35,11 @@ Part A report: [part_a/reports/PartA_Technical_Report.pdf](part_a/reports/PartA_
 
 Individual prompt registries live under [`part_b/members/`](part_b/members/):
 
-| Member | Path | Domain |
-|--------|------|--------|
-| Venkata | `part_b/members/venkata_tunuguntla` | WES warehouse exceptions |
-| Anil | `part_b/members/anil_kumar_reddy` | DB ops incident triage |
-| Nisha | `part_b/members/nisha_palanisamy` | OMS order exceptions |
+| Member | BITS ID | Path | Domain |
+|--------|---------|------|--------|
+| Venkata Srinivasa Rao Tunuguntla | 2025paml586 | `part_b/members/venkata_tunuguntla_2025paml586` | WES warehouse exceptions |
+| Anil Kumar Reddy K | 2025paml538 | `part_b/members/anil_kumar_reddy_2025paml538` | DB ops incident triage |
+| Nisha Palanisamy | 2025paml603 | `part_b/members/nisha_palanisamy_2025paml603` | OMS order exceptions |
 
 ```bash
 cd part_b/members/<member_folder>

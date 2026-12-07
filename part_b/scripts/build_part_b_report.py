@@ -14,22 +14,25 @@ from reportlab.lib.units import inch
 from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 MEMBERS = {
-    "venkata_tunuguntla": {
+    "venkata_tunuguntla_2025paml586": {
         "name": "Venkata Srinivasa Rao Tunuguntla",
+        "bits_id": "2025paml586",
         "domain": "Warehouse Execution System (WES) exception triage",
         "versioned_prompt": "exception_classifier",
         "v_old": "1.0.0",
         "v_new": "1.1.0",
     },
-    "anil_kumar_reddy": {
+    "anil_kumar_reddy_2025paml538": {
         "name": "Anil Kumar Reddy K",
+        "bits_id": "2025paml538",
         "domain": "Database operations incident triage",
         "versioned_prompt": "incident_triage",
         "v_old": "1.0.0",
         "v_new": "1.2.0",
     },
-    "nisha_palanisamy": {
+    "nisha_palanisamy_2025paml603": {
         "name": "Nisha Palanisamy",
+        "bits_id": "2025paml603",
         "domain": "OMS / customer order exception triage",
         "versioned_prompt": "order_exception_classifier",
         "v_old": "1.0.0",
@@ -122,6 +125,7 @@ def build_report(member_dir: Path) -> Path:
         para("BITS Pilani WILP — PCAM* ZG516", "subtitle"),
         para("Part B — Versioned Prompt Registry", "title"),
         para(meta["name"], "subtitle"),
+        para(f"BITS ID: {meta['bits_id']}", "subtitle"),
         para(meta["domain"], "subtitle"),
         para(f"Generated {date.today().strftime('%d %B %Y')}", "subtitle"),
         Spacer(1, 0.2 * inch),

@@ -14,20 +14,26 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 MEMBERS = {
-    "venkata_tunuguntla": {
+    "venkata_tunuguntla_2025paml586": {
         "versioned_prompt": "exception_classifier",
         "v_old": "1.0.0",
         "v_new": "1.1.0",
+        "bits_id": "2025paml586",
+        "name": "Venkata Srinivasa Rao Tunuguntla",
     },
-    "anil_kumar_reddy": {
+    "anil_kumar_reddy_2025paml538": {
         "versioned_prompt": "incident_triage",
         "v_old": "1.0.0",
         "v_new": "1.2.0",
+        "bits_id": "2025paml538",
+        "name": "Anil Kumar Reddy K",
     },
-    "nisha_palanisamy": {
+    "nisha_palanisamy_2025paml603": {
         "versioned_prompt": "order_exception_classifier",
         "v_old": "1.0.0",
         "v_new": "1.1.0",
+        "bits_id": "2025paml603",
+        "name": "Nisha Palanisamy",
     },
 }
 MODELS = [

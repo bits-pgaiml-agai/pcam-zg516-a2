@@ -6,18 +6,18 @@ Part B is **individual**. Each member submits a self-contained package under `me
 part_b/
 ├── README.md
 ├── members/
-│   ├── venkata_tunuguntla/   # Warehouse WES exception triage
-│   ├── anil_kumar_reddy/     # Database operations incident triage
-│   └── nisha_palanisamy/     # OMS / customer order exception triage
+│   ├── venkata_tunuguntla_2025paml586/   # Warehouse WES exception triage
+│   ├── anil_kumar_reddy_2025paml538/     # Database operations incident triage
+│   └── nisha_palanisamy_2025paml603/     # OMS / customer order exception triage
 ├── scripts/
 └── _shared_templates/
 ```
 
-| Member | Folder | Domain |
-|--------|--------|--------|
-| Venkata Srinivasa Rao Tunuguntla | [`members/venkata_tunuguntla/`](members/venkata_tunuguntla/) | Warehouse execution — exception triage & remediation |
-| Anil Kumar Reddy K | [`members/anil_kumar_reddy/`](members/anil_kumar_reddy/) | Database operations — incident triage & recommendations |
-| Nisha Palanisamy | [`members/nisha_palanisamy/`](members/nisha_palanisamy/) | OMS / customer order exception triage & customer updates |
+| Member | BITS ID | Folder | Domain |
+|--------|---------|--------|--------|
+| Venkata Srinivasa Rao Tunuguntla | 2025paml586 | [`members/venkata_tunuguntla_2025paml586/`](members/venkata_tunuguntla_2025paml586/) | Warehouse execution — exception triage & remediation |
+| Anil Kumar Reddy K | 2025paml538 | [`members/anil_kumar_reddy_2025paml538/`](members/anil_kumar_reddy_2025paml538/) | Database operations — incident triage & recommendations |
+| Nisha Palanisamy | 2025paml603 | [`members/nisha_palanisamy_2025paml603/`](members/nisha_palanisamy_2025paml603/) | OMS / customer order exception triage & customer updates |
 
 Each package follows assignment §4.7 (`registry/`, `schemas/`, `data/`, `eval/`, `models/`, `token_count.py`).
 
